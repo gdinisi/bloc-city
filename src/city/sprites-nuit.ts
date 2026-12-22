@@ -16,6 +16,10 @@ export const NUIT_BATS: Record<string, string> = {
   "arbre-givre-d2": "4a1c85f8",
   "arbre-givre-g": "c997c5e2",
   "arbre-givre-g2": "67dd59f6",
+  "arbres-braise-d": "172ddfce",
+  "arbres-braise-d2": "76b4e9b9",
+  "arbres-braise-g": "b070dc14",
+  "arbres-braise-g2": "dc8e9648",
   "arche-d": "f047c776",
   "arche-d2": "0cd0eb9a",
   "arche-g": "b1e590bc",
@@ -48,6 +52,10 @@ export const NUIT_BATS: Record<string, string> = {
   "cascade-glace-d2": "067dba64",
   "cascade-glace-g": "c7735803",
   "cascade-glace-g2": "5b97069d",
+  "cascade-lave-d": "b17b8b57",
+  "cascade-lave-d2": "d9831c4c",
+  "cascade-lave-g": "baf2bdaf",
+  "cascade-lave-g2": "910671f0",
   "cerisier-d": "e97a9df3",
   "cerisier-d2": "600d2ece",
   "cerisier-g": "cf8c0592",
@@ -72,6 +80,10 @@ export const NUIT_BATS: Record<string, string> = {
   "cytise-d2": "1d47d7b8",
   "cytise-g": "45d0f55f",
   "cytise-g2": "e4495a39",
+  "dragon-d": "2fd09e6e",
+  "dragon-d2": "c8e4a2a5",
+  "dragon-g": "8c573171",
+  "dragon-g2": "fb803bde",
   "erable-d": "701849ac",
   "erable-d2": "36025287",
   "erable-g": "5150c931",
@@ -84,14 +96,26 @@ export const NUIT_BATS: Record<string, string> = {
   "fontaine-d2": "d587519f",
   "fontaine-g": "3a3be609",
   "fontaine-g2": "b8db9377",
+  "forge-volcan-d": "24bf9dd2",
+  "forge-volcan-d2": "1957beb8",
+  "forge-volcan-g": "433508e1",
+  "forge-volcan-g2": "44b54a3d",
   "fusee-d": "9de9fd71",
   "fusee-d2": "f8d656a6",
   "fusee-g": "42677b18",
   "fusee-g2": "eb20037b",
+  "geyser-d": "63232b58",
+  "geyser-d2": "5c867e0b",
+  "geyser-g": "cc4af190",
+  "geyser-g2": "846fb1f4",
   "glycine-d": "4890d01e",
   "glycine-d2": "4f11ccf9",
   "glycine-g": "f023772b",
   "glycine-g2": "6a93664f",
+  "grand-volcan-d": "cbf811a9",
+  "grand-volcan-d2": "70c7ca0c",
+  "grand-volcan-g": "7d916863",
+  "grand-volcan-g2": "2bef436d",
   "grande-paroi-d": "117423e4",
   "grande-paroi-d2": "b92e276b",
   "grande-paroi-g": "4b3a2c1e",
@@ -160,6 +184,10 @@ export const NUIT_BATS: Record<string, string> = {
   "marche-noel-d2": "3f9ab438",
   "marche-noel-g": "6d870c44",
   "marche-noel-g2": "1c9f38b5",
+  "mare-lave-d": "1f6e2a47",
+  "mare-lave-d2": "50bac2da",
+  "mare-lave-g": "50cc98c4",
+  "mare-lave-g2": "cc129f20",
   "moai-d": "10c872fd",
   "moai-d2": "467af88a",
   "moai-g": "ff10b72f",
@@ -176,6 +204,10 @@ export const NUIT_BATS: Record<string, string> = {
   "mur-d2": "869144f3",
   "mur-g": "a946a8a1",
   "mur-g2": "c888149e",
+  "nid-dragon-d": "1c0d1d75",
+  "nid-dragon-d2": "971bdcc0",
+  "nid-dragon-g": "bce587ae",
+  "nid-dragon-g2": "9952a7c6",
   "oasis-d": "a5b106dd",
   "oasis-d2": "1ae1a36f",
   "oasis-g": "30d77760",
@@ -184,6 +216,10 @@ export const NUIT_BATS: Record<string, string> = {
   "observatoire-d2": "3bd0e4c9",
   "observatoire-g": "4ba873b1",
   "observatoire-g2": "bbf8649d",
+  "orgues-basalte-d": "357b278d",
+  "orgues-basalte-d2": "843119d1",
+  "orgues-basalte-g": "956fc8e9",
+  "orgues-basalte-g2": "c97535e0",
   "palais-glace-d": "75bbdac5",
   "palais-glace-d2": "624bf183",
   "palais-glace-g": "9b361172",
@@ -252,12 +288,24 @@ export const NUIT_BATS: Record<string, string> = {
   "souk-d2": "32ed1ac5",
   "souk-g": "dfe04031",
   "souk-g2": "2471dc28",
+  "source-chaude-d": "43082cbb",
+  "source-chaude-d2": "f05eb97c",
+  "source-chaude-g": "2354643b",
+  "source-chaude-g2": "2db57cd2",
+  "station-volcan-d": "d95bca36",
+  "station-volcan-d2": "2288e954",
+  "station-volcan-g": "2f481b40",
+  "station-volcan-g2": "2688ae98",
   "statue-d": "9bfd2f12",
   "statue-d2": "12ae7c33",
   "statue-g": "58ed134a",
   "statue-g2": "42a95a09",
   "temple-d": "1b8b9ee6",
   "temple-d2": "3032c0a8",
+  "temple-feu-d": "ce90ffe6",
+  "temple-feu-d2": "f96e1259",
+  "temple-feu-g": "9001f4a5",
+  "temple-feu-g2": "454d694f",
   "temple-g": "5c7b0383",
   "temple-g2": "5d0f5869",
   "temple-sables-d": "df14c7dc",
@@ -478,6 +526,52 @@ export const NUIT_SOLS: Record<string, string> = {
   "bord-sable-11010000": "02cf99c6",
   "bord-sable-11100000": "8311e6fb",
   "bord-sable-11110000": "63d13813",
+  "bord-volcan-00000001": "5112fa00",
+  "bord-volcan-00000010": "d7148bb3",
+  "bord-volcan-00000011": "ba08231d",
+  "bord-volcan-00000100": "ccbb8477",
+  "bord-volcan-00000101": "43079490",
+  "bord-volcan-00000110": "ed7f3878",
+  "bord-volcan-00000111": "02c66e2c",
+  "bord-volcan-00001000": "b6e02917",
+  "bord-volcan-00001001": "6359d1b4",
+  "bord-volcan-00001010": "f7dd3175",
+  "bord-volcan-00001011": "0c37e880",
+  "bord-volcan-00001100": "8ba0baae",
+  "bord-volcan-00001101": "eb980906",
+  "bord-volcan-00001110": "fd96981a",
+  "bord-volcan-00001111": "98f86a8b",
+  "bord-volcan-00010000": "a05c2695",
+  "bord-volcan-00010100": "190ad143",
+  "bord-volcan-00011000": "68551ab7",
+  "bord-volcan-00011100": "a714e7cc",
+  "bord-volcan-00100000": "9a13e23f",
+  "bord-volcan-00100001": "ad64891b",
+  "bord-volcan-00101000": "20a083c1",
+  "bord-volcan-00101001": "00a311e8",
+  "bord-volcan-00110000": "d3909b05",
+  "bord-volcan-00111000": "f0081613",
+  "bord-volcan-01000000": "e8bee989",
+  "bord-volcan-01000001": "6b2bdcc5",
+  "bord-volcan-01000010": "9e41b3c6",
+  "bord-volcan-01000011": "a177b8cd",
+  "bord-volcan-01010000": "99d9af6c",
+  "bord-volcan-01100000": "cd33366f",
+  "bord-volcan-01100001": "7f23c8dd",
+  "bord-volcan-01110000": "b24e55ac",
+  "bord-volcan-10000000": "cbdfc3ad",
+  "bord-volcan-10000010": "d1c9ba17",
+  "bord-volcan-10000100": "8fe1435c",
+  "bord-volcan-10000110": "dba70f15",
+  "bord-volcan-10010000": "7bccade2",
+  "bord-volcan-10010100": "a28c88ba",
+  "bord-volcan-10100000": "a152822b",
+  "bord-volcan-10110000": "8592b379",
+  "bord-volcan-11000000": "ea9f3c63",
+  "bord-volcan-11000010": "1dd695b6",
+  "bord-volcan-11010000": "710ad9ae",
+  "bord-volcan-11100000": "3f57386d",
+  "bord-volcan-11110000": "483ac8da",
   "falaise-c-1-1": "89a791c8",
   "falaise-c-1-2": "710e1128",
   "falaise-c-1-3": "439c0644",
@@ -550,6 +644,30 @@ export const NUIT_SOLS: Record<string, string> = {
   "falaise-sable-g-2": "bc1f8913",
   "falaise-sable-g-3": "8d682275",
   "falaise-sable-g-4": "502d9b5b",
+  "falaise-volcan-c-1-1": "688a746c",
+  "falaise-volcan-c-1-2": "188d79cd",
+  "falaise-volcan-c-1-3": "7d4c1180",
+  "falaise-volcan-c-1-4": "b009ed7b",
+  "falaise-volcan-c-2-1": "0a8bcdd7",
+  "falaise-volcan-c-2-2": "bbfeeb14",
+  "falaise-volcan-c-2-3": "65d3c2a9",
+  "falaise-volcan-c-2-4": "0627158b",
+  "falaise-volcan-c-3-1": "165e04a6",
+  "falaise-volcan-c-3-2": "dd2ff0c7",
+  "falaise-volcan-c-3-3": "292bedea",
+  "falaise-volcan-c-3-4": "a86f47fc",
+  "falaise-volcan-c-4-1": "82bf97db",
+  "falaise-volcan-c-4-2": "d042c85f",
+  "falaise-volcan-c-4-3": "fd2dd229",
+  "falaise-volcan-c-4-4": "5bec1bb8",
+  "falaise-volcan-d-1": "30eeb024",
+  "falaise-volcan-d-2": "5923dbec",
+  "falaise-volcan-d-3": "1607dc63",
+  "falaise-volcan-d-4": "df70cb27",
+  "falaise-volcan-g-1": "e4599b8f",
+  "falaise-volcan-g-2": "e3a48790",
+  "falaise-volcan-g-3": "d7f43cb9",
+  "falaise-volcan-g-4": "a43dff0d",
   "fleurs-0": "b2ca8859",
   "fleurs-1": "b9b8809d",
   "fleurs-2": "d772c026",
@@ -569,6 +687,8 @@ export const NUIT_SOLS: Record<string, string> = {
   "pied-neige-g": "d97a2c18",
   "pied-sable-d": "d696cbc8",
   "pied-sable-g": "834d2cbe",
+  "pied-volcan-d": "f9700d5a",
+  "pied-volcan-g": "d4c80099",
   "rivage-00000001": "40074bfb",
   "rivage-00000010": "6abc3966",
   "rivage-00000011": "80ea1257",
@@ -618,7 +738,11 @@ export const NUIT_SOLS: Record<string, string> = {
   "sable-0": "c6699566",
   "sable-1": "a79ccd0a",
   "sable-2": "30274247",
-  "sable-3": "efa30b30"
+  "sable-3": "efa30b30",
+  "volcan-0": "7611accb",
+  "volcan-1": "34ad8ca3",
+  "volcan-2": "b63ce875",
+  "volcan-3": "f144d588"
 }
 /** Cadrage des couches de lumière (unités de la carte SVG, origine = centre de l'emprise) */
 export const NUIT_LUM: Record<string, Sprite> = {
@@ -705,6 +829,34 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "ox": 81.41,
     "oy": 62.63,
     "v": "1bea2d68"
+  },
+  "arbres-braise-d": {
+    "w": 162.82,
+    "h": 106.07,
+    "ox": 81.41,
+    "oy": 63.47,
+    "v": "b52ed316"
+  },
+  "arbres-braise-d2": {
+    "w": 162.82,
+    "h": 106.07,
+    "ox": 81.41,
+    "oy": 63.47,
+    "v": "ace15cf6"
+  },
+  "arbres-braise-g": {
+    "w": 162.82,
+    "h": 106.07,
+    "ox": 81.41,
+    "oy": 63.47,
+    "v": "a9a66008"
+  },
+  "arbres-braise-g2": {
+    "w": 162.82,
+    "h": 106.07,
+    "ox": 81.41,
+    "oy": 63.47,
+    "v": "26a263ba"
   },
   "arche-d": {
     "w": 191.65,
@@ -930,6 +1082,34 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "oy": 62.63,
     "v": "b268d2aa"
   },
+  "cascade-lave-d": {
+    "w": 162.82,
+    "h": 107.67,
+    "ox": 81.41,
+    "oy": 65.08,
+    "v": "1c155213"
+  },
+  "cascade-lave-d2": {
+    "w": 162.82,
+    "h": 107.67,
+    "ox": 81.41,
+    "oy": 65.08,
+    "v": "dd213e1b"
+  },
+  "cascade-lave-g": {
+    "w": 162.82,
+    "h": 107.67,
+    "ox": 81.41,
+    "oy": 65.08,
+    "v": "02f28dd4"
+  },
+  "cascade-lave-g2": {
+    "w": 162.82,
+    "h": 107.67,
+    "ox": 81.41,
+    "oy": 65.08,
+    "v": "2acec070"
+  },
   "cerisier-d": {
     "w": 162.82,
     "h": 105.22,
@@ -1098,6 +1278,34 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "oy": 62.63,
     "v": "47d997c1"
   },
+  "dragon-d": {
+    "w": 191.65,
+    "h": 132.34,
+    "ox": 95.82,
+    "oy": 82.7,
+    "v": "af6829d2"
+  },
+  "dragon-d2": {
+    "w": 191.65,
+    "h": 132.34,
+    "ox": 95.82,
+    "oy": 82.7,
+    "v": "7f54658f"
+  },
+  "dragon-g": {
+    "w": 191.65,
+    "h": 132.34,
+    "ox": 95.82,
+    "oy": 82.7,
+    "v": "16a54d3b"
+  },
+  "dragon-g2": {
+    "w": 191.65,
+    "h": 132.34,
+    "ox": 95.82,
+    "oy": 82.7,
+    "v": "1d5d80a7"
+  },
   "erable-d": {
     "w": 162.82,
     "h": 105.22,
@@ -1182,6 +1390,34 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "oy": 61.02,
     "v": "17ef2ab8"
   },
+  "forge-volcan-d": {
+    "w": 162.82,
+    "h": 106.91,
+    "ox": 81.41,
+    "oy": 64.28,
+    "v": "75c692e4"
+  },
+  "forge-volcan-d2": {
+    "w": 162.82,
+    "h": 106.91,
+    "ox": 81.41,
+    "oy": 64.28,
+    "v": "ed26810a"
+  },
+  "forge-volcan-g": {
+    "w": 162.82,
+    "h": 106.91,
+    "ox": 81.41,
+    "oy": 64.28,
+    "v": "6906709f"
+  },
+  "forge-volcan-g2": {
+    "w": 162.82,
+    "h": 106.91,
+    "ox": 81.41,
+    "oy": 64.28,
+    "v": "48a1a1dd"
+  },
   "fusee-d": {
     "w": 191.65,
     "h": 139.79,
@@ -1210,6 +1446,34 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "oy": 90.12,
     "v": "eb0e38d9"
   },
+  "geyser-d": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "e29b1979"
+  },
+  "geyser-d2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "6a94c9f8"
+  },
+  "geyser-g": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "c121f165"
+  },
+  "geyser-g2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "efe3fb92"
+  },
   "glycine-d": {
     "w": 162.82,
     "h": 105.22,
@@ -1237,6 +1501,34 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "ox": 81.41,
     "oy": 62.63,
     "v": "243052c8"
+  },
+  "grand-volcan-d": {
+    "w": 191.65,
+    "h": 139.79,
+    "ox": 95.82,
+    "oy": 90.12,
+    "v": "324368f4"
+  },
+  "grand-volcan-d2": {
+    "w": 191.65,
+    "h": 139.79,
+    "ox": 95.82,
+    "oy": 90.12,
+    "v": "23bf2fbe"
+  },
+  "grand-volcan-g": {
+    "w": 191.65,
+    "h": 139.79,
+    "ox": 95.82,
+    "oy": 90.12,
+    "v": "62f4265a"
+  },
+  "grand-volcan-g2": {
+    "w": 191.65,
+    "h": 139.79,
+    "ox": 95.82,
+    "oy": 90.12,
+    "v": "004d2cb1"
   },
   "grande-paroi-d": {
     "w": 228.35,
@@ -1714,6 +2006,34 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "oy": 81.21,
     "v": "e8b00b14"
   },
+  "mare-lave-d": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "986f208a"
+  },
+  "mare-lave-d2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "549a220f"
+  },
+  "mare-lave-g": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "f65848d2"
+  },
+  "mare-lave-g2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "542394a3"
+  },
   "moai-d": {
     "w": 162.82,
     "h": 105.22,
@@ -1826,6 +2146,34 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "oy": 64.28,
     "v": "a8e5b303"
   },
+  "nid-dragon-d": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "3109c444"
+  },
+  "nid-dragon-d2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "70e8baaa"
+  },
+  "nid-dragon-g": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "ba4e8617"
+  },
+  "nid-dragon-g2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "025b2ee9"
+  },
   "oasis-d": {
     "w": 191.65,
     "h": 130.88,
@@ -1881,6 +2229,34 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "ox": 95.82,
     "oy": 73.79,
     "v": "99a6ced5"
+  },
+  "orgues-basalte-d": {
+    "w": 162.82,
+    "h": 107.67,
+    "ox": 81.41,
+    "oy": 65.08,
+    "v": "3874f3c5"
+  },
+  "orgues-basalte-d2": {
+    "w": 162.82,
+    "h": 107.67,
+    "ox": 81.41,
+    "oy": 65.08,
+    "v": "e1093edf"
+  },
+  "orgues-basalte-g": {
+    "w": 162.82,
+    "h": 107.67,
+    "ox": 81.41,
+    "oy": 65.08,
+    "v": "d5ae7b27"
+  },
+  "orgues-basalte-g2": {
+    "w": 162.82,
+    "h": 107.67,
+    "ox": 81.41,
+    "oy": 65.08,
+    "v": "6370fa4b"
   },
   "palais-glace-d": {
     "w": 191.65,
@@ -2358,6 +2734,62 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "oy": 62.63,
     "v": "5efeda8b"
   },
+  "source-chaude-d": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "8ed5922d"
+  },
+  "source-chaude-d2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "d468f2e6"
+  },
+  "source-chaude-g": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "09710eea"
+  },
+  "source-chaude-g2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "60ac8a44"
+  },
+  "station-volcan-d": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "7af721d3"
+  },
+  "station-volcan-d2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "a09d8a1c"
+  },
+  "station-volcan-g": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "220a8c45"
+  },
+  "station-volcan-g2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "287f36d2"
+  },
   "statue-d": {
     "w": 162.82,
     "h": 103.61,
@@ -2399,6 +2831,34 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "ox": 114.2,
     "oy": 82.21,
     "v": "cdd3014b"
+  },
+  "temple-feu-d": {
+    "w": 162.82,
+    "h": 106.91,
+    "ox": 81.41,
+    "oy": 64.28,
+    "v": "0579eef1"
+  },
+  "temple-feu-d2": {
+    "w": 162.82,
+    "h": 106.91,
+    "ox": 81.41,
+    "oy": 64.28,
+    "v": "74d522d4"
+  },
+  "temple-feu-g": {
+    "w": 162.82,
+    "h": 106.91,
+    "ox": 81.41,
+    "oy": 64.28,
+    "v": "d9b4384c"
+  },
+  "temple-feu-g2": {
+    "w": 162.82,
+    "h": 106.91,
+    "ox": 81.41,
+    "oy": 64.28,
+    "v": "b103a88c"
   },
   "temple-g": {
     "w": 228.35,
@@ -2653,6 +3113,9 @@ export const NUIT_RACCORDS: Record<string, string> = {
   "arbre-givre-d2-0": "41dcf86f",
   "arbre-givre-g-0": "7c961574",
   "arbre-givre-g2-0": "8293efce",
+  "arbres-braise-d-0": "3e48b518",
+  "arbres-braise-d2-0": "a17dee8c",
+  "arbres-braise-g-0": "7d71b4d9",
   "arche-d-0": "0256dbbd",
   "arche-d2-0": "821bf118",
   "arche-g-0": "7df8bdbe",
@@ -2681,6 +3144,10 @@ export const NUIT_RACCORDS: Record<string, string> = {
   "cascade-glace-d2-0": "5bc7aa13",
   "cascade-glace-g-0": "37465e0f",
   "cascade-glace-g2-0": "c2aecf11",
+  "cascade-lave-d-0": "e4be1f22",
+  "cascade-lave-d2-0": "47ce16c0",
+  "cascade-lave-g-0": "7458ea73",
+  "cascade-lave-g2-0": "55282c43",
   "cerisier-d-0": "1d41f0bf",
   "cerisier-d2-0": "4688d383",
   "cerisier-g-0": "ab2badf9",
@@ -2709,6 +3176,14 @@ export const NUIT_RACCORDS: Record<string, string> = {
   "cytise-d2-0": "c320e76b",
   "cytise-g-0": "3be149e0",
   "cytise-g2-0": "96e064f0",
+  "dragon-d-0": "42ab9ed2",
+  "dragon-d-1": "7f59efb1",
+  "dragon-d2-0": "da9dd7f1",
+  "dragon-d2-1": "56ad1816",
+  "dragon-g-0": "070a79ec",
+  "dragon-g-1": "a53ca4e3",
+  "dragon-g2-0": "603a63f5",
+  "dragon-g2-1": "480af446",
   "falaise-d-0": "c3397678",
   "falaise-d2-0": "8dcbe29d",
   "falaise-g-0": "1953f94b",
@@ -2729,14 +3204,30 @@ export const NUIT_RACCORDS: Record<string, string> = {
   "fontaine-g2-1": "e2780c9c",
   "fontaine-g2-2": "72a0ab41",
   "fontaine-g2-3": "8e4b685e",
+  "forge-volcan-d-0": "0f4d4797",
+  "forge-volcan-d2-0": "81c3c4a0",
+  "forge-volcan-g-0": "61e87935",
+  "forge-volcan-g2-0": "d4b57eee",
   "fusee-d-0": "e9ae7148",
   "fusee-d2-0": "08c513a4",
   "fusee-g-0": "c2b80c4e",
   "fusee-g2-0": "9242f67c",
+  "geyser-d-0": "d1f56756",
+  "geyser-d2-0": "c24b302c",
+  "geyser-g-0": "6ff71a8a",
+  "geyser-g2-0": "31390f41",
   "glycine-d-0": "c5bebe0a",
   "glycine-d2-0": "69d78a79",
   "glycine-g-0": "57083c1e",
   "glycine-g2-0": "b22a001e",
+  "grand-volcan-d-0": "92ff9f5f",
+  "grand-volcan-d-1": "dc84e69a",
+  "grand-volcan-d2-0": "d812faf3",
+  "grand-volcan-d2-1": "5c0204de",
+  "grand-volcan-g-0": "7224c6c2",
+  "grand-volcan-g-1": "4f45ccf2",
+  "grand-volcan-g2-0": "4729da6f",
+  "grand-volcan-g2-1": "2497e8ac",
   "grande-paroi-d-0": "61697991",
   "grande-paroi-d2-0": "f0670329",
   "grande-paroi-g-0": "2dca0914",
@@ -2813,6 +3304,10 @@ export const NUIT_RACCORDS: Record<string, string> = {
   "marche-noel-g-1": "b42b0a35",
   "marche-noel-g2-0": "e488e5b7",
   "marche-noel-g2-1": "a59139cf",
+  "mare-lave-d-0": "81b06834",
+  "mare-lave-d2-0": "6f42fba8",
+  "mare-lave-g-0": "a7e7cbde",
+  "mare-lave-g2-0": "55e3cbe9",
   "moai-d-0": "ef389362",
   "moai-d2-0": "9e4263be",
   "moai-g-0": "60e7deee",
@@ -2829,6 +3324,10 @@ export const NUIT_RACCORDS: Record<string, string> = {
   "moulin-g-1": "6afb9346",
   "moulin-g2-0": "1c17531a",
   "moulin-g2-1": "4211fa6c",
+  "nid-dragon-d-0": "bdbe3cf8",
+  "nid-dragon-d2-0": "d8676126",
+  "nid-dragon-g-0": "2a11e2d8",
+  "nid-dragon-g2-0": "b77a27ec",
   "oasis-d-0": "baab4e7a",
   "oasis-d-1": "49444a54",
   "oasis-d2-0": "9bebdac8",
@@ -2841,6 +3340,10 @@ export const NUIT_RACCORDS: Record<string, string> = {
   "observatoire-d2-0": "2a637940",
   "observatoire-g-0": "1edad045",
   "observatoire-g2-0": "097a6a24",
+  "orgues-basalte-d-0": "b601c65b",
+  "orgues-basalte-d2-0": "000ec497",
+  "orgues-basalte-g-0": "ef641f02",
+  "orgues-basalte-g2-0": "985cb3dc",
   "palais-glace-d-0": "43b55016",
   "palais-glace-d-1": "36133067",
   "palais-glace-d2-0": "2489036a",
@@ -2913,12 +3416,24 @@ export const NUIT_RACCORDS: Record<string, string> = {
   "souk-d2-0": "5f458bdc",
   "souk-g-0": "e035c056",
   "souk-g2-0": "abba3822",
+  "source-chaude-d-0": "2ba79bcc",
+  "source-chaude-d2-0": "f46f7a09",
+  "source-chaude-g-0": "38978fc7",
+  "source-chaude-g2-0": "71761a3f",
+  "station-volcan-d-0": "12f14f99",
+  "station-volcan-d2-0": "b4630674",
+  "station-volcan-g-0": "901752f7",
+  "station-volcan-g2-0": "a0176b3a",
   "statue-d-0": "a6b156be",
   "statue-d2-0": "4d12186d",
   "statue-g-0": "c7ad34cb",
   "statue-g2-0": "468ae548",
   "temple-d-0": "b8879590",
   "temple-d2-0": "38641d75",
+  "temple-feu-d-0": "5ebaeaa6",
+  "temple-feu-d2-0": "c56f70e7",
+  "temple-feu-g-0": "bd188f4f",
+  "temple-feu-g2-0": "6c044f82",
   "temple-g-0": "d347be5e",
   "temple-g2-0": "00e27890",
   "temple-sables-d-0": "188cc1f8",

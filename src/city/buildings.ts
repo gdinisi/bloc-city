@@ -1,5 +1,5 @@
 export type Rarity = 'commun' | 'rare' | 'epique' | 'legendaire' | 'merveille'
-export type BuildingCat = 'maisons' | 'commerces' | 'parcs' | 'hiver' | 'desert' | 'escalade' | 'monuments' | 'merveilles'
+export type BuildingCat = 'maisons' | 'commerces' | 'parcs' | 'hiver' | 'desert' | 'volcan' | 'escalade' | 'monuments' | 'merveilles'
 
 export type Kind =
   | 'house'
@@ -54,12 +54,13 @@ export interface Building {
 
 /* ---------- Sols à thème ---------- */
 
-export type Sol = 'herbe' | 'fleurs' | 'sable' | 'neige'
+export type Sol = 'herbe' | 'fleurs' | 'sable' | 'volcan' | 'neige'
 /** Du moins au plus prioritaire : un sol déborde sur ses voisins qui le précèdent dans la liste */
 export const SOLS_THEME: { id: Sol; name: string }[] = [
   { id: 'herbe', name: 'Prairie' },
   { id: 'fleurs', name: 'Fleurs' },
   { id: 'sable', name: 'Désert' },
+  { id: 'volcan', name: 'Volcan' },
   { id: 'neige', name: 'Neige' },
 ]
 
@@ -83,6 +84,7 @@ export const CATS: Record<BuildingCat, { label: string; emoji: string }> = {
   parcs: { label: 'Parcs & nature', emoji: '🌳' },
   hiver: { label: 'Hiver', emoji: '❄️' },
   desert: { label: 'Désert', emoji: '🏜️' },
+  volcan: { label: 'Volcan', emoji: '🌋' },
   escalade: { label: 'Escalade', emoji: '🧗' },
   monuments: { label: 'Monuments', emoji: '🗼' },
   merveilles: { label: 'Merveilles', emoji: '✨' },
@@ -151,6 +153,20 @@ export const BUILDINGS: Building[] = [
   { id: 'temple-sables', name: 'Temple ensablé', rarity: 'epique', cat: 'desert', kind: 'temple', color: '#e2bd8a', accent: '#2b7fa0', h: 34, sol: 'sable' },
   { id: 'oasis', name: 'Oasis', rarity: 'epique', cat: 'desert', kind: 'water', color: '#22a5b5', accent: '#5f9a3c', h: 0, size: 2, sol: 'sable' },
   { id: 'palais-sables', name: 'Palais des sables', rarity: 'legendaire', cat: 'desert', kind: 'castle', color: '#e2bd8a', accent: '#1b8a9a', h: 40, size: 2, sol: 'sable' },
+
+  // Volcan
+  { id: 'geyser', name: 'Geyser', rarity: 'commun', cat: 'volcan', kind: 'fountain', color: '#2f9fb0', accent: '#e39a34', h: 34, sol: 'volcan' },
+  { id: 'orgues-basalte', name: 'Orgues de basalte', rarity: 'commun', cat: 'volcan', kind: 'cliff', color: '#766962', accent: '#e8453c', h: 44, sol: 'volcan' },
+  { id: 'mare-lave', name: 'Mare de lave', rarity: 'commun', cat: 'volcan', kind: 'water', color: '#f0641f', accent: '#564b4d', h: 6, sol: 'volcan' },
+  { id: 'arbres-braise', name: 'Arbres de braise', rarity: 'commun', cat: 'volcan', kind: 'tree', color: '#c9361a', accent: '#2c2325', h: 34, sol: 'volcan' },
+  { id: 'source-chaude', name: 'Source chaude', rarity: 'rare', cat: 'volcan', kind: 'water', color: '#5cc0c4', accent: '#465a66', h: 22, sol: 'volcan' },
+  { id: 'forge-volcan', name: 'Forge du volcan', rarity: 'rare', cat: 'volcan', kind: 'house', color: '#6f6264', accent: '#ff7a18', h: 28, sol: 'volcan' },
+  { id: 'nid-dragon', name: 'Nid de dragon', rarity: 'rare', cat: 'volcan', kind: 'garden', color: '#5e4334', accent: '#1f8c6e', h: 22, sol: 'volcan' },
+  { id: 'station-volcan', name: 'Station des vulcanologues', rarity: 'rare', cat: 'volcan', kind: 'observatory', color: '#f1efe9', accent: '#e8672a', h: 28, sol: 'volcan' },
+  { id: 'cascade-lave', name: 'Cascade de lave', rarity: 'epique', cat: 'volcan', kind: 'cliff', color: '#564b4d', accent: '#ff7a18', h: 40, sol: 'volcan' },
+  { id: 'temple-feu', name: 'Temple du feu', rarity: 'epique', cat: 'volcan', kind: 'pyramid', color: '#8a7873', accent: '#ff7a18', h: 38, sol: 'volcan' },
+  { id: 'dragon', name: 'Dragon et son trésor', rarity: 'epique', cat: 'volcan', kind: 'statue', color: '#b3202a', accent: '#ffc53d', h: 40, size: 2, sol: 'volcan' },
+  { id: 'grand-volcan', name: 'Grand volcan', rarity: 'legendaire', cat: 'volcan', kind: 'cliff', color: '#5b4a48', accent: '#ff7a18', h: 70, size: 2, sol: 'volcan' },
 
   // ---------- Escalade ----------
   { id: 'bloc', name: 'Bloc de pierre', rarity: 'commun', cat: 'escalade', kind: 'boulder', color: '#9aa5b1', accent: '#ff595e', h: 14 },

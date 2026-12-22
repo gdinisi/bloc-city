@@ -5401,7 +5401,7 @@ body.sans-defilement {
 
 /* Outil « Sol » de la ville : thème d'une case ou de toute l'île */
 .sol-outil { display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; }
-.sol-choix { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.sol-choix { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
 .sol-choix button {
   display: flex;
   flex-direction: column;

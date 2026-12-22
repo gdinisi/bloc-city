@@ -206,7 +206,7 @@ def mat_roche():
     mul = N.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 1.0
     L.new(ocre.outputs[2], mul.inputs[6]); L.new(gris.outputs['Color'], mul.inputs[7])
     tein = N.new('ShaderNodeMix'); tein.data_type = 'RGBA'; tein.blend_type = 'MULTIPLY'; tein.inputs['Factor'].default_value = 1.0
-    L.new(mul.outputs[2], tein.inputs[6]); tein.inputs[7].default_value = {'sable': (1.5, 1.12, 0.76, 1), 'neige': (0.82, 0.92, 1.12, 1)}.get(THEME, (1, 1, 1, 1))
+    L.new(mul.outputs[2], tein.inputs[6]); tein.inputs[7].default_value = {'sable': (1.5, 1.12, 0.76, 1), 'neige': (0.82, 0.92, 1.12, 1), 'volcan': (0.44, 0.38, 0.4, 1)}.get(THEME, (1, 1, 1, 1))
     L.new(tein.outputs[2], b.inputs['Base Color'])
     # relief : fissures creusées + grain
     gr = N.new('ShaderNodeTexNoise'); gr.inputs['Scale'].default_value = 40
@@ -261,7 +261,7 @@ def retombee(u):
 
 
 def mat_terre_sombre():
-    return bpy.data.materials.get('TerreSombre') or _mat('TerreSombre', {'neige': '#8fb0d0', 'sable': '#a37c50'}.get(THEME, '#3b2a1a'), 1.0)
+    return bpy.data.materials.get('TerreSombre') or _mat('TerreSombre', {'neige': '#8fb0d0', 'sable': '#a37c50', 'volcan': '#2a2324'}.get(THEME, '#3b2a1a'), 1.0)
 
 
 def bourrelet(chemin):
@@ -322,6 +322,87 @@ def touffe_orientee(pos, direction, echelle, rnd):
     return tf
 
 
+def mat_lave(nom='Lave', ech=5.0, force=None):
+    """Lave en fusion : jaune vif au cœur, orange, croûte rouge sombre."""
+    m = bpy.data.materials.get(nom)
+    if m:
+        return m
+    m = bpy.data.materials.new(nom); m.use_nodes = True
+    N, L = m.node_tree.nodes, m.node_tree.links
+    b = N.get('Principled BSDF'); b.inputs['Roughness'].default_value = 0.45
+    geo = N.new('ShaderNodeNewGeometry')
+    nz = N.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = ech; nz.inputs['Detail'].default_value = 5; nz.inputs['Distortion'].default_value = 1.2
+    L.new(geo.outputs['Position'], nz.inputs['Vector'])
+    r = N.new('ShaderNodeValToRGB'); e = r.color_ramp.elements
+    e[0].position = 0.3; e[0].color = (0.2, 0.012, 0.006, 1); e[1].position = 0.74; e[1].color = (1.0, 0.62, 0.1, 1)
+    for p, c in ((0.4, (0.62, 0.035, 0.008, 1)), (0.52, (1.0, 0.16, 0.015, 1)), (0.62, (1.0, 0.33, 0.03, 1))):
+        q = e.new(p); q.color = c
+    L.new(nz.outputs['Fac'], r.inputs['Fac']); L.new(r.outputs['Color'], b.inputs['Base Color']); L.new(r.outputs['Color'], b.inputs['Emission Color'])
+    b.inputs['Emission Strength'].default_value = force if force is not None else (1.0 if NUIT else 0.7)
+    bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.4; bp.inputs['Distance'].default_value = 0.02; bp.invert = True
+    L.new(nz.outputs['Fac'], bp.inputs['Height']); L.new(bp.outputs['Normal'], b.inputs['Normal'])
+    return m
+
+
+def coulure(face, uc, larg, long, ph):
+    """Langue de lave qui déborde du plateau et coule sur la paroi, finie par une goutte."""
+    prof = [(-0.3, 0.004), (-0.1, 0.012), (0.03, 0.006), (0.115, -0.035), (0.15, -0.1)] + [(0.15 + 0.012 * math.sin(k * 1.3 + ph), -0.1 - long * (k + 1) / 9) for k in range(9)]
+    n = 10
+    vs, fs = [], []
+    for i, (o, z) in enumerate(prof):
+        t = i / (len(prof) - 1)
+        w = larg * ((0.04, 0.5, 0.95)[i] if i < 3 else 1.3) * (1 + 0.22 * math.sin(i * 1.7 + ph)) * (1 - 0.35 * t) * (1.25 if i == len(prof) - 2 else 0.6 if i == len(prof) - 1 else 1)
+        for k in range(n + 1):
+            a = k / n * math.pi
+            ep = 0.034 * math.sin(a)
+            u = uc + math.cos(a) * w + 0.03 * math.sin(i * 0.9 + ph)
+            vs.append(P_face(face, u, o + (ep if i > 2 else 0), z + (ep if i <= 3 else 0)))
+    for i in range(len(prof) - 1):
+        for k in range(n):
+            a = i * (n + 1) + k
+            fs.append((a, a + 1, a + n + 2, a + n + 1))
+    me = bpy.data.meshes.new('coulure'); me.from_pydata(vs, [], fs); me.materials.append(mat_lave())
+    for p in me.polygons:
+        p.use_smooth = True
+    import bmesh
+    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new('coulure', me); bpy.context.scene.collection.objects.link(o)
+    return o
+
+
+def orgues(face, rnd, u0, u1, H, roche):
+    """Colonnes de basalte à six pans, serrées, cassées à des profondeurs différentes (un seul maillage)."""
+    vs, fs = [], []
+
+    def troncon(x, y, z0, z1, q, rot):
+        i = len(vs)
+        e = 0.014
+        for z, k in ((z0, 1 - e / q), (z0 + e, 1), (z1 - e, 1), (z1, 1 - e / q)):
+            vs.extend((x + math.cos(rot + p * math.pi / 3) * q * k, y + math.sin(rot + p * math.pi / 3) * q * k, z) for p in range(6))
+        for g in range(3):
+            fs.extend((i + g * 6 + p, i + g * 6 + (p + 1) % 6, i + g * 6 + 6 + (p + 1) % 6, i + g * 6 + 6 + p) for p in range(6))
+        fs.append(tuple(i + 18 + p for p in range(6)))
+    r = 0.115
+    for rang, retrait in enumerate((0.0, 0.1)):
+        u = u0 + (0.0 if rang else -0.06)
+        while u < u1:
+            q = r * rnd.uniform(0.85, 1.15)
+            uc = min(max(u + q * 0.85, u0 + q * 0.6), u1 - q * 0.6)
+            s_ = rnd.uniform(-0.035, 0.03) - retrait
+            z = -0.08
+            while z > -H + 0.01:  # tronçons légèrement décalés
+                l = min(z + H, rnd.uniform(0.28, 0.6))
+                if z + H - l < 0.14:
+                    l = z + H
+                x, y, _ = P_face(face, uc, s_, 0)
+                troncon(x + rnd.uniform(-0.006, 0.006), y + rnd.uniform(-0.006, 0.006), z - l, z - 0.006, q, rnd.uniform(-0.12, 0.12) + (math.pi / 6 if face == 'g' else 0))
+                z -= l
+            u += q * 1.62
+    me = bpy.data.meshes.new('orgues'); me.from_pydata(vs, [], fs); me.materials.append(roche)
+    o = bpy.data.objects.new('orgues', me); bpy.context.scene.collection.objects.link(o)
+    return [o]
+
+
 def decor_rebord(face, rnd, u0, u1):
     """Touffes dressées sur le rebord et brins qui pendent sous les festons."""
     nx, ny = NORMALE[face]
@@ -335,6 +416,11 @@ def decor_rebord(face, rnd, u0, u1):
             o = bpy.context.active_object; o.data.materials.append(glace); objs.append(o)
         return objs
     if THEME == 'sable':
+        return objs
+    if THEME == 'volcan':  # coulures de lave par-dessus le bord
+        for uc in ((-0.72, 0.62) if u1 - u0 > 2.5 else ((u0 + u1) / 2,)):
+            uc += rnd.uniform(-0.12, 0.12)
+            objs.append(coulure(face, uc, rnd.uniform(0.05, 0.075), rnd.uniform(0.3, 0.52), rnd.uniform(0, 9)))
         return objs
     for _ in range(int(34 * (u1 - u0) / 3)):
         u, o = rnd.uniform(u0 + 0.03, u1 - 0.03), rnd.uniform(-0.26, 0.09)
@@ -379,8 +465,10 @@ def paroi(face, h, seed=1, u_fin=1.5, avec_bord=True):
     fond.materials.append(roche)
     fo = bpy.data.objects.new('fond', fond); bpy.context.scene.collection.objects.link(fo); objs.append(fo)
     # strates : rangées décalées, blocs qui se recouvrent ; le haut passe sous le bord d'herbe
-    rangs = max(1, int(math.ceil(H / 0.3)))
-    hr = (H - 0.05) / rangs
+    if THEME == 'volcan':
+        objs += orgues(face, rnd, u0, u1, H, roche)
+    rangs = 0 if THEME == 'volcan' else max(1, int(math.ceil(H / 0.3)))
+    hr = (H - 0.05) / max(1, rangs)
     for r in range(rangs):
         zc = -0.05 - (r + 0.5) * hr
         hz = hr * rnd.uniform(1.05, 1.3)
@@ -441,7 +529,7 @@ def pied(face, seed=5):
             o2 = bloc_roche(P(u + rnd.uniform(-0.25, 0.25), rnd.uniform(0.08, 0.38), c * 0.2), (c * 1.3, c, c * 0.8), rnd, roche)
             o2.rotation_euler = (0, 0, rnd.uniform(0, math.tau))
             objs.append(o2)
-        u += rnd.uniform(0.45, 0.9)
+        u += rnd.uniform(0.2, 0.42) if THEME == 'volcan' else rnd.uniform(0.45, 0.9)
     # petits buissons
     for _ in range(3 if verte else 0):
         bu = rnd.uniform(-1.2, 1.2)
@@ -770,7 +858,7 @@ def paroi_combo(hg, hd, seed=1):
 # même thème se raccordent sans trait ; les variantes ne diffèrent qu'au centre de la case.
 # « bord-<thème>-<masque> » : le thème déborde en bord irrégulier sur une case d'un autre thème (masque de ses
 # 8 voisins de ce thème, comme pour le rivage). Priorité dans l'appli : prairie < fleurs < sable < neige.
-THEMES = ('herbe', 'fleurs', 'neige', 'sable')
+THEMES = ('herbe', 'fleurs', 'neige', 'sable', 'volcan')
 THEME = 'herbe'
 _mat_herbe_base = mat_herbe
 
@@ -792,13 +880,29 @@ def math_n(N, L, op, a, b=None):
     return n.outputs[0]
 
 
+def _images_sol(noms, couches, n):
+    res = []
+    for nom, a in zip(noms, couches):
+        im = bpy.data.images.new(nom, n, n, float_buffer=True)
+        im.colorspace_settings.name = 'Non-Color'
+        im.pixels.foreach_set(a.astype(np.float32).ravel())
+        im.pack()
+        res.append(im)
+    return tuple(res)
+
+
 def textures_sol(theme, n=1024):
     """Couleur et relief d'un sol, calculés d'avance : bruits PÉRIODIQUES (filtrés dans le domaine des fréquences),
     période = une case. Relief : canal rouge ; canal vert : grain qui effiloche les bords."""
-    noms = (f'sol-{theme}-coul', f'sol-{theme}-haut')
+    noms = (f'sol-{theme}-coul', f'sol-{theme}-haut') + ((f'sol-{theme}-lave',) if theme == 'volcan' else ())
     if bpy.data.images.get(noms[0]):
         return tuple(bpy.data.images[x] for x in noms)
-    rg = np.random.default_rng({'herbe': 3, 'neige': 4, 'sable': 5}[theme])
+    # le volcan est long à calculer : gardé sur le disque (atelier-ville/out/, hors dépôt), à effacer si sa recette change
+    cache = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out', f'texture-{theme}-{n}.npz')
+    if theme == 'volcan' and os.path.exists(cache):
+        d_ = np.load(cache)
+        return _images_sol(noms, [d_[k_] for k_ in sorted(d_.files)], n)
+    rg = np.random.default_rng({'herbe': 3, 'neige': 4, 'sable': 5, 'volcan': 11}[theme])
     k = np.hypot(np.fft.fftfreq(n)[:, None] * n, np.fft.fftfreq(n)[None, :] * n)
 
     def nuage(k0, k1=0.0, pente=0.0):
@@ -816,6 +920,37 @@ def textures_sol(theme, n=1024):
         g = nuage(5, 1.2, 0.5)
         base = mix((0.69, 0.83, 0.99), (0.75, 0.87, 1.0), 0.5 + 0.3 * g)
         haut = 0.5 + 0.1 * g + 0.022 * nuage(30, 8, 0.7)
+    elif theme == 'volcan':
+        def dalles(nb, onde):
+            """Dalles de basalte (cellules de Voronoï périodiques) : distance à la fissure la plus proche, teinte par dalle."""
+            c = int(round(nb ** 0.5))
+            px, py = [((g_ + 0.5 + rg.uniform(-0.38, 0.38, (c, c))) / c).ravel() for g_ in np.meshgrid(np.arange(c), np.arange(c))]
+            u, v = X + onde * nuage(9, 1, 0.8), Y + onde * nuage(9, 1, 0.8)
+            ecart = lambda a: a - np.round(a)
+            d1, qui = np.full((n, n), 9.0), np.zeros((n, n), int)
+            for i in range(len(px)):
+                d = np.hypot(ecart(px[i] - u), ecart(py[i] - v))
+                m_ = d < d1
+                d1[m_] = d[m_]; qui[m_] = i
+            ax, ay = ecart(px[qui] - u), ecart(py[qui] - v)
+            bord = np.full((n, n), 9.0)
+            for i in range(len(px)):
+                bx, by = ecart(px[i] - u), ecart(py[i] - v)
+                ex, ey = bx - ax, by - ay
+                l = np.hypot(ex, ey)
+                ok = (l > 1e-6) & (qui != i)
+                bord = np.where(ok, np.minimum(bord, np.abs((ax + bx) * ex + (ay + by) * ey) / np.maximum(l, 1e-6) / 2), bord)
+            return bord, rg.uniform(-1, 1, len(px))[qui]
+        pas = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
+        gros, teinte = dalles(16, 0.012)
+        fin_, teinte2 = dalles(144, 0.006)
+        grain = nuage(260, 50)
+        larg_ = 0.0085 * (1 + 0.35 * nuage(6, 0, 0.8))
+        creux = pas(0.0, 1.0, gros / np.maximum(larg_, 0.003)); petit = pas(0.0, 0.0035, fin_)
+        base = mix(lin('#564d50'), lin('#7b6f6c'), 0.5 + 0.22 * teinte + 0.1 * teinte2 + 0.16 * nuage(5, 0, 0.8))
+        base = base * (1 + 0.07 * np.clip(grain, -2.5, 2.5))[..., None] * (0.72 + 0.28 * petit)[..., None] * (0.3 + 0.7 * creux)[..., None]
+        haut = 0.25 + 0.5 * pas(0.0, 0.03, gros) ** 0.6 + 0.09 * petit + 0.05 * teinte + 0.035 * grain
+        lave = (1 - creux, np.exp(-(gros / 0.026) ** 2), np.clip(0.5 + 0.9 * (nuage(3.2, 0, 0.6) - 0.75), 0, 1))
     else:
         onde = np.sin(math.tau * (6 * X + 11 * Y) + 1.5 * nuage(5, 0, 0.8))
         ride = (0.5 + 0.5 * onde) ** 1.4 * np.clip(0.55 + 0.35 * nuage(3, 0, 0.8), 0.12, 1)
@@ -824,14 +959,14 @@ def textures_sol(theme, n=1024):
         base = base * (1 - 0.2 * ride[..., None] * np.array([0.6, 0.9, 1.25])) * (1 + 0.035 * np.clip(grain, -2.5, 2.5))[..., None]
         haut = 0.5 - 0.42 * ride + 0.03 * grain
     un = np.ones((n, n))
-    res = []
-    for nom, a in ((noms[0], np.dstack([np.clip(base, 0, 1), un])), (noms[1], np.dstack([np.clip(haut, 0, 1), np.clip(0.5 + 0.2 * nuage(60, 10), 0, 1), un * 0, un]))):
-        im = bpy.data.images.new(nom, n, n, float_buffer=True)
-        im.colorspace_settings.name = 'Non-Color'
-        im.pixels.foreach_set(a.astype(np.float32).ravel())
-        im.pack()
-        res.append(im)
-    return tuple(res)
+    couches = [np.dstack([np.clip(base, 0, 1), un]), np.dstack([np.clip(haut, 0, 1), np.clip(0.5 + 0.2 * nuage(60, 10), 0, 1), un * 0, un])]
+    if theme == 'volcan':
+        couches.append(np.dstack([*lave, un]))
+    if theme == 'volcan':
+        os.makedirs(os.path.dirname(cache), exist_ok=True)
+        np.savez(cache + '.tmp.npz', **{f'c{k_}': a.astype(np.float32) for k_, a in enumerate(couches)})
+        os.replace(cache + '.tmp.npz', cache)
+    return _images_sol(noms, couches, n)
 
 
 def mat_theme(theme, variante=None, fondu=False):
@@ -845,14 +980,14 @@ def mat_theme(theme, variante=None, fondu=False):
     N, L = m.node_tree.nodes, m.node_tree.links
     b = N.get('Principled BSDF')
     b.inputs['Roughness'].default_value = 0.7 if theme == 'neige' else 1.0
-    b.inputs['Specular IOR Level'].default_value = {'neige': 0.25, 'sable': 0.1}.get(theme, 0.5)
+    b.inputs['Specular IOR Level'].default_value = {'neige': 0.25, 'sable': 0.1, 'volcan': 0.3}.get(theme, 0.5)
     geo = N.new('ShaderNodeNewGeometry')
     uv = N.new('ShaderNodeVectorMath'); uv.operation = 'SCALE'; uv.inputs['Scale'].default_value = 1 / 3
     L.new(geo.outputs['Position'], uv.inputs[0])
     tx = []
     for im in textures_sol(theme):
         t = N.new('ShaderNodeTexImage'); t.image = im; L.new(uv.outputs[0], t.inputs['Vector']); tx.append(t.outputs['Color'])
-    col = tx[0]
+    col, var = tx[0], None
     canaux = N.new('ShaderNodeSeparateColor'); L.new(tx[1], canaux.inputs[0])
     if variante is not None:
         # nuance propre à la case, nulle sur ses bords : les variantes se raccordent
@@ -863,10 +998,22 @@ def mat_theme(theme, variante=None, fondu=False):
         L.new(dec.outputs[0], nv.inputs['Vector'])
         mx = math_n(N, L, 'MAXIMUM', math_n(N, L, 'ABSOLUTE', sep.outputs[0]), math_n(N, L, 'ABSOLUTE', sep.outputs[1]))
         var = math_n(N, L, 'MULTIPLY', math_n(N, L, 'SUBTRACT', nv.outputs['Fac'], 0.5), plage_d(N, L, 0.75, 1.45, mx, 'SMOOTHSTEP', 1.0, 0.0))
-        e = {'herbe': 0.22, 'neige': 0.03, 'sable': 0.08}[theme]
+        e = {'herbe': 0.22, 'neige': 0.03, 'sable': 0.08, 'volcan': 0.1}[theme]
         col = melange(N, L, 1.0, col, melange(N, L, plage_d(N, L, -0.17, 0.17, var, 'LINEAR'), (1 - e, 1 - e * 0.8, 1 - e * 0.7), (1 + e, 1 + e * 0.8, 1 + e * 0.7)), 'MULTIPLY')
+    if theme == 'volcan':
+        # lave au fond de quelques fissures : la même partout sur les bords de la case, propre à la variante au milieu
+        sl = N.new('ShaderNodeSeparateColor'); L.new(tx[2], sl.inputs[0])
+        ou = sl.outputs[2]
+        if var is not None:
+            ou = math_n(N, L, 'ADD', ou, math_n(N, L, 'MULTIPLY', var, 5.0))
+        ou = plage_d(N, L, 0.42, 0.75, ou)
+        vif, rouge = math_n(N, L, 'MULTIPLY', sl.outputs[0], ou), math_n(N, L, 'MULTIPLY', sl.outputs[1], ou)
+        feu = melange(N, L, plage_d(N, L, 0.25, 0.95, vif), (0.75, 0.045, 0.008), (1.0, 0.36, 0.04))
+        lum = melange(N, L, plage_d(N, L, 0.1, 0.5, vif), melange(N, L, rouge, (0, 0, 0), (0.16, 0.012, 0.003)), feu)
+        col = melange(N, L, plage_d(N, L, 0.1, 0.5, vif), col, feu)
+        L.new(lum, b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 1.1 if NUIT else 0.75
     L.new(col, b.inputs['Base Color'])
-    force, prof = {'herbe': (0.35, 0.03), 'neige': (0.5, 0.12), 'sable': (0.5, 0.05)}[theme]
+    force, prof = {'herbe': (0.35, 0.03), 'neige': (0.5, 0.12), 'sable': (0.5, 0.05), 'volcan': (0.7, 0.07)}[theme]
     bump = N.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = force; bump.inputs['Distance'].default_value = prof
     L.new(canaux.outputs[0], bump.inputs['Height']); L.new(bump.outputs['Normal'], b.inputs['Normal'])
     if fondu:
@@ -876,7 +1023,7 @@ def mat_theme(theme, variante=None, fondu=False):
         if theme == 'neige':  # bord net et bombé
             L.new(plage_d(N, L, 0.46, 0.54, at.outputs['Fac']), b.inputs['Alpha'])
         else:
-            L.new(plage_d(N, L, 0.3, 0.42 if theme != 'sable' else 0.6, s), b.inputs['Alpha'])
+            L.new(plage_d(N, L, 0.3, {'sable': 0.6, 'volcan': 0.46}.get(theme, 0.42), s), b.inputs['Alpha'])
     return m
 
 
@@ -911,6 +1058,13 @@ def semer(theme, rnd, garde, densite=1.0):
         for x, y in tire(5):
             for _ in range(4):
                 poser(maillage_touffe('ts', '#a89a4e'), 'touffe', x + rnd.uniform(-0.03, 0.03), y + rnd.uniform(-0.03, 0.03), 0, rnd.uniform(1.0, 1.7), rnd.uniform(0, 6.3))
+    if theme == 'volcan':
+        for x, y in tire(26):
+            t = rnd.uniform(0.015, 0.05)
+            poser(_mesh('scorie' + str(rnd.randrange(3)), 1.0, rnd.choice(['#3a3234', '#5a4f4e', '#6b4a42'])), 'caillou', x, y, t * 0.25, (t * 1.3, t, t * 0.8), rnd.uniform(0, 6.3))
+        for x, y in tire(4):
+            for _ in range(4):
+                poser(maillage_touffe('tv', '#7f8f5a'), 'touffe', x + rnd.uniform(-0.03, 0.03), y + rnd.uniform(-0.03, 0.03), 0, rnd.uniform(0.9, 1.4), rnd.uniform(0, 6.3))
 
 
 def case_theme(theme, variante):
@@ -921,7 +1075,7 @@ def case_theme(theme, variante):
 def bord_theme(theme, masque):
     """Débordement du thème sur une case voisine d'un autre thème : même distance ondulée que le rivage."""
     carres = [(dx * 3.0 - 1.5, dx * 3.0 + 1.5, -dy * 3.0 - 1.5, -dy * 3.0 + 1.5) for i, (dx, dy) in enumerate(VOISINS8) if masque[i] == '1']
-    large, amp, ep = {'neige': (0.42, 0.2, 0.05), 'sable': (0.46, 0.22, 0.014), 'herbe': (0.2, 0.13, 0.012), 'fleurs': (0.6, 0.25, 0)}[theme]
+    large, amp, ep = {'neige': (0.42, 0.2, 0.05), 'sable': (0.46, 0.22, 0.014), 'herbe': (0.2, 0.13, 0.012), 'fleurs': (0.6, 0.25, 0), 'volcan': (0.42, 0.24, 0.03)}[theme]
 
     def dedans(x, y):  # distance à la limite du débordement (> 0 : dans le thème), distance à la case d'origine
         d = 9.0
@@ -960,7 +1114,7 @@ CASES = {f'{t}-{v}': (t, v) for t in THEMES for v in range(4)}
 # la prairie ne déborde que sur la plage, les fleurs que sur la terre ferme
 BORDS = {f'bord-{t}-{m}': (t, m) for t in THEMES for m in RIVAGES}
 # falaises et pieds enneigés ou de grès (la prairie garde les noms d'origine)
-FALAISES_T = {f'{n.split("-")[0]}-{t}-{n.split("-", 1)[1]}': (t, n) for t in ('neige', 'sable') for n in [*FALAISES, *FALAISES_C, *PIEDS]}
+FALAISES_T = {f'{n.split("-")[0]}-{t}-{n.split("-", 1)[1]}': (t, n) for t in ('neige', 'sable', 'volcan') for n in [*FALAISES, *FALAISES_C, *PIEDS]}
 
 
 def rendre(nom, out):

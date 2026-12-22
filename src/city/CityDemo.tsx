@@ -52,10 +52,37 @@ const desert = (): CityState => {
   }
 }
 
+/** Île volcan (?villedemo=volcan) : les 12 décors, un plateau à falaises, un coin de prairie, de sable et de neige */
+const volcan = (): CityState => {
+  const land: string[] = []
+  const elevation: CityState['elevation'] = {}
+  for (let x = 0; x < 7; x++)
+    for (let y = 0; y < 6; y++) {
+      land.push(`${x},${y}`)
+      if (x < 4 && y < 2) elevation[`${x},${y}`] = 2
+    }
+  const bats: [string, number, number, boolean?, boolean?][] = [
+    ['grand-volcan', 0, 0], ['cascade-lave', 2, 0], ['orgues-basalte', 3, 0], ['arbres-braise', 2, 1], ['nid-dragon', 3, 1],
+    ['temple-feu', 4, 0], ['station-volcan', 5, 0], ['dragon', 4, 1], ['forge-volcan', 6, 1], ['mare-lave', 0, 2], ['geyser', 3, 2], ['source-chaude', 0, 3],
+    ['cascade-lave', 1, 3, true], ['forge-volcan', 2, 3, true], ['station-volcan', 3, 3, true, true], ['temple-feu', 4, 3, true], ['nid-dragon', 5, 3, false, true],
+    ['geyser', 0, 4, true], ['source-chaude', 1, 4, true], ['mare-lave', 3, 4, true], ['cactus', 6, 5], ['igloo', 0, 5], ['cerisier', 3, 5],
+  ]
+  return {
+    ...newCity(),
+    packs: [],
+    land,
+    elevation,
+    solIle: 'volcan',
+    sols: { '3,5': 'herbe', '4,5': 'fleurs' },
+    inventory: { dragon: 1, geyser: 2 },
+    placed: bats.map(([id, x, y, flip, dos], i) => ({ uid: `v${i}`, id, x, y, flip: !!flip, dos: !!dos })),
+  }
+}
+
 /** Page de démo de la ville (mode développement : ?villedemo) — sans compte, rien n'est enregistré */
 export default function CityDemo() {
   const demo = new URLSearchParams(location.search).get('villedemo')
-  const [city, setCity] = useState<CityState>(() => (demo === 'themes' ? themes() : demo === 'desert' ? desert() : {
+  const [city, setCity] = useState<CityState>(() => (demo === 'themes' ? themes() : demo === 'desert' ? desert() : demo === 'volcan' ? volcan() : {
     ...newCity(),
     packs: [],
     lastChestAt: new Date().toISOString(),

@@ -15,7 +15,7 @@ exec(compile(open(_fh, encoding='utf8').read().split('\nCATALOGUE = {')[0], _fh,
 # matière du sable de l'appli : reprise telle quelle de sols.py
 _src = open(os.path.join(ICI_D, 'sols.py'), encoding='utf8').read()
 for _n in ast.parse(_src).body:
-    if isinstance(_n, ast.FunctionDef) and _n.name in ('plage_d', 'melange', 'math_n', 'textures_sol', 'mat_theme'):
+    if isinstance(_n, ast.FunctionDef) and _n.name in ('plage_d', 'melange', 'math_n', '_images_sol', 'textures_sol', 'mat_theme'):
         exec(compile(ast.Module([_n], []), 'sols.py', 'exec'))
 
 CACTUS = ['#2c5a3c', '#3d7348', '#558c52', '#79a862']

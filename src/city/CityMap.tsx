@@ -274,7 +274,7 @@ export function CityMap({ city, readOnly, onTile, onBuilding, onAddCase, selecte
     const rang = SOLS_THEME.findIndex((s) => s.id === theme)
     const dessus = `${theme}-${(((x * 73856093) ^ (y * 19349663)) >>> 3) % 4}`
     /** Roche assortie au sol (la prairie, fleurie ou non, garde la roche grise à bord d'herbe) */
-    const roche = (s: Sol) => (s === 'neige' || s === 'sable' ? `${s}-` : '')
+    const roche = (s: Sol) => (s === 'neige' || s === 'sable' || s === 'volcan' ? `${s}-` : '')
     const fa = `falaise-${roche(theme)}`
     // le pied de la falaise prend le thème de la case d'en bas
     const piedDe = (vx: number, vy: number) => `pied-${roche(isLand(vx, vy) ? solDe(`${vx},${vy}`) : theme)}`
