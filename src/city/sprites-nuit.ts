@@ -32,10 +32,18 @@ export const NUIT_BATS: Record<string, string> = {
   "boulangerie-d2": "f4b60e4e",
   "boulangerie-g": "f94fff94",
   "boulangerie-g2": "dd09b002",
+  "cactus-d": "9315021f",
+  "cactus-d2": "8ff3b790",
+  "cactus-g": "c764648e",
+  "cactus-g2": "860ac2ca",
   "cafe-d": "1f0860dc",
   "cafe-d2": "8b816a6e",
   "cafe-g": "2e548c2c",
   "cafe-g2": "88eabb5e",
+  "caravane-d": "f76c63d9",
+  "caravane-d2": "558b9db6",
+  "caravane-g": "328cd0fa",
+  "caravane-g2": "69d573cb",
   "cascade-glace-d": "33b98f5b",
   "cascade-glace-d2": "067dba64",
   "cascade-glace-g": "c7735803",
@@ -140,6 +148,10 @@ export const NUIT_BATS: Record<string, string> = {
   "maison-rose-d2": "c12be7b1",
   "maison-rose-g": "008efc24",
   "maison-rose-g2": "3319443f",
+  "maison-terre-d": "2a84f265",
+  "maison-terre-d2": "96636b88",
+  "maison-terre-g": "c3a69e1c",
+  "maison-terre-g2": "488ea371",
   "marche-d": "62464cb8",
   "marche-d2": "54bc5d10",
   "marche-g": "194da2ab",
@@ -152,6 +164,10 @@ export const NUIT_BATS: Record<string, string> = {
   "moai-d2": "467af88a",
   "moai-g": "ff10b72f",
   "moai-g2": "442133b2",
+  "montgolfiere-d": "fae89f97",
+  "montgolfiere-d2": "1dc3391f",
+  "montgolfiere-g": "ab36173b",
+  "montgolfiere-g2": "b963418b",
   "moulin-d": "863b90de",
   "moulin-d2": "f25ebcb7",
   "moulin-g": "251fa4ec",
@@ -160,6 +176,10 @@ export const NUIT_BATS: Record<string, string> = {
   "mur-d2": "869144f3",
   "mur-g": "a946a8a1",
   "mur-g2": "c888149e",
+  "oasis-d": "a5b106dd",
+  "oasis-d2": "1ae1a36f",
+  "oasis-g": "30d77760",
+  "oasis-g2": "072f1f93",
   "observatoire-d": "4c90ddae",
   "observatoire-d2": "3bd0e4c9",
   "observatoire-g": "4ba873b1",
@@ -168,6 +188,14 @@ export const NUIT_BATS: Record<string, string> = {
   "palais-glace-d2": "624bf183",
   "palais-glace-g": "9b361172",
   "palais-glace-g2": "b83375ab",
+  "palais-sables-d": "b2ff5db2",
+  "palais-sables-d2": "45e75933",
+  "palais-sables-g": "f8c07609",
+  "palais-sables-g2": "2995896f",
+  "palmeraie-d": "d54ef75b",
+  "palmeraie-d2": "615706e7",
+  "palmeraie-g": "4315ed6f",
+  "palmeraie-g2": "caabc794",
   "patinoire-d": "7a40b978",
   "patinoire-d2": "ab28752c",
   "patinoire-g": "6ff2ee8c",
@@ -180,6 +208,10 @@ export const NUIT_BATS: Record<string, string> = {
   "piste-luge-d2": "b0ce6cb7",
   "piste-luge-g": "5b50d2fd",
   "piste-luge-g2": "70b3f345",
+  "puits-d": "cc3dd2b6",
+  "puits-d2": "06a638c8",
+  "puits-g": "92cc34b3",
+  "puits-g2": "604f5db7",
   "pyramide-d": "0ea0af04",
   "pyramide-d2": "61a6dcdf",
   "pyramide-g": "6005a543",
@@ -216,6 +248,10 @@ export const NUIT_BATS: Record<string, string> = {
   "saule-d2": "c4f8e43e",
   "saule-g": "aa21197a",
   "saule-g2": "f27cfb60",
+  "souk-d": "965aa3af",
+  "souk-d2": "32ed1ac5",
+  "souk-g": "dfe04031",
+  "souk-g2": "2471dc28",
   "statue-d": "9bfd2f12",
   "statue-d2": "12ae7c33",
   "statue-g": "58ed134a",
@@ -224,6 +260,14 @@ export const NUIT_BATS: Record<string, string> = {
   "temple-d2": "3032c0a8",
   "temple-g": "5c7b0383",
   "temple-g2": "5d0f5869",
+  "temple-sables-d": "df14c7dc",
+  "temple-sables-d2": "125f3392",
+  "temple-sables-g": "88dfbc71",
+  "temple-sables-g2": "06d390b7",
+  "tente-berbere-d": "9e16e171",
+  "tente-berbere-d2": "a83ce838",
+  "tente-berbere-g": "c27b08d5",
+  "tente-berbere-g2": "002c528e",
   "tour-eiffel-d": "72fbc300",
   "tour-eiffel-d2": "26539d5a",
   "tour-eiffel-g": "1ec00e98",
@@ -236,6 +280,10 @@ export const NUIT_BATS: Record<string, string> = {
   "tour-verre-d2": "48dd7bda",
   "tour-verre-g": "3b5f6152",
   "tour-verre-g2": "e0a14243",
+  "tours-gres-d": "21632963",
+  "tours-gres-d2": "4552c910",
+  "tours-gres-g": "53eb268d",
+  "tours-gres-g2": "b0dc209f",
   "traineau-d": "57226f46",
   "traineau-d2": "21318c2f",
   "traineau-g": "b0c335ff",
@@ -770,6 +818,34 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "oy": 61.02,
     "v": "559854f5"
   },
+  "cactus-d": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "2314b0d2"
+  },
+  "cactus-d2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "405f247b"
+  },
+  "cactus-g": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "3758fd8e"
+  },
+  "cactus-g2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "fce3435f"
+  },
   "cafe-d": {
     "w": 162.82,
     "h": 103.61,
@@ -797,6 +873,34 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "ox": 81.41,
     "oy": 61.02,
     "v": "c74a1045"
+  },
+  "caravane-d": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "fba792a3"
+  },
+  "caravane-d2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "826b2481"
+  },
+  "caravane-g": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "a332f11c"
+  },
+  "caravane-g2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "b8e02ece"
   },
   "cascade-glace-d": {
     "w": 162.82,
@@ -1526,6 +1630,34 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "oy": 61.02,
     "v": "5e858c00"
   },
+  "maison-terre-d": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "2361a3c7"
+  },
+  "maison-terre-d2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "1296db9d"
+  },
+  "maison-terre-g": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "e13064dc"
+  },
+  "maison-terre-g2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "22464997"
+  },
   "marche-d": {
     "w": 162.82,
     "h": 103.61,
@@ -1610,6 +1742,34 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "oy": 62.63,
     "v": "d849aaf1"
   },
+  "montgolfiere-d": {
+    "w": 162.82,
+    "h": 113.42,
+    "ox": 81.41,
+    "oy": 70.82,
+    "v": "a0140d95"
+  },
+  "montgolfiere-d2": {
+    "w": 162.82,
+    "h": 113.42,
+    "ox": 81.41,
+    "oy": 70.82,
+    "v": "c26d6cd3"
+  },
+  "montgolfiere-g": {
+    "w": 162.82,
+    "h": 113.42,
+    "ox": 81.41,
+    "oy": 70.82,
+    "v": "1a4de0bf"
+  },
+  "montgolfiere-g2": {
+    "w": 162.82,
+    "h": 113.42,
+    "ox": 81.41,
+    "oy": 70.82,
+    "v": "37395983"
+  },
   "moulin-d": {
     "w": 191.65,
     "h": 130.88,
@@ -1666,6 +1826,34 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "oy": 64.28,
     "v": "a8e5b303"
   },
+  "oasis-d": {
+    "w": 191.65,
+    "h": 130.88,
+    "ox": 95.82,
+    "oy": 81.21,
+    "v": "e2e6896f"
+  },
+  "oasis-d2": {
+    "w": 191.65,
+    "h": 130.88,
+    "ox": 95.82,
+    "oy": 81.21,
+    "v": "f585eca6"
+  },
+  "oasis-g": {
+    "w": 191.65,
+    "h": 130.88,
+    "ox": 95.82,
+    "oy": 81.21,
+    "v": "92fb5130"
+  },
+  "oasis-g2": {
+    "w": 191.65,
+    "h": 130.88,
+    "ox": 95.82,
+    "oy": 81.21,
+    "v": "b5f197bf"
+  },
   "observatoire-d": {
     "w": 191.65,
     "h": 123.42,
@@ -1721,6 +1909,62 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "ox": 95.82,
     "oy": 81.21,
     "v": "37099788"
+  },
+  "palais-sables-d": {
+    "w": 191.65,
+    "h": 132.34,
+    "ox": 95.82,
+    "oy": 82.7,
+    "v": "d5ba7390"
+  },
+  "palais-sables-d2": {
+    "w": 191.65,
+    "h": 132.34,
+    "ox": 95.82,
+    "oy": 82.7,
+    "v": "5181a080"
+  },
+  "palais-sables-g": {
+    "w": 191.65,
+    "h": 132.34,
+    "ox": 95.82,
+    "oy": 82.7,
+    "v": "61f55332"
+  },
+  "palais-sables-g2": {
+    "w": 191.65,
+    "h": 132.34,
+    "ox": 95.82,
+    "oy": 82.7,
+    "v": "41cfb114"
+  },
+  "palmeraie-d": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "fcc24d9f"
+  },
+  "palmeraie-d2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "8f694a81"
+  },
+  "palmeraie-g": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "a26dc3b3"
+  },
+  "palmeraie-g2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "504e018e"
   },
   "patinoire-d": {
     "w": 162.82,
@@ -1805,6 +2049,34 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "ox": 95.82,
     "oy": 81.21,
     "v": "68551c47"
+  },
+  "puits-d": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "ed0b5775"
+  },
+  "puits-d2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "61a8adb7"
+  },
+  "puits-g": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "a7439efe"
+  },
+  "puits-g2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "45e9642f"
   },
   "pyramide-d": {
     "w": 266.77,
@@ -2058,6 +2330,34 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "oy": 62.63,
     "v": "e5278aae"
   },
+  "souk-d": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "2b52b3e9"
+  },
+  "souk-d2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "eff80386"
+  },
+  "souk-g": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "92436f30"
+  },
+  "souk-g2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "5efeda8b"
+  },
   "statue-d": {
     "w": 162.82,
     "h": 103.61,
@@ -2113,6 +2413,62 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "ox": 114.2,
     "oy": 82.21,
     "v": "02c0372d"
+  },
+  "temple-sables-d": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "b8eeac4f"
+  },
+  "temple-sables-d2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "570ebbf5"
+  },
+  "temple-sables-g": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "77a1b865"
+  },
+  "temple-sables-g2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "769e8036"
+  },
+  "tente-berbere-d": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "16903140"
+  },
+  "tente-berbere-d2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "c3e16d74"
+  },
+  "tente-berbere-g": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "d5dc5ff6"
+  },
+  "tente-berbere-g2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "b613373d"
   },
   "tour-eiffel-d": {
     "w": 228.35,
@@ -2198,6 +2554,34 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "oy": 118.23,
     "v": "b2d1ccfd"
   },
+  "tours-gres-d": {
+    "w": 162.82,
+    "h": 108.52,
+    "ox": 81.41,
+    "oy": 65.92,
+    "v": "86e4c5a8"
+  },
+  "tours-gres-d2": {
+    "w": 162.82,
+    "h": 108.52,
+    "ox": 81.41,
+    "oy": 65.92,
+    "v": "0284a560"
+  },
+  "tours-gres-g": {
+    "w": 162.82,
+    "h": 108.52,
+    "ox": 81.41,
+    "oy": 65.92,
+    "v": "7f2a85ba"
+  },
+  "tours-gres-g2": {
+    "w": 162.82,
+    "h": 108.52,
+    "ox": 81.41,
+    "oy": 65.92,
+    "v": "e3c7879a"
+  },
   "traineau-d": {
     "w": 162.82,
     "h": 105.22,
@@ -2281,10 +2665,18 @@ export const NUIT_RACCORDS: Record<string, string> = {
   "boulangerie-d2-0": "9381b1a0",
   "boulangerie-g-0": "e58c280c",
   "boulangerie-g2-0": "4df9fa9b",
+  "cactus-d-0": "df10098c",
+  "cactus-d2-0": "d6399146",
+  "cactus-g-0": "7f5635c4",
+  "cactus-g2-0": "a5bdbc13",
   "cafe-d-0": "c56fb10a",
   "cafe-d2-0": "c9b14d36",
   "cafe-g-0": "0d65b564",
   "cafe-g2-0": "e3b64b80",
+  "caravane-d-0": "b43d857e",
+  "caravane-d2-0": "fb415447",
+  "caravane-g-0": "3af48887",
+  "caravane-g2-0": "f9f91dd0",
   "cascade-glace-d-0": "049d0ed2",
   "cascade-glace-d2-0": "5bc7aa13",
   "cascade-glace-g-0": "37465e0f",
@@ -2409,6 +2801,10 @@ export const NUIT_RACCORDS: Record<string, string> = {
   "maison-rose-d2-0": "a2bd6479",
   "maison-rose-g-0": "43680f95",
   "maison-rose-g2-0": "923f47dc",
+  "maison-terre-d-0": "c16d8c89",
+  "maison-terre-d2-0": "ecd73d35",
+  "maison-terre-g-0": "3d796850",
+  "maison-terre-g2-0": "9643c8a0",
   "marche-noel-d-0": "b0914054",
   "marche-noel-d-1": "35db4adc",
   "marche-noel-d2-0": "4fb65397",
@@ -2421,6 +2817,10 @@ export const NUIT_RACCORDS: Record<string, string> = {
   "moai-d2-0": "9e4263be",
   "moai-g-0": "60e7deee",
   "moai-g2-0": "637aa01f",
+  "montgolfiere-d-0": "a439f14b",
+  "montgolfiere-d2-0": "7366f28c",
+  "montgolfiere-g-0": "f4d88949",
+  "montgolfiere-g2-0": "427f4faf",
   "moulin-d-0": "6d90d4b0",
   "moulin-d-1": "749e886a",
   "moulin-d2-0": "db92004b",
@@ -2429,6 +2829,14 @@ export const NUIT_RACCORDS: Record<string, string> = {
   "moulin-g-1": "6afb9346",
   "moulin-g2-0": "1c17531a",
   "moulin-g2-1": "4211fa6c",
+  "oasis-d-0": "baab4e7a",
+  "oasis-d-1": "49444a54",
+  "oasis-d2-0": "9bebdac8",
+  "oasis-d2-1": "578ef80c",
+  "oasis-g-0": "0ecfee29",
+  "oasis-g-1": "5efc5a0b",
+  "oasis-g2-0": "db9a64a8",
+  "oasis-g2-1": "0c96b084",
   "observatoire-d-0": "c0393b9e",
   "observatoire-d2-0": "2a637940",
   "observatoire-g-0": "1edad045",
@@ -2441,6 +2849,18 @@ export const NUIT_RACCORDS: Record<string, string> = {
   "palais-glace-g-1": "228060c3",
   "palais-glace-g2-0": "4baec313",
   "palais-glace-g2-1": "63d7549a",
+  "palais-sables-d-0": "0bd8c121",
+  "palais-sables-d-1": "39c7dac7",
+  "palais-sables-d2-0": "0428ee7b",
+  "palais-sables-d2-1": "1449ae2e",
+  "palais-sables-g-0": "827c1523",
+  "palais-sables-g-1": "e4a3b6d9",
+  "palais-sables-g2-0": "266f633c",
+  "palais-sables-g2-1": "ce7246c4",
+  "palmeraie-d-0": "c65395b5",
+  "palmeraie-d2-0": "c99bbfd9",
+  "palmeraie-g-0": "10989332",
+  "palmeraie-g2-0": "b4cfcc94",
   "patinoire-d-0": "be91baed",
   "patinoire-d2-0": "506db81c",
   "patinoire-g-0": "b7fb12e6",
@@ -2453,6 +2873,10 @@ export const NUIT_RACCORDS: Record<string, string> = {
   "piste-luge-d2-0": "61930a21",
   "piste-luge-g-0": "2425798d",
   "piste-luge-g2-0": "0e291ea7",
+  "puits-d-0": "6406d716",
+  "puits-d2-0": "db8a9c22",
+  "puits-g-0": "5e16c5ae",
+  "puits-g2-0": "d042165d",
   "refuge-d-0": "8de0cfe0",
   "refuge-d2-0": "8bd6944e",
   "refuge-g-0": "fc97b07b",
@@ -2485,6 +2909,10 @@ export const NUIT_RACCORDS: Record<string, string> = {
   "sapins-neige-d2-0": "7797ad8e",
   "sapins-neige-g-0": "7c8e2c98",
   "sapins-neige-g2-0": "f5fd4966",
+  "souk-d-0": "7286d2c3",
+  "souk-d2-0": "5f458bdc",
+  "souk-g-0": "e035c056",
+  "souk-g2-0": "abba3822",
   "statue-d-0": "a6b156be",
   "statue-d2-0": "4d12186d",
   "statue-g-0": "c7ad34cb",
@@ -2493,6 +2921,14 @@ export const NUIT_RACCORDS: Record<string, string> = {
   "temple-d2-0": "38641d75",
   "temple-g-0": "d347be5e",
   "temple-g2-0": "00e27890",
+  "temple-sables-d-0": "188cc1f8",
+  "temple-sables-d2-0": "fd097d33",
+  "temple-sables-g-0": "6b31cbef",
+  "temple-sables-g2-0": "14d20867",
+  "tente-berbere-d-0": "f53f469a",
+  "tente-berbere-d2-0": "83a19663",
+  "tente-berbere-g-0": "ead88cdf",
+  "tente-berbere-g2-0": "99ddf0ee",
   "tour-eiffel-d-0": "dc3b97dc",
   "tour-eiffel-d-1": "d9107bc1",
   "tour-eiffel-d-2": "d9052ff5",
@@ -2517,6 +2953,10 @@ export const NUIT_RACCORDS: Record<string, string> = {
   "tour-verre-d2-0": "b6d939e6",
   "tour-verre-g-0": "59c6bd60",
   "tour-verre-g2-0": "d1443d6b",
+  "tours-gres-d-0": "e1e45c85",
+  "tours-gres-d2-0": "edf4b534",
+  "tours-gres-g-0": "adcff8ea",
+  "tours-gres-g2-0": "13aa76dc",
   "traineau-d-0": "1524e84c",
   "traineau-d2-0": "75124165",
   "traineau-g-0": "be0a4fab",

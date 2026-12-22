@@ -1,5 +1,5 @@
 export type Rarity = 'commun' | 'rare' | 'epique' | 'legendaire' | 'merveille'
-export type BuildingCat = 'maisons' | 'commerces' | 'parcs' | 'hiver' | 'escalade' | 'monuments' | 'merveilles'
+export type BuildingCat = 'maisons' | 'commerces' | 'parcs' | 'hiver' | 'desert' | 'escalade' | 'monuments' | 'merveilles'
 
 export type Kind =
   | 'house'
@@ -82,6 +82,7 @@ export const CATS: Record<BuildingCat, { label: string; emoji: string }> = {
   commerces: { label: 'Commerces', emoji: '🥐' },
   parcs: { label: 'Parcs & nature', emoji: '🌳' },
   hiver: { label: 'Hiver', emoji: '❄️' },
+  desert: { label: 'Désert', emoji: '🏜️' },
   escalade: { label: 'Escalade', emoji: '🧗' },
   monuments: { label: 'Monuments', emoji: '🗼' },
   merveilles: { label: 'Merveilles', emoji: '✨' },
@@ -136,6 +137,20 @@ export const BUILDINGS: Building[] = [
   { id: 'marche-noel', name: 'Marché de Noël', rarity: 'epique', cat: 'hiver', kind: 'stall', color: '#946342', accent: '#c1272d', h: 20, size: 2, sol: 'neige' },
   { id: 'piste-luge', name: 'Piste de luge', rarity: 'epique', cat: 'hiver', kind: 'cliff', color: '#eef3f8', accent: '#c1272d', h: 24, size: 2, sol: 'neige' },
   { id: 'palais-glace', name: 'Palais de glace', rarity: 'legendaire', cat: 'hiver', kind: 'castle', color: '#a9d2f0', accent: '#3b6fb5', h: 40, size: 2, sol: 'neige' },
+
+  // Désert
+  { id: 'cactus', name: 'Jardin de cactus', rarity: 'commun', cat: 'desert', kind: 'garden', color: '#3f8a4f', accent: '#e8c48f', h: 24, sol: 'sable' },
+  { id: 'palmeraie', name: 'Palmeraie', rarity: 'commun', cat: 'desert', kind: 'tree', color: '#5f9a3c', accent: '#8a5a33', h: 28, sol: 'sable' },
+  { id: 'tente-berbere', name: 'Tente berbère', rarity: 'commun', cat: 'desert', kind: 'stall', color: '#4a3226', accent: '#f2e6cc', h: 14, sol: 'sable' },
+  { id: 'puits', name: 'Puits du désert', rarity: 'commun', cat: 'desert', kind: 'fountain', color: '#d8b88a', accent: '#3f8fc0', h: 14, sol: 'sable' },
+  { id: 'maison-terre', name: 'Maison de terre', rarity: 'rare', cat: 'desert', kind: 'house', color: '#c98d5c', accent: '#2b7fa0', h: 22, roof: 'flat', sol: 'sable' },
+  { id: 'caravane', name: 'Caravane', rarity: 'rare', cat: 'desert', kind: 'statue', color: '#cf9f68', accent: '#a3262f', h: 18, sol: 'sable' },
+  { id: 'souk', name: 'Souk aux épices', rarity: 'rare', cat: 'desert', kind: 'stall', color: '#d3a56e', accent: '#d9442f', h: 20, sol: 'sable' },
+  { id: 'tours-gres', name: 'Tours de grès', rarity: 'rare', cat: 'desert', kind: 'cliff', color: '#cf6f3c', accent: '#f0a02e', h: 44, sol: 'sable' },
+  { id: 'montgolfiere', name: 'Montgolfière', rarity: 'epique', cat: 'desert', kind: 'statue', color: '#e8472f', accent: '#1f7f8b', h: 50, sol: 'sable' },
+  { id: 'temple-sables', name: 'Temple ensablé', rarity: 'epique', cat: 'desert', kind: 'temple', color: '#e2bd8a', accent: '#2b7fa0', h: 34, sol: 'sable' },
+  { id: 'oasis', name: 'Oasis', rarity: 'epique', cat: 'desert', kind: 'water', color: '#22a5b5', accent: '#5f9a3c', h: 0, size: 2, sol: 'sable' },
+  { id: 'palais-sables', name: 'Palais des sables', rarity: 'legendaire', cat: 'desert', kind: 'castle', color: '#e2bd8a', accent: '#1b8a9a', h: 40, size: 2, sol: 'sable' },
 
   // ---------- Escalade ----------
   { id: 'bloc', name: 'Bloc de pierre', rarity: 'commun', cat: 'escalade', kind: 'boulder', color: '#9aa5b1', accent: '#ff595e', h: 14 },

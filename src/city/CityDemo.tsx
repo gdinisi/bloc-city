@@ -34,9 +34,28 @@ const themes = (): CityState => {
   }
 }
 
+/** Île désert (?villedemo=desert) : les 12 décors sur une île prairie, chacun apporte son sable */
+const desert = (): CityState => {
+  const land: string[] = []
+  for (let x = 0; x < 6; x++) for (let y = 0; y < 5; y++) land.push(`${x},${y}`)
+  const bats: [string, number, number, boolean?, boolean?][] = [
+    ['palais-sables', 0, 0], ['tours-gres', 2, 0], ['montgolfiere', 3, 0], ['palmeraie', 4, 0], ['cactus', 5, 0],
+    ['souk', 2, 1], ['maison-terre', 3, 1], ['oasis', 4, 1], ['temple-sables', 0, 2], ['caravane', 1, 2], ['puits', 2, 2], ['tente-berbere', 3, 2],
+    ['maison-terre', 0, 3, true], ['souk', 1, 3, false, true], ['montgolfiere', 2, 3, true, true], ['caravane', 3, 3, true], ['cerisier', 0, 4], ['tente-berbere', 5, 4, true],
+  ]
+  return {
+    ...newCity(),
+    packs: [],
+    land,
+    inventory: { cactus: 2, puits: 1 },
+    placed: bats.map(([id, x, y, flip, dos], i) => ({ uid: `s${i}`, id, x, y, flip: !!flip, dos: !!dos })),
+  }
+}
+
 /** Page de démo de la ville (mode développement : ?villedemo) — sans compte, rien n'est enregistré */
 export default function CityDemo() {
-  const [city, setCity] = useState<CityState>(() => (new URLSearchParams(location.search).get('villedemo') === 'themes' ? themes() : {
+  const demo = new URLSearchParams(location.search).get('villedemo')
+  const [city, setCity] = useState<CityState>(() => (demo === 'themes' ? themes() : demo === 'desert' ? desert() : {
     ...newCity(),
     packs: [],
     lastChestAt: new Date().toISOString(),
