@@ -32,7 +32,6 @@ const label = (r: Reward) => {
         r.fragments.id ? buildingById(r.fragments.id)?.name : r.fragments.rarity === 'merveille' ? 'de merveille' : 'épique'
       }`,
     )
-  if (r.texture) parts.push('🌸 Sol « Prairie fleurie »')
   return parts.join(' + ')
 }
 
@@ -85,7 +84,7 @@ export function computeQuests(sessions: Session[], weeklyGoal: number, city: Cit
     q('succes', 'serie4', '🌈', '4 semaines d\'affilée à l\'objectif', bestStreak(sessions, weeklyGoal, today), 4, { building: 'arche' }),
     q('succes', 'grimpe50', '🏅', '50 blocs ou voies réussis', climbs(training), 50, { building: 'statue' }),
     q('succes', 'maison10', '🌸', '10 séances à la maison', training.filter((s) => s.type === 'maison').length, 10, {
-      texture: 'fleurs',
+      pack: 'seance',
       coins: 50,
     }),
     q('succes', 'heures20', '⌛', '20 heures d\'entraînement', Math.floor(minutes / 60), 20, { fragments: { id: 'colisee', n: 3 } }),

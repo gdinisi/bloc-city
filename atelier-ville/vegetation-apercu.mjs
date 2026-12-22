@@ -70,7 +70,7 @@ async function ile() {
   const cell = await sharp(path.join(SOLS, 'mer-motif.png')).extract({ left: Math.round(mm.ox - L / 2), top: Math.round(mm.oy - L / 4), width: Math.round(L), height: Math.round(L / 2) }).resize(TW * PX, TH * PX).png().toBuffer()
   const elts = []
   for (const [x, y, nom] of rivages) elts.push([x + y, SOLS, nom, x, y, true])
-  for (const [x, y] of terrain) elts.push([x + y, SOLS, (x * 7 + y * 13) % 3 === 0 ? 'herbe2' : 'herbe', x, y, true])
+  for (const [x, y] of terrain) elts.push([x + y, SOLS, (x * 7 + y * 13) % 3 === 0 ? 'herbe-1' : 'herbe-0', x, y, true])
   for (const [id, x, y] of bats) {
     const dir = fs.existsSync(path.join(VEG, `${id}-d.png`)) ? VEG : path.join(OUT, 'batiments')
     const s = await sprite(dir, `${id}-d`)

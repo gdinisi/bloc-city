@@ -3,15 +3,46 @@ import { CityScreen } from './CityScreen'
 import { newCity } from './economy'
 import type { CityState } from './economy'
 
+/** Île de démo « à thèmes » (?villedemo=themes) : un quart neige, un quart désert, un quart fleurs, un quart prairie */
+const themes = (): CityState => {
+  const land: string[] = []
+  const sols: CityState['sols'] = {}
+  for (let x = 0; x < 9; x++)
+    for (let y = 0; y < 9; y++) {
+      const k = `${x},${y}`
+      land.push(k)
+      if (x >= 5 && y < 4) sols[k] = 'sable'
+      if (x < 5 && y >= 5) sols[k] = 'fleurs'
+      if (x >= 5 && y >= 4) sols[k] = 'herbe'
+    }
+  const bats: [string, number, number, boolean?][] = [
+    ['palais-glace', 0, 0], ['sapins-neige', 2, 0], ['igloo', 3, 0], ['refuge-neige', 4, 0], ['patinoire', 2, 1], ['sapin-noel', 3, 1],
+    ['piste-luge', 0, 2], ['marche-noel', 2, 2], ['bonhomme-neige', 4, 2], ['traineau', 4, 3, true], ['cascade-glace', 1, 4], ['arbre-givre', 2, 4], ['maison-rose', 3, 4],
+    ['temple', 6, 0], ['moai', 5, 1], ['maison-jaune', 5, 3], ['bloc', 7, 3],
+    ['cerisier', 0, 5], ['magnolia', 1, 6], ['glycine', 3, 6], ['lavande', 0, 7], ['roseraie', 2, 8], ['maison-bleue', 3, 5],
+    ['cafe', 5, 5], ['fontaine', 6, 5], ['tour-horloge', 7, 5], ['chalet', 6, 7], ['boulangerie', 7, 7, true],
+  ]
+  return {
+    ...newCity(),
+    packs: [],
+    land,
+    sols,
+    solIle: 'neige',
+    elevation: { '4,0': 1, '3,0': 1, '7,3': 2, '8,3': 1, '8,8': 1, '0,8': 1, '1,8': 1, '4,8': 2, '0,4': 2, '5,0': 1 },
+    inventory: { igloo: 1, 'maison-bleue': 1 },
+    placed: bats.map(([id, x, y, flip], i) => ({ uid: `t${i}`, id, x, y, flip: !!flip })),
+  }
+}
+
 /** Page de démo de la ville (mode développement : ?villedemo) — sans compte, rien n'est enregistré */
 export default function CityDemo() {
-  const [city, setCity] = useState<CityState>(() => ({
+  const [city, setCity] = useState<CityState>(() => (new URLSearchParams(location.search).get('villedemo') === 'themes' ? themes() : {
     ...newCity(),
     packs: [],
     lastChestAt: new Date().toISOString(),
     // relief de démo : plateaux et marches, dont certains au bord de l'île
     elevation: { '4,0': 1, '5,0': 2, '4,1': 1, '5,1': 2, '0,4': 1, '0,5': 2, '1,5': 1, '2,5': 3, '3,0': 1, '7,0': 2, '7,1': 2, '6,0': 1 },
-    inventory: { 'maison-bleue': 2, boulangerie: 1, chalet: 1, 'salle-bloc': 1, phare: 1, 'tour-eiffel': 1, chateau: 1, moulin: 1, 'jardin-japonais': 1, 'arbre-cabane': 1, magnolia: 1, coquelicots: 2, cerisier: 1 },
+    inventory: { 'maison-bleue': 2, boulangerie: 1, chalet: 1, 'salle-bloc': 1, phare: 1, 'tour-eiffel': 1, chateau: 1, moulin: 1, 'jardin-japonais': 1, 'arbre-cabane': 1, magnolia: 1, coquelicots: 2, cerisier: 1, igloo: 1, patinoire: 1, 'marche-noel': 1, 'palais-glace': 1 },
     placed: [
       { uid: 'd1', id: 'maison-jaune', x: 0, y: 0, flip: false },
       { uid: 'd2', id: 'cafe', x: 1, y: 0, flip: true },

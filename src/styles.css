@@ -5398,3 +5398,26 @@ body.sans-defilement {
 .shop-vente { display: flex; flex-direction: column; align-self: stretch; gap: 2px; margin-top: 6px; }
 .shop-vente .btn.small { padding: 6px 4px; font-size: 0.8rem; white-space: nowrap; }
 .shop-item .shop-vendre { margin-top: 4px; font-size: 0.78rem; padding: 4px 8px; text-decoration: underline; }
+
+/* Outil « Sol » de la ville : thème d'une case ou de toute l'île */
+.sol-outil { display: flex; flex-direction: column; gap: 6px; margin-bottom: 6px; }
+.sol-choix { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.sol-choix button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  background: var(--card-2, rgba(127, 127, 127, 0.12));
+  color: inherit;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.sol-choix button.on { border-color: var(--accent); }
+.sol-choix img { width: 100%; max-width: 72px; }
+.sol-ile { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sol-ile p, .sol-ile span { margin: 0; }
+.city-tools { flex-wrap: wrap; }

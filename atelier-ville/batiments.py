@@ -1534,6 +1534,109 @@ def sorties_json(sc, cote, n, angle):
     return res
 
 
+# ---------- Décors séparés du sol ----------
+# Un décor est rendu SANS sol (image transparente) : le sol de la case (prairie, fleurs, neige, sable…) vient de
+# l'appli. Son ombre est rendue à part, sur un sol gris uni, puis ajoutée à l'image en voile sombre transparent.
+CAPTEUR = 0.5
+
+
+def plein_soleil():
+    """Éclairement d'un sol plat sans ombre (soleil + ciel, ou lune + ciel) : mêmes valeurs que reset()."""
+    if NUIT:
+        c = math.cos(math.radians(48)) * 0.55 / math.pi
+        return (c * 0.62 + 0.08, c * 0.74 + 0.12, c + 0.25)
+    c = math.cos(math.radians(52)) * 3.4 / math.pi
+    return (c + 0.6, c * 0.86 + 0.528, c * 0.68 + 0.468)
+
+
+def mat_capteur(cote):
+    """Sol gris qui reçoit les ombres ; elles s'estompent avant le bord de l'emprise."""
+    m = bpy.data.materials.new('Capteur')
+    m.use_nodes = True
+    N, L = m.node_tree.nodes, m.node_tree.links
+    b = N.get('Principled BSDF')
+    b.inputs['Base Color'].default_value = (CAPTEUR, CAPTEUR, CAPTEUR, 1)
+    b.inputs['Roughness'].default_value = 1.0
+    b.inputs['Specular IOR Level'].default_value = 0.0
+    em = N.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (*[CAPTEUR * c for c in plein_soleil()], 1)
+    geo = N.new('ShaderNodeNewGeometry'); sep = N.new('ShaderNodeSeparateXYZ'); L.new(geo.outputs['Position'], sep.inputs[0])
+    ab = []
+    for k in (0, 1):
+        n = N.new('ShaderNodeMath'); n.operation = 'ABSOLUTE'; L.new(sep.outputs[k], n.inputs[0]); ab.append(n)
+    mx = N.new('ShaderNodeMath'); mx.operation = 'MAXIMUM'; L.new(ab[0].outputs[0], mx.inputs[0]); L.new(ab[1].outputs[0], mx.inputs[1])
+    r = N.new('ShaderNodeMapRange'); r.interpolation_type = 'SMOOTHSTEP'
+    r.inputs['From Min'].default_value = cote / 2 - 0.6; r.inputs['From Max'].default_value = cote / 2 - 0.03
+    L.new(mx.outputs[0], r.inputs['Value'])
+    mix = N.new('ShaderNodeMixShader')
+    L.new(r.outputs['Result'], mix.inputs[0]); L.new(b.outputs[0], mix.inputs[1]); L.new(em.outputs[0], mix.inputs[2])
+    L.new(mix.outputs[0], next(n for n in N if n.type == 'OUTPUT_MATERIAL').inputs['Surface'])
+    return m
+
+
+def lire_png(f):
+    im = bpy.data.images.load(f, check_existing=False)
+    im.colorspace_settings.name = 'Non-Color'
+    im.alpha_mode = 'CHANNEL_PACKED'
+    a = np.empty(im.size[0] * im.size[1] * 4, dtype=np.float32)
+    im.pixels.foreach_get(a)
+    a = a.reshape(im.size[1], im.size[0], 4)
+    bpy.data.images.remove(im)
+    return a
+
+
+def ecrire_png(f, a):
+    im = bpy.data.images.new('sortie', a.shape[1], a.shape[0], alpha=True)
+    im.colorspace_settings.name = 'Non-Color'
+    im.alpha_mode = 'CHANNEL_PACKED'
+    im.pixels.foreach_set(np.clip(a, 0, 1).astype(np.float32).ravel())
+    im.filepath_raw = f
+    im.file_format = 'PNG'
+    im.save()
+    bpy.data.images.remove(im)
+
+
+def voile_ombre(sc, sol_obj, cote, tmp):
+    """Ombre portée du décor sur le sol, en voile (couleur, alpha) à poser sur n'importe quel sol."""
+    etat = []
+    for o in sc.objects:
+        if o is sol_obj or o.type != 'MESH':
+            continue
+        etat.append((o, o.visible_camera, o.visible_shadow, o.is_holdout, o.hide_render))
+        o.visible_camera = False
+        o.is_holdout = False
+        if _est_volume(o) is False and not o.name.startswith('chemin'):
+            o.hide_render = True   # nappes au ras du sol : elles ne s'ombrent pas elles-mêmes
+    m0 = sol_obj.data.materials[0]
+    sol_obj.data.materials[0] = mat_capteur(cote)
+    sol_obj.is_holdout = False
+    sc.render.filepath = tmp
+    bpy.ops.render.render(write_still=True)
+    sol_obj.is_holdout = True
+    sol_obj.data.materials[0] = m0
+    for o, c, s, h, r in etat:
+        o.visible_camera, o.visible_shadow, o.is_holdout, o.hide_render = c, s, h, r
+    a = lire_png(tmp)
+    os.remove(tmp)
+    srgb = lambda v: 12.92 * v if v <= 0.0031308 else 1.055 * v ** (1 / 2.4) - 0.055
+    v0 = np.array([srgb(min(1, CAPTEUR * c)) for c in plein_soleil()], dtype=np.float32)
+    ratio = np.where(a[..., 3:] > 0.5, np.clip(a[..., :3] / v0, 0, 1), 1)
+    ratio = np.where(ratio > 0.985, 1, ratio)
+    al = 1 - ratio.min(axis=2)
+    coul = 0.6 * (ratio - ratio.min(axis=2, keepdims=True)) / np.maximum(al, 1e-3)[..., None]
+    al *= a[..., 3]
+    return np.clip(coul, 0, 1), al
+
+
+def poser_ombre(f, voile):
+    coul, al = voile
+    a = lire_png(f)
+    r = a[..., 3]
+    fond = al * (1 - r)
+    tot = r + fond
+    rgb = (a[..., :3] * r[..., None] + coul * fond[..., None]) / np.maximum(tot, 1e-4)[..., None]
+    ecrire_png(f, np.dstack([rgb, tot]))
+
+
 def construire(bid, blend):
     """Construit la scène d'un bâtiment une seule fois et l'enregistre : les quatre orientations la rouvrent."""
     fn, n, hmax, premium, sol = CATALOGUE[bid]
@@ -1541,11 +1644,7 @@ def construire(bid, blend):
     cote = 3 * n + ROUTE * (n - 1)
     PARCELLE.update(cote=cote, n=n)
     SORTIES.clear(); TRACES.clear()
-    if sol == 'sable':
-        sol_obj = dalle(cote, cote, mat_sable(), 0.0, 0)
-        sol_obj.name = 'sable'
-    else:
-        sol_obj = add_ground(cote, cote, sol)
+    sol_obj = add_ground(cote, cote, 'herbe')  # découpé dans l'image : ce qui est sous terre reste caché
     fn()
     degager_chemins()
     if premium:
@@ -1554,9 +1653,10 @@ def construire(bid, blend):
                 setattr(sc.eevee, attr, True)
             except AttributeError:
                 pass
-    if sol == 'herbe' and HERBE_TEXTUREE:
-        touffes(cote / 2 - 0.03, int(170 * (cote / 3) ** 2), seed=len(bid))
     sol_obj['sol_parcelle'] = True
+    for o in sc.objects:
+        if o is sol_obj or o.name.startswith('ile'):  # l'île du château laisse aussi voir le sol de l'appli
+            o.is_holdout = True
     bpy.ops.wm.save_as_mainfile(filepath=blend, copy=True, relative_remap=False, compress=False)
 
 
@@ -1582,6 +1682,8 @@ def rendre(bid, sens, out, blend):
     nom = f'{bid}-{sens}'
     sc.render.filepath = os.path.join(out, f'{nom}.png')
     bpy.ops.render.render(write_still=True)
+    voile = voile_ombre(sc, next(o for o in sc.objects if o.get('sol_parcelle')), cote, os.path.join(out, f'{nom}-ombre.png'))
+    poser_ombre(os.path.join(out, f'{nom}.png'), voile)
     from bpy_extras.object_utils import world_to_camera_view
     v = world_to_camera_view(sc, sc.camera, Vector((0, 0, 0)))
     with open(os.path.join(out, f'{nom}.json'), 'w') as f:
@@ -1599,6 +1701,7 @@ def rendre(bid, sens, out, blend):
         sc.render.border_min_y, sc.render.border_max_y = max(0, 1 - (max(p[1] for p in px) + u) / H), min(1, 1 - (min(p[1] for p in px) - u) / H)
         sc.render.filepath = os.path.join(out, f'{nom}-rac.png')
         bpy.ops.render.render(write_still=True)
+        poser_ombre(sc.render.filepath, voile)
         sc.render.use_border = False
         for o in bouts:
             o.hide_render = not o.hide_render

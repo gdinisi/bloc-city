@@ -1,5 +1,5 @@
 export type Rarity = 'commun' | 'rare' | 'epique' | 'legendaire' | 'merveille'
-export type BuildingCat = 'maisons' | 'commerces' | 'parcs' | 'escalade' | 'monuments' | 'merveilles'
+export type BuildingCat = 'maisons' | 'commerces' | 'parcs' | 'hiver' | 'escalade' | 'monuments' | 'merveilles'
 
 export type Kind =
   | 'house'
@@ -48,7 +48,20 @@ export interface Building {
   size?: 1 | 2 | 3 | 4
   /** 'quete' : ne s'obtient que par une quête (jamais dans les packs ni la boutique) */
   source?: 'quete'
+  /** Sol que le décor apporte avec lui (un igloo enneige sa case), sauf si le joueur en a peint un autre */
+  sol?: Sol
 }
+
+/* ---------- Sols à thème ---------- */
+
+export type Sol = 'herbe' | 'fleurs' | 'sable' | 'neige'
+/** Du moins au plus prioritaire : un sol déborde sur ses voisins qui le précèdent dans la liste */
+export const SOLS_THEME: { id: Sol; name: string }[] = [
+  { id: 'herbe', name: 'Prairie' },
+  { id: 'fleurs', name: 'Fleurs' },
+  { id: 'sable', name: 'Désert' },
+  { id: 'neige', name: 'Neige' },
+]
 
 export const RARITIES: Record<
   Rarity,
@@ -68,6 +81,7 @@ export const CATS: Record<BuildingCat, { label: string; emoji: string }> = {
   maisons: { label: 'Maisons', emoji: '🏠' },
   commerces: { label: 'Commerces', emoji: '🥐' },
   parcs: { label: 'Parcs & nature', emoji: '🌳' },
+  hiver: { label: 'Hiver', emoji: '❄️' },
   escalade: { label: 'Escalade', emoji: '🧗' },
   monuments: { label: 'Monuments', emoji: '🗼' },
   merveilles: { label: 'Merveilles', emoji: '✨' },
@@ -109,6 +123,20 @@ export const BUILDINGS: Building[] = [
   { id: 'arbre-cabane', name: "Cabane dans l'arbre", rarity: 'epique', cat: 'parcs', kind: 'tree', color: '#66ab46', accent: '#8d5524', h: 22, size: 2 },
   { id: 'jardin-japonais', name: 'Jardin japonais', rarity: 'legendaire', cat: 'parcs', kind: 'garden', color: '#95d5b2', accent: '#c8372d', h: 2, size: 2 },
 
+  // Hiver
+  { id: 'bonhomme-neige', name: 'Bonhomme de neige', rarity: 'commun', cat: 'hiver', kind: 'statue', color: '#eef3f8', accent: '#c1272d', h: 26, sol: 'neige' },
+  { id: 'sapins-neige', name: 'Forêt enneigée', rarity: 'commun', cat: 'hiver', kind: 'pine', color: '#2a674c', accent: '#eef3f8', h: 28, sol: 'neige' },
+  { id: 'refuge-neige', name: 'Refuge sous la neige', rarity: 'commun', cat: 'hiver', kind: 'house', color: '#946342', accent: '#eef3f8', h: 16, roof: 'pyramid', sol: 'neige' },
+  { id: 'arbre-givre', name: 'Arbre givré', rarity: 'commun', cat: 'hiver', kind: 'tree', color: '#d3e3f1', accent: '#6d625f', h: 22, sol: 'neige' },
+  { id: 'sapin-noel', name: 'Grand sapin de Noël', rarity: 'rare', cat: 'hiver', kind: 'pine', color: '#1f5340', accent: '#f5b82e', h: 28, sol: 'neige' },
+  { id: 'patinoire', name: 'Patinoire', rarity: 'rare', cat: 'hiver', kind: 'water', color: '#a9d2f0', accent: '#eef3f8', h: 0, sol: 'neige' },
+  { id: 'igloo', name: 'Igloo aux manchots', rarity: 'rare', cat: 'hiver', kind: 'house', color: '#eef3f8', accent: '#a3c3de', h: 14, roof: 'flat', sol: 'neige' },
+  { id: 'cascade-glace', name: 'Cascade de glace', rarity: 'epique', cat: 'hiver', kind: 'cliff', color: '#7d7b84', accent: '#a9d2f0', h: 44, sol: 'neige' },
+  { id: 'traineau', name: 'Traîneau du Père Noël', rarity: 'epique', cat: 'hiver', kind: 'statue', color: '#c1272d', accent: '#e9b23a', h: 20, sol: 'neige' },
+  { id: 'marche-noel', name: 'Marché de Noël', rarity: 'epique', cat: 'hiver', kind: 'stall', color: '#946342', accent: '#c1272d', h: 20, size: 2, sol: 'neige' },
+  { id: 'piste-luge', name: 'Piste de luge', rarity: 'epique', cat: 'hiver', kind: 'cliff', color: '#eef3f8', accent: '#c1272d', h: 24, size: 2, sol: 'neige' },
+  { id: 'palais-glace', name: 'Palais de glace', rarity: 'legendaire', cat: 'hiver', kind: 'castle', color: '#a9d2f0', accent: '#3b6fb5', h: 40, size: 2, sol: 'neige' },
+
   // ---------- Escalade ----------
   { id: 'bloc', name: 'Bloc de pierre', rarity: 'commun', cat: 'escalade', kind: 'boulder', color: '#9aa5b1', accent: '#ff595e', h: 14 },
   { id: 'mur', name: 'Mur d\'escalade', rarity: 'rare', cat: 'escalade', kind: 'wall', color: '#5c677d', accent: '#ffca3a', h: 36 },
@@ -128,7 +156,7 @@ export const BUILDINGS: Building[] = [
   { id: 'temple', name: 'Temple grec', rarity: 'legendaire', cat: 'monuments', kind: 'temple', color: '#f1ece2', accent: '#c9b79c', h: 18, size: 3, source: 'quete' },
 
   // ---------- Merveilles (fragments très rares) ----------
-  { id: 'pyramide', name: 'Pyramide', rarity: 'merveille', cat: 'merveilles', kind: 'pyramid', color: '#e9c46a', accent: '#c9a227', h: 30, size: 4 },
+  { id: 'pyramide', name: 'Pyramide', rarity: 'merveille', cat: 'merveilles', kind: 'pyramid', color: '#e9c46a', accent: '#c9a227', h: 30, size: 4, sol: 'sable' },
   { id: 'tour-eiffel', name: 'Tour Eiffel', rarity: 'merveille', cat: 'merveilles', kind: 'eiffel', color: '#8d6e63', accent: '#5d4037', h: 64, size: 3 },
   { id: 'colisee', name: 'Colisée', rarity: 'merveille', cat: 'merveilles', kind: 'colosseum', color: '#e3c9a0', accent: '#b5895a', h: 20, size: 4 },
   { id: 'tour-verre', name: 'Tour de verre géante', rarity: 'merveille', cat: 'merveilles', kind: 'glass', color: '#9ad1f5', accent: '#2b2d42', h: 58, size: 3 },
@@ -155,30 +183,6 @@ export const nextLevelAt = (pop: number) => CITY_LEVELS.find((min) => min > pop)
 /** La carte s'agrandit avec le niveau : 8 × 8 au départ, jusqu'à 16 × 16 */
 export const gridSizeFor = (level: number) => Math.min(16, 8 + 2 * Math.floor((level - 1) / 2))
 export const nextGrowthLevel = (level: number) => (gridSizeFor(level) >= 16 ? null : level + (level % 2 === 1 ? 2 : 1))
-
-/* ---------- Textures de sol ---------- */
-
-export interface Ground {
-  id: string
-  name: string
-  /** Niveau de ville qui la débloque (sinon : via une quête) */
-  level?: number
-  quest?: boolean
-}
-
-export const GROUNDS: Ground[] = [
-  { id: 'herbe', name: 'Herbe', level: 1 },
-  { id: 'eau', name: 'Eau', level: 1 },
-  { id: 'terre', name: 'Terre', level: 2 },
-  { id: 'paves', name: 'Pavés', level: 3 },
-  { id: 'sable', name: 'Sable', level: 4 },
-  { id: 'planches', name: 'Planches', level: 6 },
-  { id: 'neige', name: 'Neige', level: 7 },
-  { id: 'fleurs', name: 'Prairie fleurie', quest: true },
-]
-
-/** Sols sur lesquels on ne peut pas construire */
-export const UNBUILDABLE = ['eau', 'pont']
 
 /** Hauteur maximale du relief (en marches) */
 export const MAX_ELEVATION = 3

@@ -1,6 +1,6 @@
 import type { Session, SessionType } from '../types'
-import type { Building, BuildingCat, Rarity } from './buildings'
-import { BUILDINGS, BY_FRAGMENTS, DROPPABLE, GROUNDS, MAX_ELEVATION, RARITIES, buildingById, cityLevel, gridSizeFor, sizeOf } from './buildings'
+import type { Building, BuildingCat, Rarity, Sol } from './buildings'
+import { BUILDINGS, BY_FRAGMENTS, DROPPABLE, MAX_ELEVATION, RARITIES, buildingById, cityLevel, gridSizeFor, sizeOf } from './buildings'
 
 export type PackKind = 'seance' | 'bonus' | 'coffre' | 'bienvenue'
 
@@ -46,9 +46,12 @@ export interface CityState {
   rewarded: string[]
   /** Bâtiments déjà obtenus au moins une fois */
   discovered: string[]
-  /** Sol peint sur les chemins entre les cases : clé "h:x,y" (entre x,y et x,y+1) ou "v:x,y" (entre x,y et x+1,y) -> texture
-   * (les anciennes clés "x,y", sol des cases, ne sont plus utilisées) */
+  /** Ancien sol des chemins entre les cases (plus utilisé, gardé pour les vieilles sauvegardes) */
   ground: Record<string, string>
+  /** Sol peint case par case, clé "x,y" (sinon : sol apporté par le décor posé, sinon sol de l'île) */
+  sols?: Record<string, Sol>
+  /** Sol de toute l'île (prairie par défaut) */
+  solIle?: Sol
   /** Relief, clé "x,y" -> hauteur (0 à MAX_ELEVATION) */
   elevation: Record<string, number>
   /** Textures débloquées par des quêtes */
@@ -162,25 +165,44 @@ export function removeCase(city: CityState, x: number, y: number): CityState {
   land.delete(k)
   const elevation = { ...city.elevation }
   delete elevation[k]
-  return { ...city, land: [...land], elevation }
+  const sols = { ...city.sols }
+  delete sols[k]
+  return { ...city, land: [...land], elevation, sols }
 }
 
-/** Texture d'un chemin entre deux cases (pavés par défaut) */
-export const cheminOf = (city: CityState, key: string) => {
-  const g = city.ground[key]
-  return g && GROUNDS.some((x) => x.id === g) ? g : 'paves'
+/** Sol de chaque case : peint par le joueur, sinon apporté par le décor posé dessus, sinon celui de l'île */
+export function solsDe(city: CityState): (k: string) => Sol {
+  const decors = new Map<string, Sol>()
+  for (const p of city.placed) {
+    const b = buildingById(p.id)
+    if (b?.sol) for (const k of footprint(p.x, p.y, sizeOf(b))) decors.set(k, b.sol)
+  }
+  return (k) => city.sols?.[k] ?? decors.get(k) ?? city.solIle ?? 'herbe'
 }
+
+/** Cases qui vont ensemble : celles du grand bâtiment posé là, sinon la case seule */
+function casesLiees(city: CityState, x: number, y: number) {
+  const sous = city.placed.find((p) => {
+    const s = sizeOf(buildingById(p.id)!)
+    return s > 1 && x >= p.x && x < p.x + s && y >= p.y && y < p.y + s
+  })
+  return sous ? footprint(sous.x, sous.y, sizeOf(buildingById(sous.id)!)) : [`${x},${y}`]
+}
+
+/** Peint le sol d'une case (de toute l'emprise, sous un grand bâtiment) */
+export function peindreSol(city: CityState, x: number, y: number, sol: Sol): CityState {
+  const sols = { ...city.sols }
+  for (const k of casesLiees(city, x, y)) sols[k] = sol
+  return { ...city, sols }
+}
+
+/** Change le sol de toute l'île (les décors qui apportent leur sol le gardent) */
+export const peindreIle = (city: CityState, sol: Sol): CityState => ({ ...city, solIle: sol, sols: {} })
 
 export const chestReadyAt = (city: CityState) => (city.lastChestAt ? new Date(city.lastChestAt).getTime() + CHEST_EVERY_MS : 0)
 
 export const fragmentsNeeded = (b: Building) => RARITIES[b.rarity].fragments
 export const isFragmented = (b: Building) => BY_FRAGMENTS.includes(b.rarity)
-
-/** Textures disponibles : débloquées par le niveau ou par une quête */
-export const unlockedGrounds = (city: CityState) => {
-  const level = levelOf(city)
-  return GROUNDS.filter((g) => (g.level !== undefined && level >= g.level) || city.textures.includes(g.id))
-}
 
 /* ---------- Gains ---------- */
 
@@ -423,11 +445,7 @@ export function canPlace(city: CityState, id: string, x: number, y: number, exce
 
 /** Monte (+1) ou creuse (-1) le terrain d'une case ; sous un grand bâtiment, tout son terrain bouge d'un bloc */
 export function sculpt(city: CityState, x: number, y: number, delta: 1 | -1): CityState {
-  const sous = city.placed.find((p) => {
-    const s = sizeOf(buildingById(p.id)!)
-    return s > 1 && x >= p.x && x < p.x + s && y >= p.y && y < p.y + s
-  })
-  const cells = sous ? footprint(sous.x, sous.y, sizeOf(buildingById(sous.id)!)) : [`${x},${y}`]
+  const cells = casesLiees(city, x, y)
   const next = { ...city.elevation }
   for (const k of cells) {
     const v = Math.max(0, Math.min(MAX_ELEVATION, (city.elevation[k] ?? 0) + delta))
@@ -467,14 +485,6 @@ export function store(city: CityState, puid: string): CityState {
     placed: city.placed.filter((x) => x.uid !== puid),
     inventory: { ...city.inventory, [p.id]: (city.inventory[p.id] ?? 0) + 1 },
   }
-}
-
-/** Peint un chemin entre deux cases (clé "h:x,y" ou "v:x,y") */
-export function paint(city: CityState, key: string, ground: string): CityState {
-  const next = { ...city.ground }
-  if (ground === 'paves') delete next[key]
-  else next[key] = ground
-  return { ...city, ground: next }
 }
 
 export const ALL_BUILDINGS = BUILDINGS

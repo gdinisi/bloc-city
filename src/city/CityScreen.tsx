@@ -6,6 +6,8 @@ import {
   chestReadyAt,
   fragmentsNeeded,
   addCase,
+  peindreIle,
+  peindreSol,
   isFragmented,
   landOf,
   move,
@@ -19,7 +21,9 @@ import {
   store,
 
 } from './economy'
-import { BUILDINGS, RARITIES, buildingById, sizeOf } from './buildings'
+import { BUILDINGS, RARITIES, SOLS_THEME, buildingById, sizeOf } from './buildings'
+import type { Sol } from './buildings'
+import { SOLS } from './sprites'
 import { BuildingThumb } from './iso'
 import { CityMap } from './CityMap'
 import { useModeNuit } from './nuit'
@@ -42,6 +46,7 @@ type Mode =
   | { type: 'move'; uid: string }
   | { type: 'relief'; delta: 1 | -1 }
   | { type: 'terrain'; action: 'ajouter' | 'enlever' }
+  | { type: 'sol'; sol: Sol }
 
 export function useNow(every = 30000) {
   const [now, setNow] = useState(() => Date.now())
@@ -92,7 +97,9 @@ export function CityScreen({ city, onCity, sessions, weeklyGoal }: Props) {
   /** Bâtiment posé dont on demande la confirmation de vente */
   const [vente, setVente] = useState<string | null>(null)
   const fragments = BUILDINGS.filter((b) => isFragmented(b) && (city.fragments[b.id] ?? 0) > 0)
-  const editingGround = mode.type === 'relief' || mode.type === 'terrain'
+  const editingGround = mode.type === 'relief' || mode.type === 'terrain' || mode.type === 'sol'
+  /** « Toute l'île » demandé alors que des cases sont déjà peintes : à confirmer */
+  const [ileEntiere, setIleEntiere] = useState(false)
 
   /** Cases où l'on peut poser / déplacer le bâtiment en cours (coin du haut de son emprise) */
   const valid = useMemo(() => {
@@ -109,6 +116,7 @@ export function CityScreen({ city, onCity, sessions, weeklyGoal }: Props) {
 
   const onTile = (x: number, y: number) => {
     if (mode.type === 'relief') return onCity((c) => sculpt(c, x, y, mode.delta))
+    if (mode.type === 'sol') return onCity((c) => peindreSol(c, x, y, mode.sol))
     if (mode.type === 'terrain') {
       if (mode.action === 'enlever') onCity((c) => removeCase(c, x, y))
       return
@@ -140,6 +148,7 @@ export function CityScreen({ city, onCity, sessions, weeklyGoal }: Props) {
         : null
 
   const toggleTool = (m: Mode) => {
+    setIleEntiere(false)
     setSelected(null)
     setMode(mode.type === m.type ? { type: 'idle' } : m)
   }
@@ -285,6 +294,12 @@ export function CityScreen({ city, onCity, sessions, weeklyGoal }: Props) {
             }}>
             🏝️ Terrain
           </button>
+          <button type="button" className={`chip ${mode.type === 'sol' ? 'on' : ''}`} onClick={() => {
+              setInvPlein(false)
+              toggleTool({ type: 'sol', sol: city.solIle ?? 'herbe' })
+            }}>
+            🎨 Sol
+          </button>
           {plein && (
             <button
               type="button"
@@ -315,6 +330,44 @@ export function CityScreen({ city, onCity, sessions, weeklyGoal }: Props) {
               </button>
             </div>
           </>
+        )}
+
+        {mode.type === 'sol' && (
+          <div className="sol-outil">
+            <div className="sol-choix">
+              {SOLS_THEME.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  className={mode.sol === s.id ? 'on' : ''}
+                  aria-pressed={mode.sol === s.id}
+                  onClick={() => {
+                    setIleEntiere(false)
+                    setMode({ type: 'sol', sol: s.id })
+                  }}
+                >
+                  <img src={`${import.meta.env.BASE_URL}img/ville/sol/${s.id}-0.webp?v=${SOLS[`${s.id}-0`]?.v ?? ''}`} alt="" />
+                  {s.name}
+                </button>
+              ))}
+            </div>
+            <div className="sol-ile">
+              <span className="muted small-text">
+                {ileEntiere ? 'Les cases déjà peintes seront remplacées.' : 'Touche une case pour la peindre, ou :'}
+              </span>
+              <button
+                type="button"
+                className={`btn small ${ileEntiere ? 'primary' : ''}`}
+                onClick={() => {
+                  if (!ileEntiere && Object.keys(city.sols ?? {}).length > 0) return setIleEntiere(true)
+                  onCity((c) => peindreIle(c, mode.sol))
+                  setIleEntiere(false)
+                }}
+              >
+                {ileEntiere ? 'Confirmer' : "Toute l'île"}
+              </button>
+            </div>
+          </div>
         )}
 
         {mode.type === 'relief' && (
@@ -360,6 +413,7 @@ export function CityScreen({ city, onCity, sessions, weeklyGoal }: Props) {
           selected={selected}
           valid={mode.type === 'place' || mode.type === 'move' ? valid : undefined}
           ghost={editingGround}
+          voile={mode.type === 'sol' ? 0.6 : undefined}
           movingUid={mode.type === 'move' ? mode.uid : null}
           plein={plein}
           nuit={ciel.nuit}

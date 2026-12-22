@@ -4,235 +4,523 @@ import type { Sprite } from './sprites'
 /** Bâtiments (id-sens) et sols disponibles de nuit, avec la version de leur image ;
  * les autres gardent leur image de jour */
 export const NUIT_BATS: Record<string, string> = {
-  "arbre-cabane-d": "ab71bdf2",
-  "arbre-cabane-d2": "eeca3a87",
-  "arbre-cabane-g": "8886d4d9",
-  "arbre-cabane-g2": "295c2b7b",
-  "arbre-d": "243e407f",
-  "arbre-d2": "60ddff15",
-  "arbre-g": "890a61ba",
-  "arbre-g2": "e7a95b45",
-  "arche-d": "1a5ce3b5",
-  "arche-d2": "98b2d16d",
-  "arche-g": "3a7a164a",
-  "arche-g2": "6703fb9f",
-  "bloc-d": "7de0bbb5",
-  "bloc-d2": "cf9d8854",
-  "bloc-g": "5fbe1b3b",
-  "bloc-g2": "1df053d6",
-  "boulangerie-d": "494d1ee0",
-  "boulangerie-d2": "1f83b139",
-  "boulangerie-g": "de5cc2d3",
-  "boulangerie-g2": "fa7d976b",
-  "cafe-d": "90538334",
-  "cafe-d2": "eb210b04",
-  "cafe-g": "09311e6b",
-  "cafe-g2": "e36a311e",
-  "cerisier-d": "4f709d02",
-  "cerisier-d2": "b86a2bda",
-  "cerisier-g": "385838e0",
-  "cerisier-g2": "3f365b11",
-  "chalet-d": "ae0350f1",
-  "chalet-d2": "9af6db28",
-  "chalet-g": "40475365",
-  "chalet-g2": "9eb86a21",
-  "chateau-d": "7ff8f96d",
-  "chateau-d2": "64c449e2",
-  "chateau-g": "e7b43926",
-  "chateau-g2": "a3091946",
-  "colisee-d": "65e9a760",
-  "colisee-d2": "3db30649",
-  "colisee-g": "60272507",
-  "colisee-g2": "8ab3c219",
-  "coquelicots-d": "5bffb7dc",
-  "coquelicots-d2": "b371cb6a",
-  "coquelicots-g": "8f98e278",
-  "coquelicots-g2": "0ee6e48a",
-  "cytise-d": "aede9f66",
-  "cytise-d2": "e44ca2c5",
-  "cytise-g": "21022bbb",
-  "cytise-g2": "54f37f0c",
-  "erable-d": "d1febc5d",
-  "erable-d2": "6e2ba7b0",
-  "erable-g": "4bb87e06",
-  "erable-g2": "5a083e90",
-  "falaise-d": "78d0b50d",
-  "falaise-d2": "a4f1400b",
-  "falaise-g": "451acf9e",
-  "falaise-g2": "c419ac5d",
-  "fontaine-d": "dd0d340b",
-  "fontaine-d2": "e4df409d",
-  "fontaine-g": "99202556",
-  "fontaine-g2": "05290c01",
-  "fusee-d": "21cc3453",
-  "fusee-d2": "c976db02",
-  "fusee-g": "5fe7a5cc",
-  "fusee-g2": "19b386e1",
-  "glycine-d": "9921729b",
-  "glycine-d2": "741aad61",
-  "glycine-g": "14fb5fe8",
-  "glycine-g2": "392611ee",
-  "grande-paroi-d": "71100c15",
-  "grande-paroi-d2": "b32a758f",
-  "grande-paroi-g": "405533b6",
-  "grande-paroi-g2": "585e6d23",
-  "gratte-ciel-d": "a06fefe9",
-  "gratte-ciel-d2": "7c7465bd",
-  "gratte-ciel-g": "b41dfcee",
-  "gratte-ciel-g2": "af244662",
-  "immeuble-d": "19e419a2",
-  "immeuble-d2": "e1e0a0ef",
-  "immeuble-g": "8ef52b7b",
-  "immeuble-g2": "ab5903bd",
-  "jardin-d": "0291e87d",
-  "jardin-d2": "e037980d",
-  "jardin-g": "e793b571",
-  "jardin-g2": "c2743323",
-  "jardin-japonais-d": "f721b584",
-  "jardin-japonais-d2": "7a482133",
-  "jardin-japonais-g": "e04c1cf5",
-  "jardin-japonais-g2": "94ec551c",
-  "kiosque-d": "f1ef28dc",
-  "kiosque-d2": "ed923cbd",
-  "kiosque-g": "fdaca0bc",
-  "kiosque-g2": "87c7cb53",
-  "lac-d": "2dc21633",
-  "lac-d2": "e8c2e04c",
-  "lac-g": "c7fa2416",
-  "lac-g2": "604e93ea",
-  "lavande-d": "4f4e0744",
-  "lavande-d2": "71b90303",
-  "lavande-g": "a5a65d62",
-  "lavande-g2": "9f2c4715",
-  "magasin-sport-d": "f4a9660f",
-  "magasin-sport-d2": "46ce608e",
-  "magasin-sport-g": "e527abc9",
-  "magasin-sport-g2": "6427f0a8",
-  "magnolia-d": "a642580f",
-  "magnolia-d2": "7f1e2cc9",
-  "magnolia-g": "0226698f",
-  "magnolia-g2": "77c9ff4c",
-  "maison-bleue-d": "dc367da2",
-  "maison-bleue-d2": "42c8cab0",
-  "maison-bleue-g": "c7a8fb69",
-  "maison-bleue-g2": "36cabe0b",
-  "maison-jaune-d": "f336da94",
-  "maison-jaune-d2": "6c1a6ed6",
-  "maison-jaune-g": "ac33dafe",
-  "maison-jaune-g2": "3ded129b",
-  "maison-rose-d": "2abb34ce",
-  "maison-rose-d2": "3f6d8aa2",
-  "maison-rose-g": "1aeadd66",
-  "maison-rose-g2": "e4f4e8f8",
-  "marche-d": "ed305115",
-  "marche-d2": "09740f09",
-  "marche-g": "8c96446b",
-  "marche-g2": "a1eb2467",
-  "moai-d": "f4019664",
-  "moai-d2": "e346de31",
-  "moai-g": "6756cec2",
-  "moai-g2": "28684b41",
-  "moulin-d": "0e3b35c9",
-  "moulin-d2": "2b78fa1a",
-  "moulin-g": "ac2aeab6",
-  "moulin-g2": "3cfa89bf",
-  "mur-d": "7188fa08",
-  "mur-d2": "f87e624e",
-  "mur-g": "93977a36",
-  "mur-g2": "171e78c6",
-  "observatoire-d": "d576133d",
-  "observatoire-d2": "3cccba82",
-  "observatoire-g": "f36dd75b",
-  "observatoire-g2": "55a1045c",
-  "phare-d": "d9cb7ab9",
-  "phare-d2": "fae73faa",
-  "phare-g": "d78f61ac",
-  "phare-g2": "ae21a41e",
-  "pyramide-d": "095602b0",
-  "pyramide-d2": "e9aac535",
-  "pyramide-g": "c7567517",
-  "pyramide-g2": "617f8bc7",
-  "refuge-d": "a423eaba",
-  "refuge-d2": "c972f65b",
-  "refuge-g": "f84ee29a",
-  "refuge-g2": "07a70c07",
-  "roseraie-d": "911c49e3",
-  "roseraie-d2": "e1d96080",
-  "roseraie-g": "345dfaeb",
-  "roseraie-g2": "62b2af9e",
-  "salle-bloc-d": "7072db35",
-  "salle-bloc-d2": "c51bb09b",
-  "salle-bloc-g": "1e905457",
-  "salle-bloc-g2": "1efe70b0",
-  "sapin-d": "906dcb08",
-  "sapin-d2": "da29fe03",
-  "sapin-g": "bac5ba54",
-  "sapin-g2": "0713c621",
-  "saule-d": "cc28083b",
-  "saule-d2": "b825d482",
-  "saule-g": "bcebb7a1",
-  "saule-g2": "2001c8b4",
-  "statue-d": "799b2afe",
-  "statue-d2": "77cb604b",
-  "statue-g": "95fd911e",
-  "statue-g2": "6517a5fd",
-  "temple-d": "6b38f7a5",
-  "temple-d2": "7721e12d",
-  "temple-g": "d3151b4a",
-  "temple-g2": "00448e84",
-  "tour-eiffel-d": "ecdffbd8",
-  "tour-eiffel-d2": "e5b3458b",
-  "tour-eiffel-g": "ab2a7aea",
-  "tour-eiffel-g2": "d42fa428",
-  "tour-horloge-d": "eeb184cf",
-  "tour-horloge-d2": "7324807f",
-  "tour-horloge-g": "1c69b245",
-  "tour-horloge-g2": "8e87ccda",
-  "tour-verre-d": "d1e5ac6d",
-  "tour-verre-d2": "20bac8f2",
-  "tour-verre-g": "a93f3d55",
-  "tour-verre-g2": "521e51a1",
-  "villa-d": "33157c8d",
-  "villa-d2": "6bba826f",
-  "villa-g": "cc28827d",
-  "villa-g2": "ee6ca614"
+  "arbre-cabane-d": "b05abc59",
+  "arbre-cabane-d2": "29270e0a",
+  "arbre-cabane-g": "d63c1142",
+  "arbre-cabane-g2": "9daf1812",
+  "arbre-d": "1f312c06",
+  "arbre-d2": "bbde5d22",
+  "arbre-g": "708a6438",
+  "arbre-g2": "0f89d33b",
+  "arbre-givre-d": "7572f20d",
+  "arbre-givre-d2": "4a1c85f8",
+  "arbre-givre-g": "c997c5e2",
+  "arbre-givre-g2": "67dd59f6",
+  "arche-d": "f047c776",
+  "arche-d2": "0cd0eb9a",
+  "arche-g": "b1e590bc",
+  "arche-g2": "f046cccf",
+  "bloc-d": "d788e72d",
+  "bloc-d2": "42b34190",
+  "bloc-g": "55c365e2",
+  "bloc-g2": "5161b850",
+  "bonhomme-neige-d": "d75703a2",
+  "bonhomme-neige-d2": "4ee4ec46",
+  "bonhomme-neige-g": "cb9167ff",
+  "bonhomme-neige-g2": "6b5f4737",
+  "boulangerie-d": "5cca520e",
+  "boulangerie-d2": "f4b60e4e",
+  "boulangerie-g": "f94fff94",
+  "boulangerie-g2": "dd09b002",
+  "cafe-d": "1f0860dc",
+  "cafe-d2": "8b816a6e",
+  "cafe-g": "2e548c2c",
+  "cafe-g2": "88eabb5e",
+  "cascade-glace-d": "33b98f5b",
+  "cascade-glace-d2": "067dba64",
+  "cascade-glace-g": "c7735803",
+  "cascade-glace-g2": "5b97069d",
+  "cerisier-d": "e97a9df3",
+  "cerisier-d2": "600d2ece",
+  "cerisier-g": "cf8c0592",
+  "cerisier-g2": "b8d08f28",
+  "chalet-d": "a2845c9b",
+  "chalet-d2": "be74a42e",
+  "chalet-g": "7041a369",
+  "chalet-g2": "c2af2579",
+  "chateau-d": "fd7c2671",
+  "chateau-d2": "3a6fcb92",
+  "chateau-g": "c120b8d7",
+  "chateau-g2": "4b1da662",
+  "colisee-d": "3b671401",
+  "colisee-d2": "b6979ef9",
+  "colisee-g": "4452ba7e",
+  "colisee-g2": "859d1c85",
+  "coquelicots-d": "6c9cdc10",
+  "coquelicots-d2": "dca76fd2",
+  "coquelicots-g": "fd4501d4",
+  "coquelicots-g2": "85c5e63e",
+  "cytise-d": "43d3421a",
+  "cytise-d2": "1d47d7b8",
+  "cytise-g": "45d0f55f",
+  "cytise-g2": "e4495a39",
+  "erable-d": "701849ac",
+  "erable-d2": "36025287",
+  "erable-g": "5150c931",
+  "erable-g2": "b86a31a6",
+  "falaise-d": "97c6601f",
+  "falaise-d2": "7c337ab6",
+  "falaise-g": "f30cf4e0",
+  "falaise-g2": "0d3f120f",
+  "fontaine-d": "f0ca29e0",
+  "fontaine-d2": "d587519f",
+  "fontaine-g": "3a3be609",
+  "fontaine-g2": "b8db9377",
+  "fusee-d": "9de9fd71",
+  "fusee-d2": "f8d656a6",
+  "fusee-g": "42677b18",
+  "fusee-g2": "eb20037b",
+  "glycine-d": "4890d01e",
+  "glycine-d2": "4f11ccf9",
+  "glycine-g": "f023772b",
+  "glycine-g2": "6a93664f",
+  "grande-paroi-d": "117423e4",
+  "grande-paroi-d2": "b92e276b",
+  "grande-paroi-g": "4b3a2c1e",
+  "grande-paroi-g2": "6c8caaa7",
+  "gratte-ciel-d": "b456c748",
+  "gratte-ciel-d2": "757d8b2c",
+  "gratte-ciel-g": "adfc89c1",
+  "gratte-ciel-g2": "b5f7127e",
+  "igloo-d": "78f820f1",
+  "igloo-d2": "1d6f0514",
+  "igloo-g": "826e81ed",
+  "igloo-g2": "f01cc108",
+  "immeuble-d": "76a454b0",
+  "immeuble-d2": "4ea74048",
+  "immeuble-g": "1982667a",
+  "immeuble-g2": "fe0eed8b",
+  "jardin-d": "20663663",
+  "jardin-d2": "f8a1c546",
+  "jardin-g": "7a5851ee",
+  "jardin-g2": "cbe3edf5",
+  "jardin-japonais-d": "9e9a0287",
+  "jardin-japonais-d2": "41fcf374",
+  "jardin-japonais-g": "4e0c8fd5",
+  "jardin-japonais-g2": "decb0a66",
+  "kiosque-d": "8ca61247",
+  "kiosque-d2": "02585968",
+  "kiosque-g": "804cc0d1",
+  "kiosque-g2": "841aab5e",
+  "lac-d": "a3d73608",
+  "lac-d2": "07071988",
+  "lac-g": "2c43d54c",
+  "lac-g2": "7126d74c",
+  "lavande-d": "d1a1085a",
+  "lavande-d2": "d160685c",
+  "lavande-g": "911a53a5",
+  "lavande-g2": "c50b2881",
+  "magasin-sport-d": "c4831e12",
+  "magasin-sport-d2": "552401d6",
+  "magasin-sport-g": "d7a2562e",
+  "magasin-sport-g2": "be38c08c",
+  "magnolia-d": "d53560a5",
+  "magnolia-d2": "315454fa",
+  "magnolia-g": "7bde9736",
+  "magnolia-g2": "f9cf9152",
+  "maison-bleue-d": "205b95ae",
+  "maison-bleue-d2": "790e4fd9",
+  "maison-bleue-g": "7cdf866c",
+  "maison-bleue-g2": "82b57ff8",
+  "maison-jaune-d": "80da09a0",
+  "maison-jaune-d2": "8cb88f44",
+  "maison-jaune-g": "4b9c2ba2",
+  "maison-jaune-g2": "7d6701a1",
+  "maison-rose-d": "fe1f71f1",
+  "maison-rose-d2": "c12be7b1",
+  "maison-rose-g": "008efc24",
+  "maison-rose-g2": "3319443f",
+  "marche-d": "62464cb8",
+  "marche-d2": "54bc5d10",
+  "marche-g": "194da2ab",
+  "marche-g2": "55d73af8",
+  "marche-noel-d": "a44bcbd9",
+  "marche-noel-d2": "3f9ab438",
+  "marche-noel-g": "6d870c44",
+  "marche-noel-g2": "1c9f38b5",
+  "moai-d": "10c872fd",
+  "moai-d2": "467af88a",
+  "moai-g": "ff10b72f",
+  "moai-g2": "442133b2",
+  "moulin-d": "863b90de",
+  "moulin-d2": "f25ebcb7",
+  "moulin-g": "251fa4ec",
+  "moulin-g2": "99c0178d",
+  "mur-d": "0577841e",
+  "mur-d2": "869144f3",
+  "mur-g": "a946a8a1",
+  "mur-g2": "c888149e",
+  "observatoire-d": "4c90ddae",
+  "observatoire-d2": "3bd0e4c9",
+  "observatoire-g": "4ba873b1",
+  "observatoire-g2": "bbf8649d",
+  "palais-glace-d": "75bbdac5",
+  "palais-glace-d2": "624bf183",
+  "palais-glace-g": "9b361172",
+  "palais-glace-g2": "b83375ab",
+  "patinoire-d": "7a40b978",
+  "patinoire-d2": "ab28752c",
+  "patinoire-g": "6ff2ee8c",
+  "patinoire-g2": "375d11a6",
+  "phare-d": "9ac856f5",
+  "phare-d2": "57a52f5e",
+  "phare-g": "3353da68",
+  "phare-g2": "d89b8f3e",
+  "piste-luge-d": "f6b02b48",
+  "piste-luge-d2": "b0ce6cb7",
+  "piste-luge-g": "5b50d2fd",
+  "piste-luge-g2": "70b3f345",
+  "pyramide-d": "0ea0af04",
+  "pyramide-d2": "61a6dcdf",
+  "pyramide-g": "6005a543",
+  "pyramide-g2": "cf3f03d0",
+  "refuge-d": "10f145fc",
+  "refuge-d2": "f28ca299",
+  "refuge-g": "95b0823a",
+  "refuge-g2": "6f035a89",
+  "refuge-neige-d": "755525cb",
+  "refuge-neige-d2": "f4581d2e",
+  "refuge-neige-g": "545cc0f1",
+  "refuge-neige-g2": "c4e33474",
+  "roseraie-d": "fe21c955",
+  "roseraie-d2": "88fb85e6",
+  "roseraie-g": "f284dd20",
+  "roseraie-g2": "bf0ef630",
+  "salle-bloc-d": "5715fc82",
+  "salle-bloc-d2": "64dc3a72",
+  "salle-bloc-g": "7505de14",
+  "salle-bloc-g2": "3d742bb7",
+  "sapin-d": "9513563e",
+  "sapin-d2": "619dfebf",
+  "sapin-g": "6e207729",
+  "sapin-g2": "02b2769a",
+  "sapin-noel-d": "86f63323",
+  "sapin-noel-d2": "70f7dc67",
+  "sapin-noel-g": "c989d68c",
+  "sapin-noel-g2": "cf37e7b1",
+  "sapins-neige-d": "cb44500e",
+  "sapins-neige-d2": "c55420e3",
+  "sapins-neige-g": "4d6e4966",
+  "sapins-neige-g2": "c488012c",
+  "saule-d": "2f03ca4b",
+  "saule-d2": "c4f8e43e",
+  "saule-g": "aa21197a",
+  "saule-g2": "f27cfb60",
+  "statue-d": "9bfd2f12",
+  "statue-d2": "12ae7c33",
+  "statue-g": "58ed134a",
+  "statue-g2": "42a95a09",
+  "temple-d": "1b8b9ee6",
+  "temple-d2": "3032c0a8",
+  "temple-g": "5c7b0383",
+  "temple-g2": "5d0f5869",
+  "tour-eiffel-d": "72fbc300",
+  "tour-eiffel-d2": "26539d5a",
+  "tour-eiffel-g": "1ec00e98",
+  "tour-eiffel-g2": "90ee44b7",
+  "tour-horloge-d": "2746a682",
+  "tour-horloge-d2": "140ec260",
+  "tour-horloge-g": "0f7335fe",
+  "tour-horloge-g2": "85d77d98",
+  "tour-verre-d": "a04acdf5",
+  "tour-verre-d2": "48dd7bda",
+  "tour-verre-g": "3b5f6152",
+  "tour-verre-g2": "e0a14243",
+  "traineau-d": "57226f46",
+  "traineau-d2": "21318c2f",
+  "traineau-g": "b0c335ff",
+  "traineau-g2": "a8e816a0",
+  "villa-d": "42b1bb35",
+  "villa-d2": "00368c6e",
+  "villa-g": "c5b9ecf8",
+  "villa-g2": "9a01d891"
 }
 export const NUIT_SOLS: Record<string, string> = {
-  "eau": "6acf524c",
-  "falaise-c-1-1": "8ccc1bbe",
-  "falaise-c-1-2": "a69a8b3e",
-  "falaise-c-1-3": "9a6dd987",
-  "falaise-c-1-4": "0ec82a27",
-  "falaise-c-2-1": "9503182b",
-  "falaise-c-2-2": "12196079",
-  "falaise-c-2-3": "89d95f91",
-  "falaise-c-2-4": "134b4cd2",
-  "falaise-c-3-1": "e10bbe5c",
-  "falaise-c-3-2": "51ee0adc",
-  "falaise-c-3-3": "127e6a59",
-  "falaise-c-3-4": "cb583a3e",
-  "falaise-c-4-1": "0a330ddb",
-  "falaise-c-4-2": "d530648e",
-  "falaise-c-4-3": "6f95aaff",
-  "falaise-c-4-4": "4ce1d35d",
-  "falaise-d-1": "507942ba",
-  "falaise-d-2": "b969104e",
-  "falaise-d-3": "b2120c26",
-  "falaise-d-4": "9c2e38ba",
-  "falaise-g-1": "cd971d2a",
-  "falaise-g-2": "4b7a3495",
-  "falaise-g-3": "4d63bf34",
-  "falaise-g-4": "67f83994",
-  "fleurs": "72ff8222",
-  "herbe": "820b900a",
-  "herbe2": "46a3735b",
-  "mer": "4a42684a",
+  "bord-fleurs-00000001": "520b5987",
+  "bord-fleurs-00000010": "12e50611",
+  "bord-fleurs-00000011": "44bfb136",
+  "bord-fleurs-00000100": "157fc425",
+  "bord-fleurs-00000101": "f6b841ad",
+  "bord-fleurs-00000110": "87ab04a7",
+  "bord-fleurs-00000111": "fc1b2b30",
+  "bord-fleurs-00001000": "36db6f6b",
+  "bord-fleurs-00001001": "3c571260",
+  "bord-fleurs-00001010": "aa2cf598",
+  "bord-fleurs-00001011": "3bcc3b4b",
+  "bord-fleurs-00001100": "9b7b89c2",
+  "bord-fleurs-00001101": "8991e9dc",
+  "bord-fleurs-00001110": "3e3e24ad",
+  "bord-fleurs-00001111": "c85dbaa9",
+  "bord-fleurs-00010000": "f970f47a",
+  "bord-fleurs-00010100": "51c0da51",
+  "bord-fleurs-00011000": "f61700d6",
+  "bord-fleurs-00011100": "be4b2826",
+  "bord-fleurs-00100000": "f561bc7d",
+  "bord-fleurs-00100001": "a02d519c",
+  "bord-fleurs-00101000": "996d83ba",
+  "bord-fleurs-00101001": "bbdbcdaa",
+  "bord-fleurs-00110000": "09eb8c50",
+  "bord-fleurs-00111000": "c693f70e",
+  "bord-fleurs-01000000": "43fb384a",
+  "bord-fleurs-01000001": "72cdf997",
+  "bord-fleurs-01000010": "7618ccf5",
+  "bord-fleurs-01000011": "7e02fa6f",
+  "bord-fleurs-01010000": "365ededf",
+  "bord-fleurs-01100000": "21634041",
+  "bord-fleurs-01100001": "21d73c4b",
+  "bord-fleurs-01110000": "32f96d3a",
+  "bord-fleurs-10000000": "0aef42a6",
+  "bord-fleurs-10000010": "0482fd6d",
+  "bord-fleurs-10000100": "a77ebcbc",
+  "bord-fleurs-10000110": "6d1f5b93",
+  "bord-fleurs-10010000": "a4c807c9",
+  "bord-fleurs-10010100": "9fec64c8",
+  "bord-fleurs-10100000": "08c4713c",
+  "bord-fleurs-10110000": "0ecf2427",
+  "bord-fleurs-11000000": "5ade0b14",
+  "bord-fleurs-11000010": "3fd907d5",
+  "bord-fleurs-11010000": "f93de117",
+  "bord-fleurs-11100000": "e61621c3",
+  "bord-fleurs-11110000": "d5ad9b7f",
+  "bord-herbe-00000001": "685090c5",
+  "bord-herbe-00000010": "223bd376",
+  "bord-herbe-00000011": "ad241664",
+  "bord-herbe-00000100": "85847c3e",
+  "bord-herbe-00000101": "3b8933c9",
+  "bord-herbe-00000110": "9b7ac903",
+  "bord-herbe-00000111": "d9e24e09",
+  "bord-herbe-00001000": "8315401b",
+  "bord-herbe-00001001": "adc6d8cb",
+  "bord-herbe-00001010": "88f37092",
+  "bord-herbe-00001011": "95d1c45f",
+  "bord-herbe-00001100": "3e0cdfb4",
+  "bord-herbe-00001101": "18fb674e",
+  "bord-herbe-00001110": "5234e63f",
+  "bord-herbe-00001111": "75b8c6a6",
+  "bord-herbe-00010000": "75d0f668",
+  "bord-herbe-00010100": "aeaee1f9",
+  "bord-herbe-00011000": "58207e7e",
+  "bord-herbe-00011100": "9dc8bb62",
+  "bord-herbe-00100000": "3d9cb64f",
+  "bord-herbe-00100001": "4eb56f4a",
+  "bord-herbe-00101000": "373255c0",
+  "bord-herbe-00101001": "4f7a8e1d",
+  "bord-herbe-00110000": "565a0e9d",
+  "bord-herbe-00111000": "55d909c6",
+  "bord-herbe-01000000": "4967e065",
+  "bord-herbe-01000001": "be9f7e29",
+  "bord-herbe-01000010": "d0948f8a",
+  "bord-herbe-01000011": "dffabc0c",
+  "bord-herbe-01010000": "4dd83de4",
+  "bord-herbe-01100000": "bb1b4e99",
+  "bord-herbe-01100001": "1caf89cd",
+  "bord-herbe-01110000": "7d682a0a",
+  "bord-herbe-10000000": "9f2c2765",
+  "bord-herbe-10000010": "698cb536",
+  "bord-herbe-10000100": "88fe868c",
+  "bord-herbe-10000110": "fcaf51db",
+  "bord-herbe-10010000": "ef0506e0",
+  "bord-herbe-10010100": "5c470b7e",
+  "bord-herbe-10100000": "b0a0dbb8",
+  "bord-herbe-10110000": "0634e19f",
+  "bord-herbe-11000000": "4095435d",
+  "bord-herbe-11000010": "850032b3",
+  "bord-herbe-11010000": "97604b93",
+  "bord-herbe-11100000": "9d70dd91",
+  "bord-herbe-11110000": "dedecfa2",
+  "bord-neige-00000001": "9b447727",
+  "bord-neige-00000010": "25ad7c26",
+  "bord-neige-00000011": "f79efef5",
+  "bord-neige-00000100": "7f97ed47",
+  "bord-neige-00000101": "8deb36d3",
+  "bord-neige-00000110": "f2de743c",
+  "bord-neige-00000111": "d297ff09",
+  "bord-neige-00001000": "43a0e990",
+  "bord-neige-00001001": "40370281",
+  "bord-neige-00001010": "f60b0831",
+  "bord-neige-00001011": "995f9035",
+  "bord-neige-00001100": "658bfd05",
+  "bord-neige-00001101": "0d41bbdf",
+  "bord-neige-00001110": "393c41f5",
+  "bord-neige-00001111": "2dcf5db5",
+  "bord-neige-00010000": "e01ffa87",
+  "bord-neige-00010100": "8c57031d",
+  "bord-neige-00011000": "ebb8e32e",
+  "bord-neige-00011100": "f8ab052b",
+  "bord-neige-00100000": "b6fa96ce",
+  "bord-neige-00100001": "56134e96",
+  "bord-neige-00101000": "eb0218dd",
+  "bord-neige-00101001": "bb8a8d69",
+  "bord-neige-00110000": "cbe294d8",
+  "bord-neige-00111000": "ba07fbaf",
+  "bord-neige-01000000": "d0317789",
+  "bord-neige-01000001": "6930fc04",
+  "bord-neige-01000010": "3d4aa2a5",
+  "bord-neige-01000011": "f5b91e56",
+  "bord-neige-01010000": "c90f0f36",
+  "bord-neige-01100000": "d0d3480c",
+  "bord-neige-01100001": "9d529d02",
+  "bord-neige-01110000": "aa8498a2",
+  "bord-neige-10000000": "8d37a08c",
+  "bord-neige-10000010": "8a081a2c",
+  "bord-neige-10000100": "45051241",
+  "bord-neige-10000110": "086c9763",
+  "bord-neige-10010000": "205b21ef",
+  "bord-neige-10010100": "b01bbece",
+  "bord-neige-10100000": "76f4f3b9",
+  "bord-neige-10110000": "82ce86f8",
+  "bord-neige-11000000": "d3c53013",
+  "bord-neige-11000010": "f56dbab0",
+  "bord-neige-11010000": "c8dd5eda",
+  "bord-neige-11100000": "7a040396",
+  "bord-neige-11110000": "c2f888a6",
+  "bord-sable-00000001": "c9bb6b5a",
+  "bord-sable-00000010": "ea19a169",
+  "bord-sable-00000011": "8793dfba",
+  "bord-sable-00000100": "0bb420fc",
+  "bord-sable-00000101": "d1fe5e2b",
+  "bord-sable-00000110": "1351d57b",
+  "bord-sable-00000111": "280f008c",
+  "bord-sable-00001000": "4123435e",
+  "bord-sable-00001001": "f356c8c7",
+  "bord-sable-00001010": "be207059",
+  "bord-sable-00001011": "1da09cd3",
+  "bord-sable-00001100": "6d9c657d",
+  "bord-sable-00001101": "5af5b426",
+  "bord-sable-00001110": "b87e627f",
+  "bord-sable-00001111": "ed0a71b2",
+  "bord-sable-00010000": "24e57fea",
+  "bord-sable-00010100": "6f8bc412",
+  "bord-sable-00011000": "3721dcfb",
+  "bord-sable-00011100": "769c680f",
+  "bord-sable-00100000": "398e7ff9",
+  "bord-sable-00100001": "00e72688",
+  "bord-sable-00101000": "fbb95654",
+  "bord-sable-00101001": "27caea09",
+  "bord-sable-00110000": "158a2398",
+  "bord-sable-00111000": "78972c54",
+  "bord-sable-01000000": "81209de5",
+  "bord-sable-01000001": "0b938080",
+  "bord-sable-01000010": "ffc7da28",
+  "bord-sable-01000011": "8e0e8a8c",
+  "bord-sable-01010000": "1f08bca7",
+  "bord-sable-01100000": "2f550727",
+  "bord-sable-01100001": "bf0eaa22",
+  "bord-sable-01110000": "db874aaa",
+  "bord-sable-10000000": "f0824103",
+  "bord-sable-10000010": "5bfebe03",
+  "bord-sable-10000100": "306d572e",
+  "bord-sable-10000110": "f119814f",
+  "bord-sable-10010000": "dd541ecf",
+  "bord-sable-10010100": "0b67b6d0",
+  "bord-sable-10100000": "99f3eda0",
+  "bord-sable-10110000": "9269a412",
+  "bord-sable-11000000": "67f2fad0",
+  "bord-sable-11000010": "b3872103",
+  "bord-sable-11010000": "02cf99c6",
+  "bord-sable-11100000": "8311e6fb",
+  "bord-sable-11110000": "63d13813",
+  "falaise-c-1-1": "89a791c8",
+  "falaise-c-1-2": "710e1128",
+  "falaise-c-1-3": "439c0644",
+  "falaise-c-1-4": "2d94c796",
+  "falaise-c-2-1": "eaa9e8c4",
+  "falaise-c-2-2": "cafce13e",
+  "falaise-c-2-3": "9e7f9b82",
+  "falaise-c-2-4": "8bee988f",
+  "falaise-c-3-1": "77c9aa95",
+  "falaise-c-3-2": "3eb91ba1",
+  "falaise-c-3-3": "a887dc3b",
+  "falaise-c-3-4": "60ab8890",
+  "falaise-c-4-1": "82154eba",
+  "falaise-c-4-2": "6e53daa9",
+  "falaise-c-4-3": "59cf7a40",
+  "falaise-c-4-4": "0250e633",
+  "falaise-d-1": "83984a79",
+  "falaise-d-2": "90144ca3",
+  "falaise-d-3": "09cd75e4",
+  "falaise-d-4": "21dd6166",
+  "falaise-g-1": "cabbe750",
+  "falaise-g-2": "46073198",
+  "falaise-g-3": "f393458b",
+  "falaise-g-4": "c0dfee01",
+  "falaise-neige-c-1-1": "7c662a46",
+  "falaise-neige-c-1-2": "c443f465",
+  "falaise-neige-c-1-3": "9dbd3f7b",
+  "falaise-neige-c-1-4": "d7d44b44",
+  "falaise-neige-c-2-1": "334f037d",
+  "falaise-neige-c-2-2": "ae537e77",
+  "falaise-neige-c-2-3": "8292acb3",
+  "falaise-neige-c-2-4": "6df6f46c",
+  "falaise-neige-c-3-1": "82e6087e",
+  "falaise-neige-c-3-2": "57e1a43e",
+  "falaise-neige-c-3-3": "187c6a1d",
+  "falaise-neige-c-3-4": "38c7506b",
+  "falaise-neige-c-4-1": "f0efaa97",
+  "falaise-neige-c-4-2": "52690e59",
+  "falaise-neige-c-4-3": "8a5bea73",
+  "falaise-neige-c-4-4": "d51a308e",
+  "falaise-neige-d-1": "b1a7cfd0",
+  "falaise-neige-d-2": "b9bea4c5",
+  "falaise-neige-d-3": "2e7cb99e",
+  "falaise-neige-d-4": "43e03441",
+  "falaise-neige-g-1": "f2bcd1db",
+  "falaise-neige-g-2": "ab41e40b",
+  "falaise-neige-g-3": "727cfe42",
+  "falaise-neige-g-4": "20155da1",
+  "falaise-sable-c-1-1": "8ef85b1d",
+  "falaise-sable-c-1-2": "e6494bb1",
+  "falaise-sable-c-1-3": "df16c1da",
+  "falaise-sable-c-1-4": "2e4a46f0",
+  "falaise-sable-c-2-1": "bfee0765",
+  "falaise-sable-c-2-2": "27042ffc",
+  "falaise-sable-c-2-3": "4bc6bad1",
+  "falaise-sable-c-2-4": "29a11eba",
+  "falaise-sable-c-3-1": "a2e513d0",
+  "falaise-sable-c-3-2": "a0550516",
+  "falaise-sable-c-3-3": "2a8ab377",
+  "falaise-sable-c-3-4": "a5c1ce08",
+  "falaise-sable-c-4-1": "bcf3f762",
+  "falaise-sable-c-4-2": "a97485c9",
+  "falaise-sable-c-4-3": "9f764188",
+  "falaise-sable-c-4-4": "dec9a6ca",
+  "falaise-sable-d-1": "b071d362",
+  "falaise-sable-d-2": "4a6298dc",
+  "falaise-sable-d-3": "6281fb10",
+  "falaise-sable-d-4": "e7a6d005",
+  "falaise-sable-g-1": "db039ccc",
+  "falaise-sable-g-2": "bc1f8913",
+  "falaise-sable-g-3": "8d682275",
+  "falaise-sable-g-4": "502d9b5b",
+  "fleurs-0": "b2ca8859",
+  "fleurs-1": "b9b8809d",
+  "fleurs-2": "d772c026",
+  "fleurs-3": "dc5f246c",
+  "herbe-0": "8b5f84ec",
+  "herbe-1": "43e6cc7e",
+  "herbe-2": "d9848644",
+  "herbe-3": "5e7d52e8",
   "mer-motif": "4b052fd0",
-  "neige": "fb6f5e8d",
-  "paves": "4ad5d6e8",
-  "pied-d": "c32ea691",
-  "pied-g": "33e6aff5",
-  "planches": "8c4cbd58",
+  "neige-0": "4f8bc6a3",
+  "neige-1": "c7c9dfa3",
+  "neige-2": "60f89ff7",
+  "neige-3": "3de9fc36",
+  "pied-d": "0da23ebc",
+  "pied-g": "24f640dc",
+  "pied-neige-d": "cafa92c1",
+  "pied-neige-g": "d97a2c18",
+  "pied-sable-d": "d696cbc8",
+  "pied-sable-g": "834d2cbe",
   "rivage-00000001": "40074bfb",
   "rivage-00000010": "6abc3966",
   "rivage-00000011": "80ea1257",
@@ -279,8 +567,10 @@ export const NUIT_SOLS: Record<string, string> = {
   "rivage-11010000": "c3447c10",
   "rivage-11100000": "55902021",
   "rivage-11110000": "ad6d4130",
-  "sable": "8ba29cb2",
-  "terre": "64344149"
+  "sable-0": "c6699566",
+  "sable-1": "a79ccd0a",
+  "sable-2": "30274247",
+  "sable-3": "efa30b30"
 }
 /** Cadrage des couches de lumière (unités de la carte SVG, origine = centre de l'emprise) */
 export const NUIT_LUM: Record<string, Sprite> = {
@@ -289,1558 +579,1950 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "h": 130.88,
     "ox": 95.82,
     "oy": 81.21,
-    "v": "62decd70"
+    "v": "962a54a9"
   },
   "arbre-cabane-d2": {
     "w": 191.65,
     "h": 130.88,
     "ox": 95.82,
     "oy": 81.21,
-    "v": "39b34bf5"
+    "v": "76dee5df"
   },
   "arbre-cabane-g": {
     "w": 191.65,
     "h": 130.88,
     "ox": 95.82,
     "oy": 81.21,
-    "v": "c8f907fb"
+    "v": "0a7de497"
   },
   "arbre-cabane-g2": {
     "w": 191.65,
     "h": 130.88,
     "ox": 95.82,
     "oy": 81.21,
-    "v": "90de58af"
+    "v": "b20c32a2"
   },
   "arbre-d": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "f2d31033"
+    "v": "de7546df"
   },
   "arbre-d2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "d900cb5e"
+    "v": "fae3b866"
   },
   "arbre-g": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "1c0f4e2b"
+    "v": "09c6a671"
   },
   "arbre-g2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "bc9095dd"
+    "v": "2b22ea41"
+  },
+  "arbre-givre-d": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "5f256385"
+  },
+  "arbre-givre-d2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "314995c6"
+  },
+  "arbre-givre-g": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "2616c3fc"
+  },
+  "arbre-givre-g2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "1bea2d68"
   },
   "arche-d": {
     "w": 191.65,
     "h": 123.42,
     "ox": 95.82,
     "oy": 73.79,
-    "v": "fec96dce"
+    "v": "9398e11c"
   },
   "arche-d2": {
     "w": 191.65,
     "h": 123.42,
     "ox": 95.82,
     "oy": 73.79,
-    "v": "348a1280"
+    "v": "8f3402ba"
   },
   "arche-g": {
     "w": 191.65,
     "h": 123.42,
     "ox": 95.82,
     "oy": 73.79,
-    "v": "2b8a4620"
+    "v": "a9093743"
   },
   "arche-g2": {
     "w": 191.65,
     "h": 123.42,
     "ox": 95.82,
     "oy": 73.79,
-    "v": "27474b3a"
+    "v": "c8522003"
   },
   "bloc-d": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "539f6d16"
+    "v": "026c582c"
   },
   "bloc-d2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "98df8811"
+    "v": "ca08f1cd"
   },
   "bloc-g": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "4dfe27b4"
+    "v": "355b571b"
   },
   "bloc-g2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "0ec13342"
+    "v": "da69a5a7"
+  },
+  "bonhomme-neige-d": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "b9ef7ae5"
+  },
+  "bonhomme-neige-d2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "36adf3e1"
+  },
+  "bonhomme-neige-g": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "6a513462"
+  },
+  "bonhomme-neige-g2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "3fa07a2b"
   },
   "boulangerie-d": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "e594d47b"
+    "v": "a3ec1471"
   },
   "boulangerie-d2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "b038b0d6"
+    "v": "df3ee9e1"
   },
   "boulangerie-g": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "86e03f7f"
+    "v": "8a6fa9d5"
   },
   "boulangerie-g2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "35fe3a92"
+    "v": "559854f5"
   },
   "cafe-d": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "dd26c542"
+    "v": "ecb64f80"
   },
   "cafe-d2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "df80a740"
+    "v": "a8e89405"
   },
   "cafe-g": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "38aa2078"
+    "v": "f1612a22"
   },
   "cafe-g2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "61510ccc"
+    "v": "c74a1045"
+  },
+  "cascade-glace-d": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "7ac73a57"
+  },
+  "cascade-glace-d2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "34b73707"
+  },
+  "cascade-glace-g": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "88ee0948"
+  },
+  "cascade-glace-g2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "b268d2aa"
   },
   "cerisier-d": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "de2416f4"
+    "v": "81e03ec6"
   },
   "cerisier-d2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "25479aaa"
+    "v": "82d6357d"
   },
   "cerisier-g": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "f66f56be"
+    "v": "ef68f8ac"
   },
   "cerisier-g2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "b1e90917"
+    "v": "a1dca189"
   },
   "chalet-d": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "35207cf1"
+    "v": "da64331b"
   },
   "chalet-d2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "cc938805"
+    "v": "f437f6e7"
   },
   "chalet-g": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "51ab0306"
+    "v": "d14b5bbd"
   },
   "chalet-g2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "8e3a1e6e"
+    "v": "6da8ed0d"
   },
   "chateau-d": {
     "w": 228.35,
     "h": 149.66,
     "ox": 114.2,
     "oy": 90.86,
-    "v": "96e579d1"
+    "v": "5951cb03"
   },
   "chateau-d2": {
     "w": 228.35,
     "h": 149.66,
     "ox": 114.2,
     "oy": 90.86,
-    "v": "49de8b5d"
+    "v": "2f85f36c"
   },
   "chateau-g": {
     "w": 228.35,
     "h": 149.66,
     "ox": 114.2,
     "oy": 90.86,
-    "v": "be1c146c"
+    "v": "11656518"
   },
   "chateau-g2": {
     "w": 228.35,
     "h": 149.66,
     "ox": 114.2,
     "oy": 90.86,
-    "v": "21fab9c7"
+    "v": "8e75791e"
   },
   "colisee-d": {
     "w": 266.77,
     "h": 162.66,
     "ox": 133.41,
     "oy": 94.31,
-    "v": "b7fb75b8"
+    "v": "7418bad4"
   },
   "colisee-d2": {
     "w": 266.77,
     "h": 162.66,
     "ox": 133.41,
     "oy": 94.31,
-    "v": "d3d011ce"
+    "v": "79b56a4d"
   },
   "colisee-g": {
     "w": 266.77,
     "h": 162.66,
     "ox": 133.41,
     "oy": 94.31,
-    "v": "58f2ffde"
+    "v": "4088ab65"
   },
   "colisee-g2": {
     "w": 266.77,
     "h": 162.66,
     "ox": 133.41,
     "oy": 94.31,
-    "v": "a3d9e73d"
+    "v": "507e2920"
   },
   "coquelicots-d": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "0870ac0f"
+    "v": "4910f463"
   },
   "coquelicots-d2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "8c9e03df"
+    "v": "81aa0ab0"
   },
   "coquelicots-g": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "a14ff5ad"
+    "v": "e824cf79"
   },
   "coquelicots-g2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "e44b7929"
+    "v": "fab37f0b"
   },
   "cytise-d": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "dc40d7b5"
+    "v": "608a6a34"
   },
   "cytise-d2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "ab7a8ec3"
+    "v": "9e3ebe66"
   },
   "cytise-g": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "5b8b32af"
+    "v": "37964951"
   },
   "cytise-g2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "31f41d66"
+    "v": "47d997c1"
   },
   "erable-d": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "ff739c03"
+    "v": "78d9c472"
   },
   "erable-d2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "2beb0ee5"
+    "v": "3fee319b"
   },
   "erable-g": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "7fec0998"
+    "v": "a00f8c9d"
   },
   "erable-g2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "14d27a20"
+    "v": "23418092"
   },
   "falaise-d": {
     "w": 191.65,
     "h": 126.42,
     "ox": 95.82,
     "oy": 76.76,
-    "v": "2c1411e7"
+    "v": "a0fe328c"
   },
   "falaise-d2": {
     "w": 191.65,
     "h": 126.42,
     "ox": 95.82,
     "oy": 76.76,
-    "v": "d6dc5f9a"
+    "v": "100c3295"
   },
   "falaise-g": {
     "w": 191.65,
     "h": 126.42,
     "ox": 95.82,
     "oy": 76.76,
-    "v": "e2a18077"
+    "v": "15833a27"
   },
   "falaise-g2": {
     "w": 191.65,
     "h": 126.42,
     "ox": 95.82,
     "oy": 76.76,
-    "v": "1968d75d"
+    "v": "5f600a3c"
   },
   "fontaine-d": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "7597edc8"
+    "v": "77919f9d"
   },
   "fontaine-d2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "18546755"
+    "v": "8032e9de"
   },
   "fontaine-g": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "659ed0b4"
+    "v": "b8835cff"
   },
   "fontaine-g2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "34c52086"
+    "v": "17ef2ab8"
   },
   "fusee-d": {
     "w": 191.65,
     "h": 139.79,
     "ox": 95.82,
     "oy": 90.12,
-    "v": "5a2a15f0"
+    "v": "ff06409c"
   },
   "fusee-d2": {
     "w": 191.65,
     "h": 139.79,
     "ox": 95.82,
     "oy": 90.12,
-    "v": "89f0dcb3"
+    "v": "6e56d034"
   },
   "fusee-g": {
     "w": 191.65,
     "h": 139.79,
     "ox": 95.82,
     "oy": 90.12,
-    "v": "9b1f7b5a"
+    "v": "8eebbd76"
   },
   "fusee-g2": {
     "w": 191.65,
     "h": 139.79,
     "ox": 95.82,
     "oy": 90.12,
-    "v": "4eb219c8"
+    "v": "eb0e38d9"
   },
   "glycine-d": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "720191c6"
+    "v": "58f3a448"
   },
   "glycine-d2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "b3512801"
+    "v": "dfbbeed2"
   },
   "glycine-g": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "b8e231ee"
+    "v": "633e60b9"
   },
   "glycine-g2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "d8dbc250"
+    "v": "243052c8"
   },
   "grande-paroi-d": {
     "w": 228.35,
     "h": 156.81,
     "ox": 114.2,
     "oy": 98.06,
-    "v": "5948e313"
+    "v": "3b90f061"
   },
   "grande-paroi-d2": {
     "w": 228.35,
     "h": 156.81,
     "ox": 114.2,
     "oy": 98.06,
-    "v": "b1853af1"
+    "v": "2a3065c7"
   },
   "grande-paroi-g": {
     "w": 228.35,
     "h": 156.81,
     "ox": 114.2,
     "oy": 98.06,
-    "v": "6a5d31e4"
+    "v": "6d91ae4a"
   },
   "grande-paroi-g2": {
     "w": 228.35,
     "h": 156.81,
     "ox": 114.2,
     "oy": 98.06,
-    "v": "85881fbd"
+    "v": "5d1cde76"
   },
   "gratte-ciel-d": {
     "w": 191.65,
     "h": 138.25,
     "ox": 95.82,
     "oy": 88.63,
-    "v": "eb2ce950"
+    "v": "f9e68293"
   },
   "gratte-ciel-d2": {
     "w": 191.65,
     "h": 138.25,
     "ox": 95.82,
     "oy": 88.63,
-    "v": "ef91448b"
+    "v": "7ae467c1"
   },
   "gratte-ciel-g": {
     "w": 191.65,
     "h": 138.25,
     "ox": 95.82,
     "oy": 88.63,
-    "v": "5965ca48"
+    "v": "eb586d23"
   },
   "gratte-ciel-g2": {
     "w": 191.65,
     "h": 138.25,
     "ox": 95.82,
     "oy": 88.63,
-    "v": "728ad04b"
+    "v": "42169872"
+  },
+  "igloo-d": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "509e8b30"
+  },
+  "igloo-d2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "f6925b1b"
+  },
+  "igloo-g": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "570463f1"
+  },
+  "igloo-g2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "a9106bf0"
   },
   "immeuble-d": {
     "w": 162.82,
     "h": 106.91,
     "ox": 81.41,
     "oy": 64.28,
-    "v": "ff781c80"
+    "v": "8749076e"
   },
   "immeuble-d2": {
     "w": 162.82,
     "h": 106.91,
     "ox": 81.41,
     "oy": 64.28,
-    "v": "d7a84af8"
+    "v": "a8a54608"
   },
   "immeuble-g": {
     "w": 162.82,
     "h": 106.91,
     "ox": 81.41,
     "oy": 64.28,
-    "v": "4e081237"
+    "v": "b8f93564"
   },
   "immeuble-g2": {
     "w": 162.82,
     "h": 106.91,
     "ox": 81.41,
     "oy": 64.28,
-    "v": "b5de689e"
+    "v": "2ea7a018"
   },
   "jardin-d": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "4fb1ed66"
+    "v": "82bedf8d"
   },
   "jardin-d2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "7448a8f5"
+    "v": "40e4cfce"
   },
   "jardin-g": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "c323a69e"
+    "v": "dcb13874"
   },
   "jardin-g2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "b66ed5a1"
+    "v": "fa5d9c88"
   },
   "jardin-japonais-d": {
     "w": 191.65,
     "h": 130.88,
     "ox": 95.82,
     "oy": 81.21,
-    "v": "077ed133"
+    "v": "06284a9f"
   },
   "jardin-japonais-d2": {
     "w": 191.65,
     "h": 130.88,
     "ox": 95.82,
     "oy": 81.21,
-    "v": "16dd4344"
+    "v": "68e08c5d"
   },
   "jardin-japonais-g": {
     "w": 191.65,
     "h": 130.88,
     "ox": 95.82,
     "oy": 81.21,
-    "v": "6c78eef0"
+    "v": "17f37b62"
   },
   "jardin-japonais-g2": {
     "w": 191.65,
     "h": 130.88,
     "ox": 95.82,
     "oy": 81.21,
-    "v": "b1b53573"
+    "v": "234306c1"
   },
   "kiosque-d": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "24b4b695"
+    "v": "3036fb68"
   },
   "kiosque-d2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "4140be94"
+    "v": "0f5be9a9"
   },
   "kiosque-g": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "fbe5ba78"
+    "v": "f822a569"
   },
   "kiosque-g2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "3b8a576b"
+    "v": "9f2fc642"
   },
   "lac-d": {
     "w": 191.65,
     "h": 116.05,
     "ox": 95.82,
     "oy": 66.38,
-    "v": "151456fa"
+    "v": "883534f3"
   },
   "lac-d2": {
     "w": 191.65,
     "h": 116.05,
     "ox": 95.82,
     "oy": 66.38,
-    "v": "895eda77"
+    "v": "cb34a8ba"
   },
   "lac-g": {
     "w": 191.65,
     "h": 116.05,
     "ox": 95.82,
     "oy": 66.38,
-    "v": "137d3ae9"
+    "v": "6f440f55"
   },
   "lac-g2": {
     "w": 191.65,
     "h": 116.05,
     "ox": 95.82,
     "oy": 66.38,
-    "v": "c96d9db8"
+    "v": "d633c7fd"
   },
   "lavande-d": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "d781fc6a"
+    "v": "20689105"
   },
   "lavande-d2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "2322277a"
+    "v": "7a901d78"
   },
   "lavande-g": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "60a060b0"
+    "v": "26f21fcc"
   },
   "lavande-g2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "9370bbc7"
+    "v": "bddbd1b1"
   },
   "magasin-sport-d": {
     "w": 191.65,
     "h": 120.51,
     "ox": 95.82,
     "oy": 70.83,
-    "v": "4e1978fd"
+    "v": "25726c61"
   },
   "magasin-sport-d2": {
     "w": 191.65,
     "h": 120.51,
     "ox": 95.82,
     "oy": 70.83,
-    "v": "377207d7"
+    "v": "8b6b6445"
   },
   "magasin-sport-g": {
     "w": 191.65,
     "h": 120.51,
     "ox": 95.82,
     "oy": 70.83,
-    "v": "ddd14f3b"
+    "v": "7778cc6b"
   },
   "magasin-sport-g2": {
     "w": 191.65,
     "h": 120.51,
     "ox": 95.82,
     "oy": 70.83,
-    "v": "4500c906"
+    "v": "41f440d0"
   },
   "magnolia-d": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "39871fc3"
+    "v": "2f215b40"
   },
   "magnolia-d2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "a549b40e"
+    "v": "bb03bcf8"
   },
   "magnolia-g": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "c5fc332f"
+    "v": "8a82b8b7"
   },
   "magnolia-g2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "ccf2d3d2"
+    "v": "765b0b86"
   },
   "maison-bleue-d": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "34f0589b"
+    "v": "8ec6c814"
   },
   "maison-bleue-d2": {
     "w": 162.82,
-    "h": 103.66,
+    "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "cd495444"
+    "v": "98c607fd"
   },
   "maison-bleue-g": {
     "w": 162.82,
-    "h": 103.66,
+    "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "1e491e76"
+    "v": "28b11f12"
   },
   "maison-bleue-g2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "e9337f1e"
+    "v": "a3b53510"
   },
   "maison-jaune-d": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "237296a0"
+    "v": "31c02a82"
   },
   "maison-jaune-d2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "9f022581"
+    "v": "388149a5"
   },
   "maison-jaune-g": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "9a09a198"
+    "v": "d5de5e65"
   },
   "maison-jaune-g2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "d1321df8"
+    "v": "c7163d38"
   },
   "maison-rose-d": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "0650a3e6"
+    "v": "c9df2268"
   },
   "maison-rose-d2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "f9a27b3f"
+    "v": "5040b82f"
   },
   "maison-rose-g": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "3e885560"
+    "v": "a0d2cf22"
   },
   "maison-rose-g2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "6a615770"
+    "v": "5e858c00"
   },
   "marche-d": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "53dd7b6a"
+    "v": "ccf531e0"
   },
   "marche-d2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "ff60a0b4"
+    "v": "16b4d390"
   },
   "marche-g": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "08c2d845"
+    "v": "4f487052"
   },
   "marche-g2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "a02337c7"
+    "v": "b68ee0cd"
+  },
+  "marche-noel-d": {
+    "w": 191.65,
+    "h": 130.88,
+    "ox": 95.82,
+    "oy": 81.21,
+    "v": "17056b86"
+  },
+  "marche-noel-d2": {
+    "w": 191.65,
+    "h": 130.88,
+    "ox": 95.82,
+    "oy": 81.21,
+    "v": "3067ba9c"
+  },
+  "marche-noel-g": {
+    "w": 191.65,
+    "h": 130.88,
+    "ox": 95.82,
+    "oy": 81.21,
+    "v": "48d833cd"
+  },
+  "marche-noel-g2": {
+    "w": 191.65,
+    "h": 130.88,
+    "ox": 95.82,
+    "oy": 81.21,
+    "v": "e8b00b14"
   },
   "moai-d": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "25ca0b20"
+    "v": "bffd34c3"
   },
   "moai-d2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "87c956fc"
+    "v": "b6869b4a"
   },
   "moai-g": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "6dddf5ab"
+    "v": "c360fe34"
   },
   "moai-g2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "ff8dcb71"
+    "v": "d849aaf1"
   },
   "moulin-d": {
     "w": 191.65,
     "h": 130.88,
     "ox": 95.82,
     "oy": 81.21,
-    "v": "9365a57e"
+    "v": "bb2393ee"
   },
   "moulin-d2": {
     "w": 191.65,
     "h": 130.88,
     "ox": 95.82,
     "oy": 81.21,
-    "v": "95c5d8bf"
+    "v": "4336b00d"
   },
   "moulin-g": {
     "w": 191.65,
     "h": 130.88,
     "ox": 95.82,
     "oy": 81.21,
-    "v": "532a90aa"
+    "v": "6c27bd16"
   },
   "moulin-g2": {
     "w": 191.65,
     "h": 130.88,
     "ox": 95.82,
     "oy": 81.21,
-    "v": "eeca3865"
+    "v": "e6720cae"
   },
   "mur-d": {
     "w": 162.82,
     "h": 106.91,
     "ox": 81.41,
     "oy": 64.28,
-    "v": "1777021e"
+    "v": "3ef8af4d"
   },
   "mur-d2": {
     "w": 162.82,
     "h": 106.91,
     "ox": 81.41,
     "oy": 64.28,
-    "v": "8cf03728"
+    "v": "8ae1c215"
   },
   "mur-g": {
     "w": 162.82,
     "h": 106.91,
     "ox": 81.41,
     "oy": 64.28,
-    "v": "57193b69"
+    "v": "e78a0ce1"
   },
   "mur-g2": {
     "w": 162.82,
     "h": 106.91,
     "ox": 81.41,
     "oy": 64.28,
-    "v": "0cfc57f2"
+    "v": "a8e5b303"
   },
   "observatoire-d": {
     "w": 191.65,
     "h": 123.42,
     "ox": 95.82,
     "oy": 73.79,
-    "v": "5feb48ac"
+    "v": "4b9f04f2"
   },
   "observatoire-d2": {
     "w": 191.65,
     "h": 123.42,
     "ox": 95.82,
     "oy": 73.79,
-    "v": "f54f1789"
+    "v": "a7a14a74"
   },
   "observatoire-g": {
     "w": 191.65,
     "h": 123.42,
     "ox": 95.82,
     "oy": 73.79,
-    "v": "9d08a4d5"
+    "v": "daedd04d"
   },
   "observatoire-g2": {
     "w": 191.65,
     "h": 123.42,
     "ox": 95.82,
     "oy": 73.79,
-    "v": "a9acdf67"
+    "v": "99a6ced5"
+  },
+  "palais-glace-d": {
+    "w": 191.65,
+    "h": 130.88,
+    "ox": 95.82,
+    "oy": 81.21,
+    "v": "ce5aa13a"
+  },
+  "palais-glace-d2": {
+    "w": 191.65,
+    "h": 130.88,
+    "ox": 95.82,
+    "oy": 81.21,
+    "v": "90d02f3d"
+  },
+  "palais-glace-g": {
+    "w": 191.65,
+    "h": 130.88,
+    "ox": 95.82,
+    "oy": 81.21,
+    "v": "9ced263f"
+  },
+  "palais-glace-g2": {
+    "w": 191.65,
+    "h": 130.88,
+    "ox": 95.82,
+    "oy": 81.21,
+    "v": "37099788"
+  },
+  "patinoire-d": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "bb9cebe9"
+  },
+  "patinoire-d2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "b079c5ae"
+  },
+  "patinoire-g": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "cf290875"
+  },
+  "patinoire-g2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "369c59f4"
   },
   "phare-d": {
     "w": 198.65,
     "h": 139.54,
     "ox": 81.4,
     "oy": 86.45,
-    "v": "d4e19100"
+    "v": "c48bc03c"
   },
   "phare-d2": {
     "w": 198.65,
     "h": 139.54,
     "ox": 117.24,
     "oy": 85.79,
-    "v": "3a63e738"
+    "v": "c0cbb145"
   },
   "phare-g": {
     "w": 198.65,
     "h": 139.54,
     "ox": 117.24,
     "oy": 86.45,
-    "v": "c9682321"
+    "v": "1d395c4e"
   },
   "phare-g2": {
     "w": 198.65,
     "h": 139.54,
     "ox": 81.4,
     "oy": 85.79,
-    "v": "441be95b"
+    "v": "c7f5b9e7"
+  },
+  "piste-luge-d": {
+    "w": 191.65,
+    "h": 130.88,
+    "ox": 95.82,
+    "oy": 81.21,
+    "v": "c1e5e0e6"
+  },
+  "piste-luge-d2": {
+    "w": 191.65,
+    "h": 130.88,
+    "ox": 95.82,
+    "oy": 81.21,
+    "v": "736fed8a"
+  },
+  "piste-luge-g": {
+    "w": 191.65,
+    "h": 130.88,
+    "ox": 95.82,
+    "oy": 81.21,
+    "v": "3836c0d7"
+  },
+  "piste-luge-g2": {
+    "w": 191.65,
+    "h": 130.88,
+    "ox": 95.82,
+    "oy": 81.21,
+    "v": "68551c47"
   },
   "pyramide-d": {
     "w": 266.77,
     "h": 174.05,
     "ox": 133.41,
     "oy": 105.66,
-    "v": "d926bfdd"
+    "v": "f028d94a"
   },
   "pyramide-d2": {
     "w": 266.77,
     "h": 174.05,
     "ox": 133.41,
     "oy": 105.66,
-    "v": "94b1d8b5"
+    "v": "21e7ba2a"
   },
   "pyramide-g": {
     "w": 266.77,
     "h": 174.05,
     "ox": 133.41,
     "oy": 105.66,
-    "v": "219f258d"
+    "v": "ffaa4b8c"
   },
   "pyramide-g2": {
     "w": 266.77,
     "h": 174.05,
     "ox": 133.41,
     "oy": 105.66,
-    "v": "e4f9e377"
+    "v": "225c8441"
   },
   "refuge-d": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "14327b38"
+    "v": "43762f0a"
   },
   "refuge-d2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "24c4400e"
+    "v": "ec316fa5"
   },
   "refuge-g": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "d10cf9a3"
+    "v": "c7c26a6b"
   },
   "refuge-g2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "8ceec47d"
+    "v": "340e2367"
+  },
+  "refuge-neige-d": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "a9a26acd"
+  },
+  "refuge-neige-d2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "74948e71"
+  },
+  "refuge-neige-g": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "268c57d1"
+  },
+  "refuge-neige-g2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "c8b8d6a3"
   },
   "roseraie-d": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "f1d8a097"
+    "v": "a2ad415c"
   },
   "roseraie-d2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "b0288491"
+    "v": "0e6acdeb"
   },
   "roseraie-g": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "e854d254"
+    "v": "f645d78c"
   },
   "roseraie-g2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "b694c744"
+    "v": "52e1fd04"
   },
   "salle-bloc-d": {
     "w": 191.65,
     "h": 124.97,
     "ox": 95.82,
     "oy": 75.29,
-    "v": "6649a1dc"
+    "v": "8f7bcad6"
   },
   "salle-bloc-d2": {
     "w": 191.65,
     "h": 124.97,
     "ox": 95.82,
     "oy": 75.29,
-    "v": "4301f5e8"
+    "v": "b41acd5f"
   },
   "salle-bloc-g": {
     "w": 191.65,
     "h": 124.97,
     "ox": 95.82,
     "oy": 75.29,
-    "v": "08c8a4bb"
+    "v": "c234f8ea"
   },
   "salle-bloc-g2": {
     "w": 191.65,
     "h": 124.97,
     "ox": 95.82,
     "oy": 75.29,
-    "v": "054f9c34"
+    "v": "21a38f76"
   },
   "sapin-d": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "07db6f9d"
+    "v": "0c74b851"
   },
   "sapin-d2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "d7c2ce8a"
+    "v": "0f1067f6"
   },
   "sapin-g": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "7a0a30a8"
+    "v": "ab9318d8"
   },
   "sapin-g2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "7799b666"
+    "v": "8c5bface"
+  },
+  "sapin-noel-d": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "ffb0b41a"
+  },
+  "sapin-noel-d2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "686461d4"
+  },
+  "sapin-noel-g": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "53ec0c37"
+  },
+  "sapin-noel-g2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "1a0e03aa"
+  },
+  "sapins-neige-d": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "c8f85c8b"
+  },
+  "sapins-neige-d2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "5445131f"
+  },
+  "sapins-neige-g": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "169a97e8"
+  },
+  "sapins-neige-g2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "2f439ba2"
   },
   "saule-d": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "96759d65"
+    "v": "6788052b"
   },
   "saule-d2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "9f80dd2d"
+    "v": "444e7576"
   },
   "saule-g": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "1dba24e0"
+    "v": "27994847"
   },
   "saule-g2": {
     "w": 162.82,
     "h": 105.22,
     "ox": 81.41,
     "oy": 62.63,
-    "v": "af412f38"
+    "v": "e5278aae"
   },
   "statue-d": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "23bac0dc"
+    "v": "872b6a3b"
   },
   "statue-d2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "51b1814d"
+    "v": "5763b027"
   },
   "statue-g": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "418a7021"
+    "v": "871c1c27"
   },
   "statue-g2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "f18af4d0"
+    "v": "654f28d0"
   },
   "temple-d": {
     "w": 228.35,
     "h": 141.01,
     "ox": 114.2,
     "oy": 82.21,
-    "v": "f30f268a"
+    "v": "70c0df8a"
   },
   "temple-d2": {
     "w": 228.35,
     "h": 141.01,
     "ox": 114.2,
     "oy": 82.21,
-    "v": "44c5e3ef"
+    "v": "cdd3014b"
   },
   "temple-g": {
     "w": 228.35,
     "h": 141.01,
     "ox": 114.2,
     "oy": 82.21,
-    "v": "a0c1ddf1"
+    "v": "18904943"
   },
   "temple-g2": {
     "w": 228.35,
     "h": 141.01,
     "ox": 114.2,
     "oy": 82.21,
-    "v": "b38433b7"
+    "v": "02c0372d"
   },
   "tour-eiffel-d": {
     "w": 228.35,
     "h": 183.52,
     "ox": 114.2,
     "oy": 124.72,
-    "v": "880e4e16"
+    "v": "d3a0ec0f"
   },
   "tour-eiffel-d2": {
     "w": 228.35,
     "h": 183.52,
     "ox": 114.2,
     "oy": 124.72,
-    "v": "3ba99c43"
+    "v": "f23ba386"
   },
   "tour-eiffel-g": {
     "w": 228.35,
     "h": 183.52,
     "ox": 114.2,
     "oy": 124.72,
-    "v": "d1ce09f3"
+    "v": "5c7a05cf"
   },
   "tour-eiffel-g2": {
     "w": 228.35,
     "h": 183.52,
     "ox": 114.2,
     "oy": 124.72,
-    "v": "9f9ebc2d"
+    "v": "e09bb6bd"
   },
   "tour-horloge-d": {
     "w": 162.82,
     "h": 121.62,
     "ox": 81.41,
     "oy": 78.98,
-    "v": "04ee9e4c"
+    "v": "bcf27f56"
   },
   "tour-horloge-d2": {
     "w": 162.82,
     "h": 121.62,
     "ox": 81.41,
     "oy": 78.98,
-    "v": "3d109d9b"
+    "v": "429c863b"
   },
   "tour-horloge-g": {
     "w": 162.82,
     "h": 121.62,
     "ox": 81.41,
     "oy": 78.98,
-    "v": "0bd0c7cb"
+    "v": "95facbae"
   },
   "tour-horloge-g2": {
     "w": 162.82,
     "h": 121.62,
     "ox": 81.41,
     "oy": 78.98,
-    "v": "af81a76a"
+    "v": "4b857c1d"
   },
   "tour-verre-d": {
     "w": 228.35,
     "h": 177.03,
     "ox": 114.2,
     "oy": 118.23,
-    "v": "7ee035ec"
+    "v": "134e446c"
   },
   "tour-verre-d2": {
     "w": 228.35,
     "h": 177.03,
     "ox": 114.2,
     "oy": 118.23,
-    "v": "b99a29a1"
+    "v": "c2e0d01b"
   },
   "tour-verre-g": {
     "w": 228.35,
     "h": 177.03,
     "ox": 114.2,
     "oy": 118.23,
-    "v": "24a6652e"
+    "v": "2685ed2d"
   },
   "tour-verre-g2": {
     "w": 228.35,
     "h": 177.03,
     "ox": 114.2,
     "oy": 118.23,
-    "v": "3c8fd13c"
+    "v": "b2d1ccfd"
+  },
+  "traineau-d": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "22640e5f"
+  },
+  "traineau-d2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "904a2170"
+  },
+  "traineau-g": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "4b1ae49e"
+  },
+  "traineau-g2": {
+    "w": 162.82,
+    "h": 105.22,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "6a6fec6c"
   },
   "villa-d": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "5bb97a54"
+    "v": "c84181f2"
   },
   "villa-d2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "c664d369"
+    "v": "8c0c2ac6"
   },
   "villa-g": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "239eb211"
+    "v": "bc2fb24d"
   },
   "villa-g2": {
     "w": 162.82,
     "h": 103.61,
     "ox": 81.41,
     "oy": 61.02,
-    "v": "d73e7d89"
+    "v": "e39876e3"
   }
 }
 /** Raccords de chemin de nuit (clé « id-sens-numéro ») : version de l'image */
 export const NUIT_RACCORDS: Record<string, string> = {
-  "arbre-cabane-d-0": "ab77f384",
-  "arbre-cabane-d2-0": "6a75272d",
-  "arbre-cabane-g-0": "cb40a2b3",
-  "arbre-cabane-g2-0": "3077e3b5",
-  "arbre-d-0": "c474c9c8",
-  "arbre-d2-0": "b45f56a7",
-  "arbre-g-0": "1d7ba9b0",
-  "arbre-g2-0": "b87502f2",
-  "arche-d-0": "40e82ae2",
-  "arche-d2-0": "23001d5e",
-  "arche-g-0": "03d4b077",
-  "arche-g2-0": "0003a696",
-  "boulangerie-d-0": "23f52cd2",
-  "boulangerie-d2-0": "b279e863",
-  "boulangerie-g-0": "78e125a9",
-  "boulangerie-g2-0": "89063b07",
-  "cafe-d-0": "0012cf43",
-  "cafe-d2-0": "b741fed9",
-  "cafe-g-0": "602298d5",
-  "cafe-g2-0": "559dd69f",
-  "cerisier-d-0": "90a4df5b",
-  "cerisier-d2-0": "731487f9",
-  "cerisier-g-0": "f5ec92e0",
-  "cerisier-g2-0": "ab7f9a9e",
-  "chalet-d-0": "afa249ca",
-  "chalet-d2-0": "adad7781",
-  "chalet-g-0": "0ff4e42b",
-  "chalet-g2-0": "9f027585",
-  "chateau-d-0": "38e2bbe5",
-  "chateau-d2-0": "5d74223d",
-  "chateau-g-0": "1adb5f05",
-  "chateau-g2-0": "14beca25",
-  "colisee-d-0": "504a1a5e",
-  "colisee-d2-0": "edf33696",
-  "colisee-g-0": "86d3f9d5",
-  "colisee-g2-0": "411d9922",
-  "coquelicots-d-0": "1ae0e036",
-  "coquelicots-d-1": "2b3d71ca",
-  "coquelicots-d2-0": "a702ca4e",
-  "coquelicots-d2-1": "a1203e7e",
-  "coquelicots-g-0": "6720aa57",
-  "coquelicots-g-1": "38d20354",
-  "coquelicots-g2-0": "465b13aa",
-  "coquelicots-g2-1": "08f3199c",
-  "cytise-d-0": "237f50ab",
-  "cytise-d2-0": "22a4ad1d",
-  "cytise-g-0": "7aad6ffb",
-  "cytise-g2-0": "06c9c53f",
-  "falaise-d-0": "cd777bfb",
-  "falaise-d2-0": "6c22df0d",
-  "falaise-g-0": "55ee4380",
-  "falaise-g2-0": "7e548b95",
-  "fontaine-d-0": "31f283f3",
-  "fontaine-d-1": "53094ffa",
-  "fontaine-d-2": "4bd6e9b3",
-  "fontaine-d-3": "c09cb3a6",
-  "fontaine-d2-0": "ff4a07f2",
-  "fontaine-d2-1": "27e9a58d",
-  "fontaine-d2-2": "5e74f793",
-  "fontaine-d2-3": "18cc01fc",
-  "fontaine-g-0": "adc4cab2",
-  "fontaine-g-1": "34c93cde",
-  "fontaine-g-2": "33e45bb3",
-  "fontaine-g-3": "f8e4e955",
-  "fontaine-g2-0": "9ffeb565",
-  "fontaine-g2-1": "ce984e45",
-  "fontaine-g2-2": "3f95af4a",
-  "fontaine-g2-3": "99802333",
-  "fusee-d-0": "af7f5837",
-  "fusee-d2-0": "317b05cc",
-  "fusee-g-0": "9b3bcf81",
-  "fusee-g2-0": "3d47fcc9",
-  "glycine-d-0": "39d3a5ad",
-  "glycine-d2-0": "71d460f4",
-  "glycine-g-0": "a5e82868",
-  "glycine-g2-0": "baea43a3",
-  "grande-paroi-d-0": "cd4d37cd",
-  "grande-paroi-d2-0": "128d4317",
-  "grande-paroi-g-0": "7f1557dc",
-  "grande-paroi-g2-0": "196121d7",
-  "gratte-ciel-d-0": "dd2a238c",
-  "gratte-ciel-d2-0": "3df4c4a8",
-  "gratte-ciel-g-0": "a2d00eaf",
-  "gratte-ciel-g2-0": "d1ca0fae",
-  "immeuble-d-0": "e56be300",
-  "immeuble-d2-0": "55093ef3",
-  "immeuble-g-0": "c0de16f4",
-  "immeuble-g2-0": "cd4f647a",
-  "jardin-d-0": "9609ddc1",
-  "jardin-d-1": "ea0036a0",
-  "jardin-d-2": "ee5a4356",
-  "jardin-d-3": "57b3e732",
-  "jardin-d2-0": "0e3656e7",
-  "jardin-d2-1": "54e405cb",
-  "jardin-d2-2": "728cd6fa",
-  "jardin-d2-3": "2df36113",
-  "jardin-g-0": "688dd00f",
-  "jardin-g-1": "c6f13565",
-  "jardin-g-2": "2f7caebf",
-  "jardin-g-3": "eea7221d",
-  "jardin-g2-0": "1bf4d746",
-  "jardin-g2-1": "918cb52f",
-  "jardin-g2-2": "1b3ec45d",
-  "jardin-g2-3": "262346cd",
-  "jardin-japonais-d-0": "5003b149",
-  "jardin-japonais-d-1": "bb915565",
-  "jardin-japonais-d2-0": "323aba99",
-  "jardin-japonais-d2-1": "70ea1b75",
-  "jardin-japonais-g-0": "619b1062",
-  "jardin-japonais-g-1": "0319cd4b",
-  "jardin-japonais-g2-0": "b757e7d5",
-  "jardin-japonais-g2-1": "66bd7d62",
-  "kiosque-d-0": "626bcc30",
-  "kiosque-d2-0": "31271c9c",
-  "kiosque-g-0": "8f661452",
-  "kiosque-g2-0": "dc5d7255",
-  "magasin-sport-d-0": "500907b0",
-  "magasin-sport-d2-0": "f1a04e0d",
-  "magasin-sport-g-0": "cd651173",
-  "magasin-sport-g2-0": "1dbe7ca9",
-  "magnolia-d-0": "d2c983df",
-  "magnolia-d2-0": "99c65785",
-  "magnolia-g-0": "ebf80e6d",
-  "magnolia-g2-0": "10cce712",
-  "maison-bleue-d-0": "e2ea0f43",
-  "maison-bleue-d2-0": "fafab3a8",
-  "maison-bleue-g-0": "7f091463",
-  "maison-bleue-g2-0": "33685600",
-  "maison-jaune-d-0": "536b8c11",
-  "maison-jaune-d2-0": "7647718e",
-  "maison-jaune-g-0": "76fbd203",
-  "maison-jaune-g2-0": "51751750",
-  "maison-rose-d-0": "397921be",
-  "maison-rose-d2-0": "82472c61",
-  "maison-rose-g-0": "520311ea",
-  "maison-rose-g2-0": "b60d4796",
-  "moai-d-0": "3a4848fd",
-  "moai-d2-0": "74142d43",
-  "moai-g-0": "b91faca5",
-  "moai-g2-0": "a2ba223e",
-  "moulin-d-0": "8f65e980",
-  "moulin-d-1": "59bab846",
-  "moulin-d2-0": "85468df9",
-  "moulin-d2-1": "36b9cc7f",
-  "moulin-g-0": "6052624e",
-  "moulin-g-1": "90253fe5",
-  "moulin-g2-0": "7125f6e0",
-  "moulin-g2-1": "a0b77af8",
-  "observatoire-d-0": "5b3cb294",
-  "observatoire-d2-0": "132f168f",
-  "observatoire-g-0": "74095b98",
-  "observatoire-g2-0": "e0c88372",
-  "phare-d-0": "90288f46",
-  "phare-d2-0": "32a72a6f",
-  "phare-g-0": "f61ed2ce",
-  "phare-g2-0": "c85063fb",
-  "refuge-d-0": "363031d8",
-  "refuge-d2-0": "10b883fe",
-  "refuge-g-0": "5377b717",
-  "refuge-g2-0": "d6683d5c",
-  "roseraie-d-0": "ac16ddb5",
-  "roseraie-d-1": "d523deb1",
-  "roseraie-d2-0": "f28ddd0c",
-  "roseraie-d2-1": "bf5f0aff",
-  "roseraie-g-0": "4c35c677",
-  "roseraie-g-1": "abf07d22",
-  "roseraie-g2-0": "3b15af1c",
-  "roseraie-g2-1": "f4de3a44",
-  "salle-bloc-d-0": "e7b5f565",
-  "salle-bloc-d-1": "91b0bb4a",
-  "salle-bloc-d2-0": "3aa649d4",
-  "salle-bloc-d2-1": "6941a81c",
-  "salle-bloc-g-0": "0ea7373e",
-  "salle-bloc-g-1": "7897c83a",
-  "salle-bloc-g2-0": "840b755d",
-  "salle-bloc-g2-1": "88dcf3f5",
-  "statue-d-0": "2476c969",
-  "statue-d2-0": "4adfb02c",
-  "statue-g-0": "685fc20d",
-  "statue-g2-0": "062f3f2a",
-  "temple-d-0": "a9a736bf",
-  "temple-d2-0": "c5da3232",
-  "temple-g-0": "1f3fd62b",
-  "temple-g2-0": "44832296",
-  "tour-eiffel-d-0": "d4da1797",
-  "tour-eiffel-d-1": "87403530",
-  "tour-eiffel-d-2": "a02f55ec",
-  "tour-eiffel-d-3": "a7663bab",
-  "tour-eiffel-d2-0": "631d68d2",
-  "tour-eiffel-d2-1": "fd8c1303",
-  "tour-eiffel-d2-2": "9f996b90",
-  "tour-eiffel-d2-3": "ed0f10f7",
-  "tour-eiffel-g-0": "66987d87",
-  "tour-eiffel-g-1": "4e4b3b73",
-  "tour-eiffel-g-2": "daa5a5c9",
-  "tour-eiffel-g-3": "e2640d95",
-  "tour-eiffel-g2-0": "094fcef8",
-  "tour-eiffel-g2-1": "2584c2b1",
-  "tour-eiffel-g2-2": "953112a0",
-  "tour-eiffel-g2-3": "89197716",
-  "tour-horloge-d-0": "432e5aab",
-  "tour-horloge-d2-0": "ce412fa3",
-  "tour-horloge-g-0": "0b9fef33",
-  "tour-horloge-g2-0": "29cc30f0",
-  "tour-verre-d-0": "30e20999",
-  "tour-verre-d2-0": "04b28430",
-  "tour-verre-g-0": "82f66606",
-  "tour-verre-g2-0": "3bcf7c82",
-  "villa-d-0": "9136e06e",
-  "villa-d2-0": "f9c7f539",
-  "villa-g-0": "838af7a8",
-  "villa-g2-0": "6d081103"
+  "arbre-cabane-d-0": "56630ab6",
+  "arbre-cabane-d2-0": "84be6ac9",
+  "arbre-cabane-g-0": "0c0f7073",
+  "arbre-cabane-g2-0": "16971b80",
+  "arbre-d-0": "6a393949",
+  "arbre-d2-0": "fa4b849e",
+  "arbre-g-0": "c66eb9a5",
+  "arbre-g2-0": "3e8bbd0c",
+  "arbre-givre-d-0": "2dbbcbaf",
+  "arbre-givre-d2-0": "41dcf86f",
+  "arbre-givre-g-0": "7c961574",
+  "arbre-givre-g2-0": "8293efce",
+  "arche-d-0": "0256dbbd",
+  "arche-d2-0": "821bf118",
+  "arche-g-0": "7df8bdbe",
+  "arche-g2-0": "db59618a",
+  "bonhomme-neige-d-0": "3c5cbcc1",
+  "bonhomme-neige-d2-0": "264d3532",
+  "bonhomme-neige-g-0": "41576ac5",
+  "bonhomme-neige-g2-0": "df2c637a",
+  "boulangerie-d-0": "98fdf5c5",
+  "boulangerie-d2-0": "9381b1a0",
+  "boulangerie-g-0": "e58c280c",
+  "boulangerie-g2-0": "4df9fa9b",
+  "cafe-d-0": "c56fb10a",
+  "cafe-d2-0": "c9b14d36",
+  "cafe-g-0": "0d65b564",
+  "cafe-g2-0": "e3b64b80",
+  "cascade-glace-d-0": "049d0ed2",
+  "cascade-glace-d2-0": "5bc7aa13",
+  "cascade-glace-g-0": "37465e0f",
+  "cascade-glace-g2-0": "c2aecf11",
+  "cerisier-d-0": "1d41f0bf",
+  "cerisier-d2-0": "4688d383",
+  "cerisier-g-0": "ab2badf9",
+  "cerisier-g2-0": "e6d0ef5c",
+  "chalet-d-0": "c64dd9c0",
+  "chalet-d2-0": "21a926a0",
+  "chalet-g-0": "f561a6c9",
+  "chalet-g2-0": "e99e58a9",
+  "chateau-d-0": "d5a9da7f",
+  "chateau-d2-0": "5c3af3b8",
+  "chateau-g-0": "c018e0d0",
+  "chateau-g2-0": "d9690509",
+  "colisee-d-0": "97968bb0",
+  "colisee-d2-0": "06693611",
+  "colisee-g-0": "886ae907",
+  "colisee-g2-0": "99651cf6",
+  "coquelicots-d-0": "ae391c25",
+  "coquelicots-d-1": "fedf3447",
+  "coquelicots-d2-0": "aae934cb",
+  "coquelicots-d2-1": "25657c17",
+  "coquelicots-g-0": "943be87c",
+  "coquelicots-g-1": "2306af56",
+  "coquelicots-g2-0": "f9e0c6bc",
+  "coquelicots-g2-1": "313a39a1",
+  "cytise-d-0": "177a67c3",
+  "cytise-d2-0": "c320e76b",
+  "cytise-g-0": "3be149e0",
+  "cytise-g2-0": "96e064f0",
+  "falaise-d-0": "c3397678",
+  "falaise-d2-0": "8dcbe29d",
+  "falaise-g-0": "1953f94b",
+  "falaise-g2-0": "765cc1fc",
+  "fontaine-d-0": "c7e929b8",
+  "fontaine-d-1": "5dea98c7",
+  "fontaine-d-2": "6476f27d",
+  "fontaine-d-3": "0b54eef3",
+  "fontaine-d2-0": "0c9c833c",
+  "fontaine-d2-1": "789f16fb",
+  "fontaine-d2-2": "d77e8269",
+  "fontaine-d2-3": "10685b2b",
+  "fontaine-g-0": "4c512e1c",
+  "fontaine-g-1": "e66df84e",
+  "fontaine-g-2": "9d19c202",
+  "fontaine-g-3": "8118417d",
+  "fontaine-g2-0": "742caede",
+  "fontaine-g2-1": "e2780c9c",
+  "fontaine-g2-2": "72a0ab41",
+  "fontaine-g2-3": "8e4b685e",
+  "fusee-d-0": "e9ae7148",
+  "fusee-d2-0": "08c513a4",
+  "fusee-g-0": "c2b80c4e",
+  "fusee-g2-0": "9242f67c",
+  "glycine-d-0": "c5bebe0a",
+  "glycine-d2-0": "69d78a79",
+  "glycine-g-0": "57083c1e",
+  "glycine-g2-0": "b22a001e",
+  "grande-paroi-d-0": "61697991",
+  "grande-paroi-d2-0": "f0670329",
+  "grande-paroi-g-0": "2dca0914",
+  "grande-paroi-g2-0": "c6190cb6",
+  "gratte-ciel-d-0": "509b9b5c",
+  "gratte-ciel-d2-0": "876c0ee8",
+  "gratte-ciel-g-0": "1c6c96e3",
+  "gratte-ciel-g2-0": "0891612e",
+  "igloo-d-0": "5068cc9c",
+  "igloo-d2-0": "adf058b3",
+  "igloo-g-0": "949d4b78",
+  "igloo-g2-0": "1f942fc8",
+  "immeuble-d-0": "a6c30f7b",
+  "immeuble-d2-0": "f6b4221f",
+  "immeuble-g-0": "16c53128",
+  "immeuble-g2-0": "a657490d",
+  "jardin-d-0": "11108b4d",
+  "jardin-d-1": "2cafb408",
+  "jardin-d-2": "e6626fa6",
+  "jardin-d-3": "ada51b83",
+  "jardin-d2-0": "bc1a772c",
+  "jardin-d2-1": "4f50b6da",
+  "jardin-d2-2": "39e10106",
+  "jardin-d2-3": "30a71f6c",
+  "jardin-g-0": "ebc3fd63",
+  "jardin-g-1": "4c801a48",
+  "jardin-g-2": "9a901338",
+  "jardin-g-3": "3f07c255",
+  "jardin-g2-0": "60cb7dc9",
+  "jardin-g2-1": "99564a73",
+  "jardin-g2-2": "73d1c1cd",
+  "jardin-g2-3": "0adffeeb",
+  "jardin-japonais-d-0": "b0f3c3aa",
+  "jardin-japonais-d-1": "0ed13849",
+  "jardin-japonais-d2-0": "d55b1f2a",
+  "jardin-japonais-d2-1": "8783ff61",
+  "jardin-japonais-g-0": "7b543704",
+  "jardin-japonais-g-1": "3b486789",
+  "jardin-japonais-g2-0": "d6c56687",
+  "jardin-japonais-g2-1": "830d21f9",
+  "kiosque-d-0": "1bc0e065",
+  "kiosque-d2-0": "1e8c655e",
+  "kiosque-g-0": "6a1dd69e",
+  "kiosque-g2-0": "59459113",
+  "magasin-sport-d-0": "8658ec40",
+  "magasin-sport-d2-0": "685677ae",
+  "magasin-sport-g-0": "ccc577f7",
+  "magasin-sport-g2-0": "c74ecd9f",
+  "magnolia-d-0": "788c559c",
+  "magnolia-d2-0": "4b996c84",
+  "magnolia-g-0": "afd7f407",
+  "magnolia-g2-0": "fceb4f4a",
+  "maison-bleue-d-0": "3ae0c759",
+  "maison-bleue-d2-0": "18a6eefe",
+  "maison-bleue-g-0": "aac61d62",
+  "maison-bleue-g2-0": "16036d1c",
+  "maison-jaune-d-0": "97e9523c",
+  "maison-jaune-d2-0": "45636a6d",
+  "maison-jaune-g-0": "38620865",
+  "maison-jaune-g2-0": "7f76e024",
+  "maison-rose-d-0": "23f74112",
+  "maison-rose-d2-0": "a2bd6479",
+  "maison-rose-g-0": "43680f95",
+  "maison-rose-g2-0": "923f47dc",
+  "marche-noel-d-0": "b0914054",
+  "marche-noel-d-1": "35db4adc",
+  "marche-noel-d2-0": "4fb65397",
+  "marche-noel-d2-1": "821de4ff",
+  "marche-noel-g-0": "52271f0d",
+  "marche-noel-g-1": "b42b0a35",
+  "marche-noel-g2-0": "e488e5b7",
+  "marche-noel-g2-1": "a59139cf",
+  "moai-d-0": "ef389362",
+  "moai-d2-0": "9e4263be",
+  "moai-g-0": "60e7deee",
+  "moai-g2-0": "637aa01f",
+  "moulin-d-0": "6d90d4b0",
+  "moulin-d-1": "749e886a",
+  "moulin-d2-0": "db92004b",
+  "moulin-d2-1": "8af66712",
+  "moulin-g-0": "46b1e206",
+  "moulin-g-1": "6afb9346",
+  "moulin-g2-0": "1c17531a",
+  "moulin-g2-1": "4211fa6c",
+  "observatoire-d-0": "c0393b9e",
+  "observatoire-d2-0": "2a637940",
+  "observatoire-g-0": "1edad045",
+  "observatoire-g2-0": "097a6a24",
+  "palais-glace-d-0": "43b55016",
+  "palais-glace-d-1": "36133067",
+  "palais-glace-d2-0": "2489036a",
+  "palais-glace-d2-1": "3640ec30",
+  "palais-glace-g-0": "ce98a2e5",
+  "palais-glace-g-1": "228060c3",
+  "palais-glace-g2-0": "4baec313",
+  "palais-glace-g2-1": "63d7549a",
+  "patinoire-d-0": "be91baed",
+  "patinoire-d2-0": "506db81c",
+  "patinoire-g-0": "b7fb12e6",
+  "patinoire-g2-0": "8603169a",
+  "phare-d-0": "c9455c2c",
+  "phare-d2-0": "e734fba4",
+  "phare-g-0": "68db4b23",
+  "phare-g2-0": "def196ff",
+  "piste-luge-d-0": "2e3d6539",
+  "piste-luge-d2-0": "61930a21",
+  "piste-luge-g-0": "2425798d",
+  "piste-luge-g2-0": "0e291ea7",
+  "refuge-d-0": "8de0cfe0",
+  "refuge-d2-0": "8bd6944e",
+  "refuge-g-0": "fc97b07b",
+  "refuge-g2-0": "ec12e8e2",
+  "refuge-neige-d-0": "29acca50",
+  "refuge-neige-d2-0": "4a6c5b0e",
+  "refuge-neige-g-0": "0d56a47c",
+  "refuge-neige-g2-0": "cc9b6a09",
+  "roseraie-d-0": "8e89eb68",
+  "roseraie-d-1": "5727c43b",
+  "roseraie-d2-0": "b34bd833",
+  "roseraie-d2-1": "11a30b9a",
+  "roseraie-g-0": "a387fb36",
+  "roseraie-g-1": "51fe5f1d",
+  "roseraie-g2-0": "e500caaf",
+  "roseraie-g2-1": "00d132bb",
+  "salle-bloc-d-0": "48944a3d",
+  "salle-bloc-d-1": "353750d1",
+  "salle-bloc-d2-0": "10307046",
+  "salle-bloc-d2-1": "962b1624",
+  "salle-bloc-g-0": "e4fe6b91",
+  "salle-bloc-g-1": "e41b91b1",
+  "salle-bloc-g2-0": "5b6f7a4e",
+  "salle-bloc-g2-1": "899ca832",
+  "sapin-noel-d-0": "d8f89ffc",
+  "sapin-noel-d2-0": "8c2c0b80",
+  "sapin-noel-g-0": "65cad1a6",
+  "sapin-noel-g2-0": "81705e53",
+  "sapins-neige-d-0": "599ea1f1",
+  "sapins-neige-d2-0": "7797ad8e",
+  "sapins-neige-g-0": "7c8e2c98",
+  "sapins-neige-g2-0": "f5fd4966",
+  "statue-d-0": "a6b156be",
+  "statue-d2-0": "4d12186d",
+  "statue-g-0": "c7ad34cb",
+  "statue-g2-0": "468ae548",
+  "temple-d-0": "b8879590",
+  "temple-d2-0": "38641d75",
+  "temple-g-0": "d347be5e",
+  "temple-g2-0": "00e27890",
+  "tour-eiffel-d-0": "dc3b97dc",
+  "tour-eiffel-d-1": "d9107bc1",
+  "tour-eiffel-d-2": "d9052ff5",
+  "tour-eiffel-d-3": "13948128",
+  "tour-eiffel-d2-0": "b6523d99",
+  "tour-eiffel-d2-1": "f0b1f5f5",
+  "tour-eiffel-d2-2": "1e0ac2a3",
+  "tour-eiffel-d2-3": "18e4ad0e",
+  "tour-eiffel-g-0": "e3060a40",
+  "tour-eiffel-g-1": "cd5888a2",
+  "tour-eiffel-g-2": "764106e8",
+  "tour-eiffel-g-3": "64cf087d",
+  "tour-eiffel-g2-0": "59f7f305",
+  "tour-eiffel-g2-1": "fd0887fd",
+  "tour-eiffel-g2-2": "bc60504c",
+  "tour-eiffel-g2-3": "d9177d12",
+  "tour-horloge-d-0": "b81f5600",
+  "tour-horloge-d2-0": "52decb9b",
+  "tour-horloge-g-0": "6ba5b43c",
+  "tour-horloge-g2-0": "b381906f",
+  "tour-verre-d-0": "ce107621",
+  "tour-verre-d2-0": "b6d939e6",
+  "tour-verre-g-0": "59c6bd60",
+  "tour-verre-g2-0": "d1443d6b",
+  "traineau-d-0": "1524e84c",
+  "traineau-d2-0": "75124165",
+  "traineau-g-0": "be0a4fab",
+  "traineau-g2-0": "89a0397a",
+  "villa-d-0": "f68b3e0d",
+  "villa-d2-0": "bff23bea",
+  "villa-g-0": "b59643ac",
+  "villa-g2-0": "10c5c4f8"
 }

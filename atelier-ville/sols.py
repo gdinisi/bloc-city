@@ -167,7 +167,7 @@ def mat_roche():
     m = bpy.data.materials.get('Roche3')
     if m:
         return m
-    m = bpy.data.materials.new('Roche3')
+    m = bpy.data.materials.new('Roche3')  # grise ; de grès orangé dans le désert, bleutée sous la neige
     m.use_nodes = True
     N, L = m.node_tree.nodes, m.node_tree.links
     b = N.get('Principled BSDF'); b.inputs['Roughness'].default_value = 0.8
@@ -205,7 +205,9 @@ def mat_roche():
         L.new(fis.outputs['Result'], gris.inputs[i])
     mul = N.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 1.0
     L.new(ocre.outputs[2], mul.inputs[6]); L.new(gris.outputs['Color'], mul.inputs[7])
-    L.new(mul.outputs[2], b.inputs['Base Color'])
+    tein = N.new('ShaderNodeMix'); tein.data_type = 'RGBA'; tein.blend_type = 'MULTIPLY'; tein.inputs['Factor'].default_value = 1.0
+    L.new(mul.outputs[2], tein.inputs[6]); tein.inputs[7].default_value = {'sable': (1.5, 1.12, 0.76, 1), 'neige': (0.82, 0.92, 1.12, 1)}.get(THEME, (1, 1, 1, 1))
+    L.new(tein.outputs[2], b.inputs['Base Color'])
     # relief : fissures creusées + grain
     gr = N.new('ShaderNodeTexNoise'); gr.inputs['Scale'].default_value = 40
     L.new(geo.outputs['Position'], gr.inputs['Vector'])
@@ -259,7 +261,7 @@ def retombee(u):
 
 
 def mat_terre_sombre():
-    return bpy.data.materials.get('TerreSombre') or _mat('TerreSombre', '#3b2a1a', 1.0)
+    return bpy.data.materials.get('TerreSombre') or _mat('TerreSombre', {'neige': '#8fb0d0', 'sable': '#a37c50'}.get(THEME, '#3b2a1a'), 1.0)
 
 
 def bourrelet(chemin):
@@ -324,6 +326,16 @@ def decor_rebord(face, rnd, u0, u1):
     """Touffes dressées sur le rebord et brins qui pendent sous les festons."""
     nx, ny = NORMALE[face]
     objs = []
+    if THEME == 'neige':  # stalactites de glace sous le bord
+        glace = bpy.data.materials.get('Glacon') or _mat('Glacon', '#bfe2fb', 0.15)
+        for _ in range(int(16 * (u1 - u0) / 3)):
+            u = rnd.uniform(u0 + 0.05, u1 - 0.05)
+            L_, r = rnd.uniform(0.08, 0.26), rnd.uniform(0.014, 0.026)
+            bpy.ops.mesh.primitive_cone_add(vertices=7, radius1=0.001, radius2=r, depth=L_, location=P_face(face, u, 0.1, -retombee(u) + 0.02 - L_ / 2))
+            o = bpy.context.active_object; o.data.materials.append(glace); objs.append(o)
+        return objs
+    if THEME == 'sable':
+        return objs
     for _ in range(int(34 * (u1 - u0) / 3)):
         u, o = rnd.uniform(u0 + 0.03, u1 - 0.03), rnd.uniform(-0.26, 0.09)
         z = 0.0 if o < 0.0 else -0.012 - 0.3 * o * o
@@ -398,12 +410,22 @@ def pied(face, seed=5):
     nx, ny = NORMALE[face]
     objs = []
     P = lambda u, out, z: P_face(face, u, out, z)
+    if THEME == 'neige':  # congères au pied de la paroi
+        for _ in range(11):
+            r = rnd.uniform(0.14, 0.26)
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=1, location=P(rnd.uniform(-1.3, 1.25), rnd.uniform(0.0, 0.1), -0.01))
+            o = bpy.context.active_object; o.scale = (r * 1.4, r, r * 0.5) if face == 'g' else (r, r * 1.4, r * 0.5)
+            o.data.materials.append(mat_theme('neige'))
+            for p in o.data.polygons:
+                p.use_smooth = True
+            objs.append(o)
     # herbes hautes collées à la paroi : la base de la roche disparaît dans la végétation
-    for _ in range(70):
+    verte = THEME == 'herbe'
+    for _ in range(70 if verte else 0):
         u, o = rnd.uniform(-1.48, 1.45), rnd.uniform(0.0, 0.16)
         s = rnd.uniform(1.2, 2.0)
         objs.append(touffe_orientee(P(u, o, 0.0), (nx * 0.25, ny * 0.25, 1), (s, s, s * rnd.uniform(1.4, 2.6)), rnd))
-    for _ in range(30):
+    for _ in range(30 if verte else 0):
         u, o = rnd.uniform(-1.45, 1.4), rnd.uniform(0.12, 0.42)
         s = rnd.uniform(0.9, 1.5)
         objs.append(touffe_orientee(P(u, o, 0.0), (0, 0, 1), (s, s, s), rnd))
@@ -421,7 +443,7 @@ def pied(face, seed=5):
             objs.append(o2)
         u += rnd.uniform(0.45, 0.9)
     # petits buissons
-    for _ in range(3):
+    for _ in range(3 if verte else 0):
         bu = rnd.uniform(-1.2, 1.2)
         x, y, _ = P(bu, rnd.uniform(0.12, 0.25), 0)
         for k in range(4):
@@ -743,14 +765,223 @@ def paroi_combo(hg, hd, seed=1):
     return objs
 
 
+# ---------- Sols à thème : prairie, prairie fleurie, neige, sable ----------
+# Chaque thème a 4 variantes de case. Le motif de fond est PÉRIODIQUE (période = une case) : deux cases voisines du
+# même thème se raccordent sans trait ; les variantes ne diffèrent qu'au centre de la case.
+# « bord-<thème>-<masque> » : le thème déborde en bord irrégulier sur une case d'un autre thème (masque de ses
+# 8 voisins de ce thème, comme pour le rivage). Priorité dans l'appli : prairie < fleurs < sable < neige.
+THEMES = ('herbe', 'fleurs', 'neige', 'sable')
+THEME = 'herbe'
+_mat_herbe_base = mat_herbe
+
+
+def mat_herbe():
+    """Dessus du sol selon le thème en cours (utilisé aussi par le bord des falaises)."""
+    return mat_theme(THEME)
+
+
+def math_n(N, L, op, a, b=None):
+    n = N.new('ShaderNodeMath'); n.operation = op
+    for e, v in ((n.inputs[0], a), (n.inputs[1], b)):
+        if v is None:
+            continue
+        if isinstance(v, (int, float)):
+            e.default_value = v
+        else:
+            L.new(v, e)
+    return n.outputs[0]
+
+
+def textures_sol(theme, n=1024):
+    """Couleur et relief d'un sol, calculés d'avance : bruits PÉRIODIQUES (filtrés dans le domaine des fréquences),
+    période = une case. Relief : canal rouge ; canal vert : grain qui effiloche les bords."""
+    noms = (f'sol-{theme}-coul', f'sol-{theme}-haut')
+    if bpy.data.images.get(noms[0]):
+        return tuple(bpy.data.images[x] for x in noms)
+    rg = np.random.default_rng({'herbe': 3, 'neige': 4, 'sable': 5}[theme])
+    k = np.hypot(np.fft.fftfreq(n)[:, None] * n, np.fft.fftfreq(n)[None, :] * n)
+
+    def nuage(k0, k1=0.0, pente=0.0):
+        """Bruit de fréquences comprises entre k1 et k0 (en cycles par case), moyenne 0, écart type 1."""
+        g = np.exp(-(k / k0) ** 2) * (1 - np.exp(-(k / k1) ** 2) if k1 else 1) / np.maximum(k, 1) ** pente
+        a = np.fft.ifft2(np.fft.fft2(rg.standard_normal((n, n))) * g).real
+        return (a - a.mean()) / a.std()
+    X, Y = np.meshgrid(np.arange(n) / n, np.arange(n) / n)
+    mix = lambda a, b, t: np.array(a)[None, None] * (1 - np.clip(t, 0, 1)[..., None]) + np.array(b)[None, None] * np.clip(t, 0, 1)[..., None]
+    if theme == 'herbe':
+        fin = nuage(120, 40)
+        base = mix((0.20, 0.45, 0.13), (0.36, 0.62, 0.22), 0.5 + 0.17 * nuage(9, 1.2, 0.8)) * mix((0.8, 0.84, 0.78), (1.12, 1.15, 1.0), 0.5 + 0.27 * fin)
+        haut = 0.5 + 0.13 * fin
+    elif theme == 'neige':
+        g = nuage(5, 1.2, 0.5)
+        base = mix((0.69, 0.83, 0.99), (0.75, 0.87, 1.0), 0.5 + 0.3 * g)
+        haut = 0.5 + 0.1 * g + 0.022 * nuage(30, 8, 0.7)
+    else:
+        onde = np.sin(math.tau * (6 * X + 11 * Y) + 1.5 * nuage(5, 0, 0.8))
+        ride = (0.5 + 0.5 * onde) ** 1.4 * np.clip(0.55 + 0.35 * nuage(3, 0, 0.8), 0.12, 1)
+        grain = nuage(300, 60)
+        base = mix(lin('#e6c592'), lin('#f2dcb0'), 0.5 + 0.28 * nuage(4, 0, 0.8))
+        base = base * (1 - 0.2 * ride[..., None] * np.array([0.6, 0.9, 1.25])) * (1 + 0.035 * np.clip(grain, -2.5, 2.5))[..., None]
+        haut = 0.5 - 0.42 * ride + 0.03 * grain
+    un = np.ones((n, n))
+    res = []
+    for nom, a in ((noms[0], np.dstack([np.clip(base, 0, 1), un])), (noms[1], np.dstack([np.clip(haut, 0, 1), np.clip(0.5 + 0.2 * nuage(60, 10), 0, 1), un * 0, un]))):
+        im = bpy.data.images.new(nom, n, n, float_buffer=True)
+        im.colorspace_settings.name = 'Non-Color'
+        im.pixels.foreach_set(a.astype(np.float32).ravel())
+        im.pack()
+        res.append(im)
+    return tuple(res)
+
+
+def mat_theme(theme, variante=None, fondu=False):
+    theme = 'herbe' if theme == 'fleurs' else theme
+    nom = f'Theme-{theme}-{variante}-{fondu}'
+    m = bpy.data.materials.get(nom)
+    if m:
+        return m
+    m = bpy.data.materials.new(nom)
+    m.use_nodes = True
+    N, L = m.node_tree.nodes, m.node_tree.links
+    b = N.get('Principled BSDF')
+    b.inputs['Roughness'].default_value = 0.7 if theme == 'neige' else 1.0
+    b.inputs['Specular IOR Level'].default_value = {'neige': 0.25, 'sable': 0.1}.get(theme, 0.5)
+    geo = N.new('ShaderNodeNewGeometry')
+    uv = N.new('ShaderNodeVectorMath'); uv.operation = 'SCALE'; uv.inputs['Scale'].default_value = 1 / 3
+    L.new(geo.outputs['Position'], uv.inputs[0])
+    tx = []
+    for im in textures_sol(theme):
+        t = N.new('ShaderNodeTexImage'); t.image = im; L.new(uv.outputs[0], t.inputs['Vector']); tx.append(t.outputs['Color'])
+    col = tx[0]
+    canaux = N.new('ShaderNodeSeparateColor'); L.new(tx[1], canaux.inputs[0])
+    if variante is not None:
+        # nuance propre à la case, nulle sur ses bords : les variantes se raccordent
+        sep = N.new('ShaderNodeSeparateXYZ'); L.new(geo.outputs['Position'], sep.inputs[0])
+        dec = N.new('ShaderNodeVectorMath'); dec.operation = 'ADD'; dec.inputs[1].default_value = (17.3 * variante, 5.1 * variante, 0)
+        L.new(geo.outputs['Position'], dec.inputs[0])
+        nv = N.new('ShaderNodeTexNoise'); nv.inputs['Scale'].default_value = 1.4; nv.inputs['Detail'].default_value = 3
+        L.new(dec.outputs[0], nv.inputs['Vector'])
+        mx = math_n(N, L, 'MAXIMUM', math_n(N, L, 'ABSOLUTE', sep.outputs[0]), math_n(N, L, 'ABSOLUTE', sep.outputs[1]))
+        var = math_n(N, L, 'MULTIPLY', math_n(N, L, 'SUBTRACT', nv.outputs['Fac'], 0.5), plage_d(N, L, 0.75, 1.45, mx, 'SMOOTHSTEP', 1.0, 0.0))
+        e = {'herbe': 0.22, 'neige': 0.03, 'sable': 0.08}[theme]
+        col = melange(N, L, 1.0, col, melange(N, L, plage_d(N, L, -0.17, 0.17, var, 'LINEAR'), (1 - e, 1 - e * 0.8, 1 - e * 0.7), (1 + e, 1 + e * 0.8, 1 + e * 0.7)), 'MULTIPLY')
+    L.new(col, b.inputs['Base Color'])
+    force, prof = {'herbe': (0.35, 0.03), 'neige': (0.5, 0.12), 'sable': (0.5, 0.05)}[theme]
+    bump = N.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = force; bump.inputs['Distance'].default_value = prof
+    L.new(canaux.outputs[0], bump.inputs['Height']); L.new(bump.outputs['Normal'], b.inputs['Normal'])
+    if fondu:
+        # bord effiloché : l'attribut « bord » (1 dedans → 0 à la limite) est grignoté par le grain
+        at = N.new('ShaderNodeAttribute'); at.attribute_name = 'bord'
+        s = math_n(N, L, 'ADD', at.outputs['Fac'], math_n(N, L, 'MULTIPLY', math_n(N, L, 'SUBTRACT', canaux.outputs[1], 0.5), 0.9))
+        if theme == 'neige':  # bord net et bombé
+            L.new(plage_d(N, L, 0.46, 0.54, at.outputs['Fac']), b.inputs['Alpha'])
+        else:
+            L.new(plage_d(N, L, 0.3, 0.42 if theme != 'sable' else 0.6, s), b.inputs['Alpha'])
+    return m
+
+
+def poser(me, nom, x, y, z, s, rz=0.0):
+    o = bpy.data.objects.new(nom, me)
+    o.location = (x, y, z); o.scale = s if isinstance(s, tuple) else (s, s, s); o.rotation_euler = (0, 0, rz)
+    bpy.context.scene.collection.objects.link(o)
+    return o
+
+
+PRES = ['#ff8fb8', '#ffd84d', '#ffffff', '#ffffff', '#b58cff', '#f2604e', '#ffb35c']
+
+
+def semer(theme, rnd, garde, densite=1.0):
+    """Petites plantes et cailloux propres au thème ; garde(x, y) = probabilité d'en mettre là."""
+    tire = lambda n: [(x, y) for x, y in ((rnd.uniform(-1.46, 1.46), rnd.uniform(-1.46, 1.46)) for _ in range(int(n * densite))) if rnd.random() < garde(x, y)]
+    if theme in ('herbe', 'fleurs'):
+        for x, y in tire(170 if theme == 'herbe' else 260):
+            poser(maillage_touffe(*rnd.choice(TOUFFES)), 'touffe', x, y, 0, rnd.uniform(0.7, 1.4), rnd.uniform(0, 6.3))
+    if theme == 'fleurs':
+        nappes = [(rnd.uniform(-1.2, 1.2), rnd.uniform(-1.2, 1.2), rnd.choice(PRES)) for _ in range(9)]
+        for x, y in tire(210):
+            c = min(nappes, key=lambda q: (q[0] - x) ** 2 + (q[1] - y) ** 2)[2] if rnd.random() < 0.65 else rnd.choice(PRES)
+            h = rnd.uniform(0.045, 0.085)
+            poser(maillage_touffe('t1', '#3d8a2e'), 'touffe', x, y, 0, (0.9, 0.9, h / 0.05), rnd.uniform(0, 6.3))
+            r = rnd.uniform(0.75, 1.25)
+            poser(_mesh('p' + c, 0.023, c), 'fleur', x, y, h, (r, r, r * 0.6))
+    if theme == 'sable':
+        for x, y in tire(9):
+            t = rnd.uniform(0.02, 0.05)
+            poser(_mesh('caillou', 1.0, rnd.choice(['#b39a78'])), 'caillou', x, y, t * 0.2, (t * 1.3, t, t * 0.7), rnd.uniform(0, 6.3))
+        for x, y in tire(5):
+            for _ in range(4):
+                poser(maillage_touffe('ts', '#a89a4e'), 'touffe', x + rnd.uniform(-0.03, 0.03), y + rnd.uniform(-0.03, 0.03), 0, rnd.uniform(1.0, 1.7), rnd.uniform(0, 6.3))
+
+
+def case_theme(theme, variante):
+    dalle(3, 3, mat_theme(theme, variante), 0.0, 0).name = 'herbe'
+    semer(theme, random.Random(40 + variante * 7 + THEMES.index(theme)), lambda x, y: 1.0)
+
+
+def bord_theme(theme, masque):
+    """Débordement du thème sur une case voisine d'un autre thème : même distance ondulée que le rivage."""
+    carres = [(dx * 3.0 - 1.5, dx * 3.0 + 1.5, -dy * 3.0 - 1.5, -dy * 3.0 + 1.5) for i, (dx, dy) in enumerate(VOISINS8) if masque[i] == '1']
+    large, amp, ep = {'neige': (0.42, 0.2, 0.05), 'sable': (0.46, 0.22, 0.014), 'herbe': (0.2, 0.13, 0.012), 'fleurs': (0.6, 0.25, 0)}[theme]
+
+    def dedans(x, y):  # distance à la limite du débordement (> 0 : dans le thème), distance à la case d'origine
+        d = 9.0
+        for x0, x1, y0, y1 in carres:
+            e = math.hypot(max(x0 - x, 0, x - x1), max(y0 - y, 0, y - y1))
+            h = max(0.0, 1 - abs(d - e) / 0.35)  # angle rentrant arrondi
+            d = min(d, e) - h * h * 0.35 / 4
+        return large + amp * ondulation(x, y) * min(1.0, max(0.0, d) / 0.3) - d, max(0.0, d)
+    if theme == 'fleurs':
+        semer(theme, random.Random(9), lambda x, y: max(0.0, min(1.0, dedans(x, y)[0] / 0.5)) ** 1.3)
+        return
+    n = 130
+    vs, bo = [], []
+    for j in range(n + 1):
+        for i in range(n + 1):
+            x, y = -1.5 + 3 * i / n, -1.5 + 3 * j / n
+            s, d = dedans(x, y)
+            t = max(0.0, min(1.0, s / (0.13 if theme == 'neige' else 0.1)))
+            u = min(1.0, d / 0.18)
+            vs.append((x, y, ep * math.sqrt(t * (2 - t)) * u * u * (3 - 2 * u)))
+            bo.append(max(0.0, min(1.0, 0.36 + s / 0.16 if theme != 'neige' else 0.5 + s / 0.1)))
+    fs = [q for q in ((j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(n) for i in range(n)) if max(bo[k] for k in q) > 0]
+    me = bpy.data.meshes.new('bord')
+    me.from_pydata(vs, [], fs)
+    me.attributes.new('bord', 'FLOAT', 'POINT').data.foreach_set('value', bo)
+    me.materials.append(mat_theme(theme, None, True))
+    for p in me.polygons:
+        p.use_smooth = True
+    o = bpy.data.objects.new('herbe', me)
+    bpy.context.scene.collection.objects.link(o)
+    if theme == 'herbe':
+        semer('herbe', random.Random(12), lambda x, y: 1.0 if -0.05 < dedans(x, y)[0] < 0.4 else 0.0, 3.0)
+
+
+CASES = {f'{t}-{v}': (t, v) for t in THEMES for v in range(4)}
+# la prairie ne déborde que sur la plage, les fleurs que sur la terre ferme
+BORDS = {f'bord-{t}-{m}': (t, m) for t in THEMES for m in RIVAGES}
+# falaises et pieds enneigés ou de grès (la prairie garde les noms d'origine)
+FALAISES_T = {f'{n.split("-")[0]}-{t}-{n.split("-", 1)[1]}': (t, n) for t in ('neige', 'sable') for n in [*FALAISES, *FALAISES_C, *PIEDS]}
+
+
 def rendre(nom, out):
+    global THEME
     sc = reset()
+    fichier = nom
+    THEME = 'herbe'
+    if nom in FALAISES_T:
+        THEME, nom = FALAISES_T[nom]
     if nom == 'mer-motif':
         dalle(12, 12, mat_mer_motif(), 0.0, 0)
         lo, hi = Vector((-1.5, -1.5, 0.0)), Vector((1.5, 1.5, 0.0))
     elif nom.startswith('rivage-'):
         rivage(nom[7:])
         lo, hi = Vector((-1.5, -1.5, -0.1)), Vector((1.5, 1.5, 0.05))
+    elif nom in CASES:
+        case_theme(*CASES[nom])
+        lo, hi = Vector((-1.5, -1.5, -0.02)), Vector((1.5, 1.5, 0.12))
+    elif nom in BORDS:
+        bord_theme(*BORDS[nom])
+        lo, hi = Vector((-1.5, -1.5, -0.02)), Vector((1.5, 1.5, 0.12))
     elif nom in PLAGES:
         plage(PLAGES[nom])
         lo, hi = Vector((-1.5, -1.5, -MARCHE)), Vector((1.5, 1.5, 0.12))
@@ -801,17 +1032,17 @@ def rendre(nom, out):
     camera_for(sc, lo, hi)
     if NUIT:
         appliquer_nuit(sc)
-    sc.render.filepath = os.path.join(out, f'{nom}.png')
+    sc.render.filepath = os.path.join(out, f'{fichier}.png')
     bpy.ops.render.render(write_still=True)
     from bpy_extras.object_utils import world_to_camera_view
     v = world_to_camera_view(sc, sc.camera, Vector((0, 0, 0)))
-    with open(os.path.join(out, f'{nom}.json'), 'w') as f:
+    with open(os.path.join(out, f'{fichier}.json'), 'w') as f:
         json.dump({'ox': v.x * sc.render.resolution_x, 'oy': (1 - v.y) * sc.render.resolution_y, 'ppu': PX_PER_UNIT}, f)
-    print(f'[atelier] {nom}')
+    print(f'[atelier] {fichier}')
 
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 out = os.path.abspath(argv[0] if argv else os.path.join(ICI, 'out', 'sols'))
 os.makedirs(out, exist_ok=True)
-for nom in (argv[1:] or list(SOLS) + list(FALAISES) + list(FALAISES_C) + list(PIEDS) + ['rivage-' + m for m in RIVAGES] + ['mer-motif']):
+for nom in (argv[1:] or list(CASES) + list(BORDS) + list(FALAISES_T) + list(FALAISES) + list(FALAISES_C) + list(PIEDS) + ['rivage-' + m for m in RIVAGES] + ['mer-motif']):
     rendre(nom, out)

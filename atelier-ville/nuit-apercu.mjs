@@ -36,7 +36,7 @@ for (const [lx, ly] of ile)
   }
 
 if (NUIT_ARG === 'liste') {
-  console.log('SOLS ' + [...new Set(['herbe', 'herbe2', 'mer-motif', ...rivages.map((r) => r[2])])].join(' '))
+  console.log('SOLS ' + [...new Set(['herbe-0', 'herbe-1', 'mer-motif', ...rivages.map((r) => r[2])])].join(' '))
   console.log('BATS ' + [...new Set(bats.map((b) => b[0]))].join(' '))
   process.exit(0)
 }
@@ -84,7 +84,7 @@ for (let y = -TW * PX; y < H + TW * PX; y += (TW / 2) * PX) for (let x = -TW * P
 const elts = []
 for (const [x, y, nom] of rivages) elts.push({ k: x + y, f: () => poser('sols', nom, ...proj(x, y), kSol(meta('sols', nom))) })
 for (const [x, y] of ile) {
-  const nom = (x * 7 + y * 13) % 3 === 0 ? 'herbe2' : 'herbe'
+  const nom = (x * 7 + y * 13) % 3 === 0 ? 'herbe-1' : 'herbe-0'
   elts.push({ k: x + y, f: () => poser('sols', nom, ...proj(x, y), kSol(meta('sols', nom))) })
 }
 for (const [id, x, y] of bats) {

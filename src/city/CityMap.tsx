@@ -1,8 +1,9 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { CityState, Sens } from './economy'
-import { landCandidates, landOf, sensDe } from './economy'
-import { buildingById, sizeOf } from './buildings'
+import { landCandidates, landOf, sensDe, solsDe } from './economy'
+import { SOLS_THEME, buildingById, sizeOf } from './buildings'
+import type { Sol } from './buildings'
 import { BuildingSprite, TH, TW, spriteUrl } from './iso'
 import { RACCORDS, SOLS, SPRITES } from './sprites'
 import { NUIT_BATS, NUIT_LUM, NUIT_RACCORDS, NUIT_SOLS } from './sprites-nuit'
@@ -12,6 +13,8 @@ import { NUIT_BATS, NUIT_LUM, NUIT_RACCORDS, NUIT_SOLS } from './sprites-nuit'
  * - l'île est un ensemble libre de cases côte à côte (on peut en ajouter / enlever une par une)
  * - le sol non surélevé est au niveau de la mer ; une rangée de cases de rivage (plage) fait la liaison
  *   entre l'île et la mer, en tenant compte des angles et des trous d'une case
+ * - chaque case a un sol à thème (prairie, fleurs, désert, neige) ; les cases d'un même thème se raccordent sans trait,
+ *   et un thème déborde en bord irrégulier (`bord-<thème>-<masque>`) sur les cases voisines moins prioritaires et la plage
  * - en hauteur, des falaises rocheuses jusqu'au niveau de la case voisine (ou du rivage)
  * - la mer est un motif continu (texture périodique) sous toute la carte : visible à tous les zooms
  * - les chemins des bâtiments sortent au milieu d'un côté de case ; ils ne vont jusqu'au bord que si un chemin
@@ -24,6 +27,8 @@ import { NUIT_BATS, NUIT_LUM, NUIT_RACCORDS, NUIT_SOLS } from './sprites-nuit'
 type P = [number, number]
 const STEP = 7 // hauteur d'une marche de relief (unités de la carte)
 const MER = 0 // niveau de la mer, en marches (= le sol non surélevé)
+/** Léger chevauchement des cases de sol : aucun trait clair entre deux cases voisines */
+const JOINT = 1.014
 /** Couleur de la mer au-delà des cases d'eau dessinées */
 export const COULEUR_MER = '#1d5f8c'
 const COULEUR_MER_NUIT = '#0b2033'
@@ -41,6 +46,8 @@ interface Props {
   valid?: Set<string>
   /** Bâtiments transparents (édition du relief ou du terrain) */
   ghost?: boolean
+  /** Opacité des bâtiments quand `ghost` est vrai */
+  voile?: number
   movingUid?: string | null
   className?: string
   /** Affichage plein écran (la carte remplit son conteneur) */
@@ -51,7 +58,7 @@ interface Props {
   nuit?: boolean
 }
 
-export function CityMap({ city, readOnly, onTile, onBuilding, onAddCase, selected, valid, ghost, movingUid, className, plein, controle, nuit }: Props) {
+export function CityMap({ city, readOnly, onTile, onBuilding, onAddCase, selected, valid, ghost, voile = 0.3, movingUid, className, plein, controle, nuit }: Props) {
   const land = useMemo(() => landOf(city), [city])
   const candidats = useMemo(() => (onAddCase ? landCandidates(city) : []), [city, onAddCase])
   const [cam, setCam] = useState({ s: 1, x: 0, y: 0 })
@@ -64,6 +71,7 @@ export function CityMap({ city, readOnly, onTile, onBuilding, onAddCase, selecte
   const proj = (x: number, y: number): P => [((x - y) * TW) / 2, ((x + y) * TH) / 2]
   const isLand = (x: number, y: number) => land.has(`${x},${y}`)
   const elev = (x: number, y: number) => (isLand(x, y) ? (city.elevation[`${x},${y}`] ?? 0) : MER)
+  const solDe = useMemo(() => solsDe(city), [city])
   const cases = useMemo(() => [...land].map((k) => k.split(',').map(Number) as P), [land])
 
   // ---------- cadrage : figé au premier affichage (ajouter / enlever des cases ne fait pas sauter la carte) ----------
@@ -214,10 +222,24 @@ export function CityMap({ city, readOnly, onTile, onBuilding, onAddCase, selecte
   // ---------- sol : mer, cases, falaises ----------
   type Elt = { k: number; node: ReactNode; c?: string }
   const sol: Elt[] = []
+  // le sol du niveau de la mer ne cache jamais rien : il est dessiné en premier, d'un seul tenant
+  const FOND = -10000
+  const V: P[] = [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1], [-1, -1], [1, -1]]
+  /** Masque des 8 voisins qui remplissent une condition (un coin ne compte que si ses deux côtés ne la remplissent pas) */
+  const masque = (x: number, y: number, ok: (x: number, y: number) => boolean) => {
+    const b = V.map(([ax, ay]) => (ok(x + ax, y + ay) ? '1' : '0'))
+    for (const [c, i, j] of [[4, 0, 1], [5, 2, 1], [6, 2, 3], [7, 0, 3]]) if (b[i] === '1' || b[j] === '1') b[c] = '0'
+    return b.join('')
+  }
+  /** Débordements des sols voisins (même hauteur) plus prioritaires que le rang donné */
+  const debords = (x: number, y: number, e: number, rang: number, cx: number, cy: number, theme: (s: Sol) => Sol = (s) => s) =>
+    SOLS_THEME.slice(rang).map(({ id }) => {
+      const m = masque(x, y, (vx, vy) => isLand(vx, vy) && elev(vx, vy) === e && theme(solDe(`${vx},${vy}`)) === id)
+      return m === '00000000' ? null : <g key={id}>{image(`bord-${id}-${m}`, cx, cy, JOINT)}</g>
+    })
   // rivage : chaque case d'eau voisine de l'île (diagonales comprises) reçoit une plage
   // masque : +x, +y, -x, -y, puis coins (+x+y), (-x+y), (-x-y), (+x-y) — un coin ne compte que si ses deux côtés sont de l'eau
   {
-    const V: P[] = [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1], [-1, -1], [1, -1]]
     const vus = new Set<string>()
     for (const [lx, ly] of cases)
       for (const [dx, dy] of V) {
@@ -227,9 +249,17 @@ export function CityMap({ city, readOnly, onTile, onBuilding, onAddCase, selecte
         vus.add(k)
         const [cx, cy] = proj(x, y)
         if (!visible(cx, cy)) continue
-        const b = V.map(([ax, ay]) => (isLand(x + ax, y + ay) ? '1' : '0'))
-        for (const [c, i, j] of [[4, 0, 1], [5, 2, 1], [6, 2, 3], [7, 0, 3]]) if (b[i] === '1' || b[j] === '1') b[c] = '0'
-        sol.push({ k: x + y, node: <g key={`r${k}`}>{image(`rivage-${b.join('')}`, cx, cy - MER * STEP)}</g> })
+        const cyM = cy - MER * STEP
+        sol.push({
+          k: FOND + x + y,
+          node: (
+            <g key={`r${k}`}>
+              {image(`rivage-${masque(x, y, isLand)}`, cx, cyM)}
+              {/* l'île déborde un peu sur la plage (pas de fleurs sur le sable : simple bord d'herbe) */}
+              {debords(x, y, MER, 0, cx, cyM, (s) => (s === 'fleurs' ? 'herbe' : s))}
+            </g>
+          ),
+        })
       }
   }
   for (const [x, y] of cases) {
@@ -240,18 +270,26 @@ export function CityMap({ city, readOnly, onTile, onBuilding, onAddCase, selecte
     // falaises jusqu'à la case voisine (ou jusqu'au rivage, au niveau de la mer)
     const hD = Math.min(4, e - Math.min(e, elev(x + 1, y))) // face droite (vers +x)
     const hG = Math.min(4, e - Math.min(e, elev(x, y + 1))) // face gauche (vers +y)
-    const dessus = (x * 7 + y * 13) % 3 === 0 ? 'herbe2' : 'herbe'
-    const falaise = hG > 0 && hD > 0 ? `falaise-c-${hG}-${hD}` : hG > 0 ? `falaise-g-${hG}` : hD > 0 ? `falaise-d-${hD}` : null
+    const theme = solDe(`${x},${y}`)
+    const rang = SOLS_THEME.findIndex((s) => s.id === theme)
+    const dessus = `${theme}-${(((x * 73856093) ^ (y * 19349663)) >>> 3) % 4}`
+    /** Roche assortie au sol (la prairie, fleurie ou non, garde la roche grise à bord d'herbe) */
+    const roche = (s: Sol) => (s === 'neige' || s === 'sable' ? `${s}-` : '')
+    const fa = `falaise-${roche(theme)}`
+    // le pied de la falaise prend le thème de la case d'en bas
+    const piedDe = (vx: number, vy: number) => `pied-${roche(isLand(vx, vy) ? solDe(`${vx},${vy}`) : theme)}`
+    const falaise = hG > 0 && hD > 0 ? `${fa}c-${hG}-${hD}` : hG > 0 ? `${fa}g-${hG}` : hD > 0 ? `${fa}d-${hD}` : null
     // pied de la falaise (éboulis, herbes hautes) : au niveau du sol d'en bas, dessiné juste après lui
     // (avant les bâtiments de cette rangée) pour casser la ligne droite entre la roche et le sol
-    if (hG > 0) sol.push({ k: x + y + 1.0002, node: <g key={`pg${x},${y}`}>{image('pied-g', cx, cy + hG * STEP)}</g> })
-    if (hD > 0) sol.push({ k: x + y + 1.0002, node: <g key={`pd${x},${y}`}>{image('pied-d', cx, cy + hD * STEP)}</g> })
+    if (hG > 0) sol.push({ k: x + y + 1.0002, node: <g key={`pg${x},${y}`}>{image(`${piedDe(x, y + 1)}g`, cx, cy + hG * STEP)}</g> })
+    if (hD > 0) sol.push({ k: x + y + 1.0002, node: <g key={`pd${x},${y}`}>{image(`${piedDe(x + 1, y)}d`, cx, cy + hD * STEP)}</g> })
     sol.push({
-      k: x + y,
+      k: e === MER ? FOND + x + y + 0.5 : x + y,
       c: `${x},${y}`,
       node: (
         <g key={`t${x},${y}`} onClick={tap(onTile ? () => onTile(x, y) : undefined)} style={{ cursor: onTile ? 'pointer' : undefined }}>
-          {image(dessus, cx, cy)}
+          {image(dessus, cx, cy, JOINT)}
+          {debords(x, y, e, rang + 1, cx, cy)}
           {/* la falaise par-dessus l'herbe : son bord herbeux arrondi recouvre l'arête de la case */}
           {falaise && image(falaise, cx, cy)}
           {/* zone de toucher exacte de la case */}
@@ -400,7 +438,7 @@ export function CityMap({ city, readOnly, onTile, onBuilding, onAddCase, selecte
             cursor: onBuilding ? 'pointer' : undefined,
             // pendant une pose ou un déplacement, les bâtiments deviennent transparents au toucher (et un peu à l'œil)
             // pour que l'on puisse viser une case cachée derrière eux
-            opacity: moving ? 0.35 : ghost ? 0.3 : valid ? 0.6 : 1,
+            opacity: moving ? 0.35 : ghost ? voile : valid ? 0.6 : 1,
             pointerEvents: ghost || moving || valid || !onBuilding ? 'none' : 'auto',
             transition: 'opacity 0.2s',
           }}

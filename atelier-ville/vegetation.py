@@ -15,45 +15,6 @@ __file__ = _f
 # tout batiments.py sauf son lancement en ligne de commande
 exec(compile(open(_f, encoding='utf8').read().split('\nargv = sys.argv')[0], _f, 'exec'))
 
-_add_ground = add_ground
-
-
-def add_ground(w, d, sol='herbe'):
-    """Sol dont les ombres s'estompent avant le bord de la case : sinon l'ombre d'un grand arbre s'arrête
-    net à la limite avec la case voisine. Le sol est plat : sa couleur en plein soleil est une constante × l'herbe."""
-    g = _add_ground(w, d, sol)
-    m = g.data.materials[0]
-    N, L = m.node_tree.nodes, m.node_tree.links
-    b = N.get('Principled BSDF')
-    b.inputs['Specular IOR Level'].default_value = 0.0
-    sortie = next(n for n in N if n.type == 'OUTPUT_MATERIAL')
-    # éclairement d'un sol plat en plein soleil (ou sous la lune) : mêmes valeurs que reset()
-    if NUIT:
-        c = math.cos(math.radians(48)) * 0.55 / math.pi
-        plein_soleil = (c * 0.62 + 0.08, c * 0.74 + 0.12, c + 0.25, 1)
-    else:
-        c = math.cos(math.radians(52)) * 3.4 / math.pi
-        plein_soleil = (c + 0.6, c * 0.86 + 0.528, c * 0.68 + 0.468, 1)
-    plein = N.new('ShaderNodeMix'); plein.data_type = 'RGBA'; plein.blend_type = 'MULTIPLY'
-    plein.inputs['Factor'].default_value = 1
-    L.new(b.inputs['Base Color'].links[0].from_socket, plein.inputs[6])
-    plein.inputs[7].default_value = plein_soleil
-    em = N.new('ShaderNodeEmission'); L.new(plein.outputs[2], em.inputs['Color'])
-    # distance au bord de la case : 1 au bord → 0 à 0,75 unité
-    geo = N.new('ShaderNodeNewGeometry'); sep = N.new('ShaderNodeSeparateXYZ'); L.new(geo.outputs['Position'], sep.inputs[0])
-    ab = []
-    for k in (0, 1):
-        n = N.new('ShaderNodeMath'); n.operation = 'ABSOLUTE'; L.new(sep.outputs[k], n.inputs[0]); ab.append(n)
-    mx = N.new('ShaderNodeMath'); mx.operation = 'MAXIMUM'; L.new(ab[0].outputs[0], mx.inputs[0]); L.new(ab[1].outputs[0], mx.inputs[1])
-    r = N.new('ShaderNodeMapRange'); r.interpolation_type = 'SMOOTHSTEP'
-    r.inputs['From Min'].default_value = w / 2 - 0.75; r.inputs['From Max'].default_value = w / 2 - 0.03
-    L.new(mx.outputs[0], r.inputs['Value'])
-    mix = N.new('ShaderNodeMixShader')
-    L.new(r.outputs['Result'], mix.inputs[0]); L.new(b.outputs[0], mix.inputs[1]); L.new(em.outputs[0], mix.inputs[2])
-    L.new(mix.outputs[0], sortie.inputs['Surface'])
-    return g
-
-
 # ---------- Palettes (du plus sombre au plus clair) ----------
 ROSE = ['#d0608c', '#e07ba3', '#ee98b9', '#f5b3cb', '#fbd0de']
 MAGNOLIA = ['#b8628a', '#d08bab', '#dfaec2', '#e6c8d2', '#e8d8d8']
