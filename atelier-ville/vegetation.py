@@ -1,7 +1,7 @@
 """
 Atelier ville — végétation de l'appli : arbres en fleurs, champs, jardins (catégorie « parcs »).
 
-  blender -b -P atelier-ville/vegetation.py -- atelier-ville/out/batiments [id ...] [--sens g|d]
+  blender -b -P atelier-ville/vegetation.py -- atelier-ville/out/batiments [id ...] [--sens g|d|g2|d2]
   (nuit : ATELIER_NUIT=1 et atelier-ville/out-nuit/batiments)
 
 Même caméra, même soleil et mêmes sols que batiments.py. Le feuillage n'est plus une forme lisse :
@@ -580,7 +580,7 @@ def v_lavande():
 def v_coquelicots():
     """Prairie sauvage : coquelicots, marguerites, bleuets, et un vieux portillon."""
     ch = [(-0.55, 1.5), (-0.3, 0.9), (0.1, 0.35), (-0.1, -0.35), (0.25, -0.95), (0.15, -1.5)]
-    C = courbe(ch)
+    C, _, _ = trace(ch)
     pre(-1.43, -1.43, 1.43, 1.43, 1500, [('coquelicot', ['#dc2f22', '#e8432c', '#c9241d'], 6), ('marguerite', ['#f4f1ea'], 3), ('epi', ['#4a66d6', '#6a58c8'], 2), ('marguerite', ['#f3c533'], 1)], 71, (0.1, 0.22),
         lambda x, y: min((Vector((x, y)) - p).length for p in C[::5]) < 0.2 or (abs(y - 0.62) < 0.07) or math.hypot(x - 0.95, y - 1.0) < 0.12)
     chemin(ch, larg=0.26, seed=72)
@@ -631,7 +631,9 @@ def rose(m, p, d, r, pal):
 
 def v_roseraie():
     """Allée sous deux arches de roses, massifs taillés de chaque côté."""
-    dalle(0.62, 3.0, mat_paves(), 0.012, 0.03)
+    dalle(0.62, 2.1, mat_paves(), 0.012, 0.03, 0, 0.15)
+    chemin([(0, -0.8), (0, -1.5)], larg=0.55, seed=80)
+    chemin([(0, 1.1), (0, 1.5)], larg=0.55, seed=79)
     m = Masse(81)
     RR = ['#a3152f', '#c2213c', '#d8405a', '#e8657a', '#f08d9c']
     BL = ['#d8bfa8', '#ecd9c4', '#f4e9dc', '#f8f1e8', '#fbf7f0']
@@ -666,14 +668,14 @@ def v_moulin():
         x = -3.0 + i * 0.62
         for _ in range(560):
             px, py = x + m.rnd.uniform(-0.2, 0.2), m.rnd.uniform(-3.15, 3.15)
-            if math.hypot(px - mx, py - my) < 1.15 or (px > 2.55) or (abs(px - mx) < 0.3 and py < my and py > -0.0 and px > 1.1):
+            if math.hypot(px - mx, py - my) < 1.15 or (px > 2.55) or (abs(px - mx) < 0.3 and py < my and py > -1.6 and px > 1.1):
                 continue
-            if abs(py + 0.55) < 0.24:
+            if abs(py + 1.65) < 0.24:
                 continue
             fleur(m, Vector((px, py, 0)), m.rnd.uniform(0.13, 0.19), 'tulipe', c)
     m.objet('tulipes')
-    chemin([(3.3, -0.62), (2.2, -0.5), (0.8, -0.6), (-0.8, -0.5), (-2.2, -0.6), (-3.3, -0.55)], larg=0.36, seed=92)
-    chemin([(mx, my - 0.8), (mx + 0.05, 0.2), (mx - 0.02, -0.5)], larg=0.34, seed=93)
+    chemin([(3.3, -1.65), (2.0, -1.6), (0.7, -1.7), (-0.7, -1.6), (-2.0, -1.7), (-3.3, -1.65)], larg=0.36, seed=92)
+    chemin([(mx, my - 0.8), (mx + 0.05, -0.1), (mx - 0.02, -0.9), (mx, -1.6)], larg=0.34, seed=93)
     # moulin : socle de pierre, corps blanc, calotte de bardeaux, ailes entoilées
     cyl(0.78, 0.4, (mx, my, 0), mat_pierre('SocleM', '#cbb896', '#97866a', (0.2, 0.1)), n=24, r2=0.74, lisse=False)
     cyl(0.92, 0.05, (mx, my, 0.4), mat('#8a5f40', 0.85), n=24, lisse=False)
@@ -778,13 +780,13 @@ def v_jardin_japonais():
     ch.objet('pont', rouge)
     # portique (torii) au bout du chemin
     for x in (-0.38, 0.58):
-        cyl(0.055, 1.12, (x, 2.55, 0), rouge, n=12, r2=0.047)
-        cyl(0.075, 0.09, (x, 2.55, 0), mat('#2b2d35'), n=12)
-    pave((1.2, 0.07, 0.08), (0.1, 2.55, 0.9), rouge)
-    pave((1.42, 0.11, 0.075), (0.1, 2.55, 1.14), rouge)
-    pave((1.56, 0.15, 0.045), (0.1, 2.55, 1.2), mat('#2b2d35'))
-    chemin([(0.1, 1.5), (0.05, 2.1), (0.1, 2.7), (0.1, 3.3)], larg=0.46, seed=106)
-    chemin([(0.1, -1.8), (-0.05, -2.4), (0.1, -2.9), (0.05, -3.3)], larg=0.46, seed=107)
+        cyl(0.055, 1.12, (x, 2.0, 0), rouge, n=12, r2=0.047)
+        cyl(0.075, 0.09, (x, 2.0, 0), mat('#2b2d35'), n=12)
+    pave((1.2, 0.07, 0.08), (0.1, 2.0, 0.9), rouge)
+    pave((1.42, 0.11, 0.075), (0.1, 2.0, 1.14), rouge)
+    pave((1.56, 0.15, 0.045), (0.1, 2.0, 1.2), mat('#2b2d35'))
+    chemin([(0.1, 1.45), (0.1, 2.05), (1.65, 3.3)], larg=0.46, seed=106)
+    chemin([(0.1, -1.75), (0.0, -2.1), (-1.65, -3.3)], larg=0.46, seed=107)
     LIMITE = 3.27
     arbre(-2.05, 1.85, 2.3, 0.95, ROSE, 108, n_boules=11, ecorce='#5a3d35', cotes=5, taille=0.042)
     petales(-1.8, 1.4, 1.5, 1.4, 700, ROSE, 109)
@@ -818,9 +820,9 @@ def v_jardin_japonais():
                 deb = None
     rat.objet('ratisse', mat('#cfc3a8', 1))
     rocaille([(P1.x, P1.y, 0.2), (P1.x + 0.14, P1.y - 0.1, 0.1), (P2.x, P2.y, 0.14)], 115)
-    lanterne_pierre(-0.75, -2.2, 1.4)
-    lanterne_pierre(1.05, 2.2, 1.4)
-    for i, (x, y, r) in enumerate(((-1.3, -2.55, 0.3), (-2.75, -2.5, 0.28), (-1.75, -2.85, 0.2), (-2.9, 0.4, 0.26), (1.2, 2.85, 0.28), (2.95, 2.9, 0.2))):
+    lanterne_pierre(-0.95, -1.9, 1.4)
+    lanterne_pierre(1.2, 1.95, 1.4)
+    for i, (x, y, r) in enumerate(((-0.55, -2.95, 0.26), (-2.75, -2.5, 0.28), (-2.35, -2.95, 0.2), (-2.9, 0.4, 0.26), (0.5, 2.9, 0.26), (2.95, 2.9, 0.2))):
         buisson(x, y, r, VERT_FONCE if i % 2 else VERT, 116 + i, ['#d8437c', '#ea6e9b'] if i in (0, 3, 4) else None, 0.3, h=0.85)
     rocaille([(-2.15, -0.3, 0.24), (-2.4, -0.45, 0.14), (2.05, 0.75, 0.2)], 122)
 
@@ -916,8 +918,10 @@ def v_arbre_cabane():
     suspension(xb, ya, zc + 0.66)
     # au sol : souches, champignons, fougères, fleurs
     LIMITE = 3.27
-    pre(-3.1, -3.1, 3.1, 3.1, 420, [('marguerite', ['#ffffff'], 3), ('epi', ['#8b6fd6', '#6d7fe0'], 2), ('coquelicot', ['#f0a52c'], 1)], 133, (0.09, 0.17), lambda u, v: math.hypot(u - x, v - y) < 1.5 or abs(u + 0.45) < 0.4 and v < 0, herbe=True)
-    chemin([(x - 0.58, y - 1.6), (-0.65, -1.9), (-0.35, -2.5), (-0.45, -3.3)], larg=0.42, seed=134)
+    ch = [(x - 0.58, y - 1.6), (-0.75, -1.9), (-1.3, -2.4), (-1.65, -3.3)]
+    C, _, _ = trace(ch)
+    pre(-3.1, -3.1, 3.1, 3.1, 420, [('marguerite', ['#ffffff'], 3), ('epi', ['#8b6fd6', '#6d7fe0'], 2), ('coquelicot', ['#f0a52c'], 1)], 133, (0.09, 0.17), lambda u, v: math.hypot(u - x, v - y) < 1.5 or min((Vector((u, v)) - p).length for p in C[::5]) < 0.32, herbe=True)
+    chemin(ch, larg=0.42, seed=134)
     LIMITE = 1.47
     for i, (u, v) in enumerate(((1.6, -1.9), (2.0, -1.55), (2.1, -2.15))):
         cyl(0.17, 0.18, (u, v, 0), mat('#6a4a34', 0.95), n=12)
@@ -954,18 +958,11 @@ CATALOGUE = {
 }
 
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
-sens = ['g', 'd']
+sens = list(SENS)
 if '--sens' in argv:
     i = argv.index('--sens')
-    sens = [argv[i + 1]]
+    sens = argv[i + 1].split(',')
     argv = argv[:i] + argv[i + 2:]
 out = os.path.abspath(argv[0] if argv else os.path.join(ICI_V, 'out', 'vegetation'))
 os.makedirs(out, exist_ok=True)
-for bid in (argv[1:] or list(CATALOGUE)):
-    for s in sens:
-        try:
-            rendre(bid, s, out)
-        except Exception as e:
-            import traceback
-            traceback.print_exc()
-            print(f'[atelier] ERREUR {bid}-{s} : {e}')
+tout_rendre(argv[1:] or list(CATALOGUE), sens, out)

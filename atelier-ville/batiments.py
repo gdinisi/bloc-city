@@ -2,7 +2,7 @@
 Atelier ville — rendu Blender de TOUS les éléments de l'appli (src/city/buildings.ts).
 
 Lancement (sans interface) :
-  blender -b -P atelier-ville/batiments.py -- <dossier_sortie> [id ...] [--sens g|d]
+  blender -b -P atelier-ville/batiments.py -- <dossier_sortie> [id ...] [--sens g|d|g2|d2]
 
 Chaque élément est rendu dans ses deux orientations :
   <id>-g.png : façade tournée vers la GAUCHE de l'écran (vers -y)
@@ -140,7 +140,7 @@ def prises_sur(objs_cibles, n, seed=1, zmin=0.1, zmax=None, face=Vector((0.7, -0
         essais += 1
         cible = Vector((rnd.uniform(lo.x, hi.x), rnd.uniform(lo.y, hi.y), rnd.uniform(zmin, zmax)))
         d = Vector((face.x + rnd.uniform(-0.4, 0.4), face.y + rnd.uniform(-0.4, 0.4), rnd.uniform(-0.2, 0.3))).normalized()
-        ok, loc, nrm, _, obj, _ = _rayon(cible + d * 6, -d)
+        ok, loc, nrm, _, obj, _ = _rayon(cible + d * 6, -d, maj=essais == 1)
         if ok and obj.name in noms:
             res.append(loc + nrm * 0.01)
     return prises(res, seed)
@@ -298,10 +298,10 @@ def b_maison_bleue():
 
 def b_chalet():
     o = maison(0.15, 0.45, 2, 2, 2, 'chalet', seed=111, kz=0.38,
-               rdc=['wall-wood-window-shutters', 'wall-wood', 'wall-wood-window-small'],
-               etage=['balcony-wall', 'wall-wood-window-shutters', 'wall-wood-detail-cross'],
+               rdc=['wall-wood-window-shutters', 'wall-wood', 'wall-wood-window-shutters'],
+               etage=['wall-wood-window-shutters', 'wall-wood-window-shutters', 'wall-wood-detail-cross'],
                porte_piece='wall-wood-door', toit='gable', toit_z=1.0)
-    o += chemin([porte(0.15, 0.45, 2, 2), (0.4, -0.45), (0.95, -0.7), (1.5, -0.75)], seed=111)[0]
+    o += chemin([porte(0.15, 0.45, 2, 2), (0.0, -0.5), (0.12, -0.95), (0.0, -1.5)], seed=111)[0]
     # tas de bûches
     for i in range(9):
         r, z = i % 3, i // 3
@@ -327,12 +327,12 @@ def b_villa():
     o = maison(-0.2, 0.55, 3, 2, 2, 'villa', seed=131, toit='gable', toit_z=0.7,
                rdc=['wall-window-glass', 'wall-window-shutters', 'wall-window-glass'])
     # piscine avec margelle
-    o.append(pave((1.2, 0.7, 0.04), (0.55, -0.75, 0.02), mat('#efe6d6')))
-    o.append(pave((1.05, 0.55, 0.02), (0.55, -0.75, 0.035), mat_eau()))
-    o += deco('detail-parasol-a', -0.35, -0.8, kit=os.path.join(ICI, 'kits', 'city-kit-commercial', 'Models', 'GLB format'), s=1.6)
-    for x in (-0.65, -0.05):
-        o.append(pave((0.12, 0.3, 0.04), (x, -1.2, 0.04), mat('#ffffff')))
-    o += chemin([porte(-0.2, 0.55, 3, 2), (-0.55, -0.1), (-1.0, -0.2), (-1.5, -0.2)], seed=131)[0]
+    o.append(pave((0.95, 0.7, 0.04), (0.73, -0.75, 0.02), mat('#efe6d6')))
+    o.append(pave((0.8, 0.55, 0.02), (0.73, -0.75, 0.035), mat_eau()))
+    o += deco('detail-parasol-a', -0.6, -0.75, kit=os.path.join(ICI, 'kits', 'city-kit-commercial', 'Models', 'GLB format'), s=1.6)
+    for x in (0.55, 0.9):
+        o.append(pave((0.12, 0.26, 0.04), (x, -1.28, 0.04), mat('#ffffff')))
+    o += chemin([porte(-0.2, 0.55, 3, 2), (-0.3, -0.35), (-0.1, -0.85), (0.0, -1.5)], seed=131)[0]
     o += bordure('hedge', '+y') + bordure('hedge', '+x')
     for x, y in ((-1.15, 1.15), (1.1, 1.1), (1.15, 0.2)):
         o += deco('tree-high-round', x, y, s=0.75)
@@ -467,8 +467,8 @@ def b_sapin():
 def b_jardin():
     o = []
     # massifs en rond + allées en croix + petite pergola
-    o.append(dalle(0.3, 3.0, mat_paves(), 0.012, 0.03))
-    o.append(dalle(3.0, 0.3, mat_paves(), 0.012, 0.03))
+    for x, y in ((0, -1), (0, 1), (-1, 0), (1, 0)):
+        o += chemin([(0, 0), (x * 0.5, y * 0.5), (x * 1.5, y * 1.5)], larg=0.3, seed=205)[0]
     for i, (x, y) in enumerate(((-0.8, -0.8), (0.8, -0.8), (-0.8, 0.8), (0.8, 0.8))):
         o += fleurs(x, y, 1.0, 1.0, 36, 210 + i, [FLEURS[i], FLEURS[(i + 2) % 6], '#ffffff'])
         o += bordure_coin(x, y)
@@ -518,7 +518,10 @@ def b_fontaine():
     for a in range(4):
         x, y = math.cos(a * math.pi / 2 + math.pi / 4) * 1.0, math.sin(a * math.pi / 2 + math.pi / 4) * 1.0
         o += deco('lantern', x, y, s=0.8)
-    o += deco('stall-bench', 0, -1.0, s=0.8) + deco('stall-bench', 1.0, 0, rot=90, s=0.8)
+    # la place s'ouvre des quatre côtés vers les chemins voisins
+    for x, y in ((0, -1), (0, 1), (-1, 0), (1, 0)):
+        o += chemin([(x * 1.0, y * 1.0), (x * 1.5, y * 1.5)], larg=0.3, seed=240, discret=True)[0]
+    o += deco('stall-bench', 0.4, -1.02, s=0.7) + deco('stall-bench', 1.02, 0.4, rot=90, s=0.7)
     for x, y in ((-1.3, -1.3), (1.3, 1.3), (-1.3, 1.3), (1.3, -1.3)):
         o += deco('tree-high-round', x, y, s=0.6)
     o += fleurs(0, -1.3, 1.6, 0.2, 10, 241) + fleurs(-1.3, 0, 0.2, 1.6, 10, 242)
@@ -686,18 +689,20 @@ def b_statue():
 def cadran(pos, normale, r=0.2):
     """Cadran d'horloge (disque blanc, cerclage doré, aiguilles) orienté selon la normale (vers -y ou +x)."""
     objs = []
-    rot = (math.radians(90), 0, 0) if normale == '-y' else (0, math.radians(90), 0)
+    face_y = normale[1] == 'y'
+    rot = (math.radians(90), 0, 0) if face_y else (0, math.radians(90), 0)
     x, y, z = pos
-    off = Vector((0, -1, 0)) if normale == '-y' else Vector((1, 0, 0))
+    off = {'-y': Vector((0, -1, 0)), '+y': Vector((0, 1, 0)), '+x': Vector((1, 0, 0)), '-x': Vector((-1, 0, 0))}[normale]
+    sg = 1 if normale in ('-y', '+x') else -1  # aiguilles dans le bon sens, vues de l'extérieur
     objs.append(cyl(r + 0.03, 0.03, (x, y, z), mat('#c9a227', 0.3, 0.9), n=24, rot=rot))
     p = Vector(pos) + off * 0.012
     objs.append(cyl(r, 0.03, tuple(p), mat('#fbf6e8', 0.5), n=24, rot=rot))
     p2 = Vector(pos) + off * 0.03
     for ang, l in ((math.radians(60), 0.75 * r), (math.radians(-80), 0.55 * r)):
-        if normale == '-y':
-            a = Vector((math.sin(ang) * l, 0, math.cos(ang) * l))
+        if face_y:
+            a = Vector((sg * math.sin(ang) * l, 0, math.cos(ang) * l))
         else:
-            a = Vector((0, math.sin(ang) * l, math.cos(ang) * l))
+            a = Vector((0, sg * math.sin(ang) * l, math.cos(ang) * l))
         c = Charpente(); c.poutre(p2, p2 + a, 0.02, 0.008); objs.append(c.objet('aiguille', mat('#1d1d1d')))
     return objs
 
@@ -708,6 +713,7 @@ def b_tour_horloge():
                porte_piece='wall-doorway-round', toit_z=2.6)
     zc = 2.55
     o += cadran((0.0, 0.25 - 0.5 - 0.06, zc), '-y', 0.24) + cadran((0.5 + 0.06, 0.25, zc), '+x', 0.24)
+    o += cadran((0.0, 0.25 + 0.5 + 0.06, zc), '+y', 0.24) + cadran((-0.5 - 0.06, 0.25, zc), '-x', 0.24)
     o += chemin([(-0.25, -0.3), (-0.1, -0.8), (-0.3, -1.5)], larg=0.3, seed=412)[0]
     o += deco('lantern', -0.7, -0.6, s=0.8) + deco('lantern', 0.7, -0.6, s=0.8) + deco('stall-bench', 0.75, -1.05, s=0.75)
     o += deco('tree-high-round', -1.1, 1.1, s=0.75) + deco('tree-high-round', 1.1, 1.1, s=0.75)
@@ -912,9 +918,9 @@ def b_observatoire():
     c.polyligne(pts, 0.3, 0.04)
     o.append(c.objet('fente', mat('#1b2433', 0.6)))
     # télescope
-    t = cyl(0.16, 1.4, (0.2, -0.05, 1.9), mat('#415a77', 0.4, 0.6), n=20, rot=(math.radians(-55), 0, 0))
+    t = cyl(0.16, 1.4, (0.2, -0.05, 1.9), mat('#415a77', 0.4, 0.6), n=20, rot=(math.radians(55), 0, 0))
     o.append(t)
-    o.append(cyl(0.18, 0.12, (0.2, -0.62, 2.31), mat('#2b2d42', 0.4, 0.7), n=20, rot=(math.radians(-55), 0, 0)))
+    o.append(cyl(0.18, 0.12, (0.2, -0.62, 2.31), mat('#2b2d42', 0.4, 0.7), n=20, rot=(math.radians(55), 0, 0)))
     # fenêtres du tambour + porte
     for k in range(10):
         a = k / 10 * math.tau
@@ -1508,31 +1514,67 @@ CATALOGUE = {
 }
 
 
-def rendre(bid, sens, out):
+# façade vers : g = bas gauche de l'écran, d = bas droite, g2 = haut droite (dos de g), d2 = haut gauche (dos de d)
+SENS = {'g': 0, 'd': 90, 'g2': 180, 'd2': 270}
+
+
+def sorties_json(sc, cote, n, angle):
+    """Sorties de chemin après rotation, dans le repère de la carte de l'appli (x vers la droite, y = -y Blender) :
+    case de l'emprise, direction du voisin, et position du milieu du bord dans l'image."""
+    from bpy_extras.object_utils import world_to_camera_view
+    res = []
+    for x, y in SORTIES:
+        p = Matrix.Rotation(math.radians(angle), 4, 'Z') @ Vector((x, y, 0))
+        v = world_to_camera_view(sc, sc.camera, p)
+        ax, ay, pas = p.x, -p.y, cote / n
+        dx, dy = (round(ax / (cote / 2)), 0) if abs(ax) > abs(ay) else (0, round(ay / (cote / 2)))
+        cx = n - 1 if dx > 0 else 0 if dx < 0 else int((ax + cote / 2) // pas)
+        cy = n - 1 if dy > 0 else 0 if dy < 0 else int((ay + cote / 2) // pas)
+        res.append({'case': [cx, cy], 'dir': [dx, dy], 'px': [v.x * sc.render.resolution_x, (1 - v.y) * sc.render.resolution_y]})
+    return res
+
+
+def construire(bid, blend):
+    """Construit la scène d'un bâtiment une seule fois et l'enregistre : les quatre orientations la rouvrent."""
     fn, n, hmax, premium, sol = CATALOGUE[bid]
     sc = reset()
     cote = 3 * n + ROUTE * (n - 1)
+    PARCELLE.update(cote=cote, n=n)
+    SORTIES.clear(); TRACES.clear()
     if sol == 'sable':
         sol_obj = dalle(cote, cote, mat_sable(), 0.0, 0)
         sol_obj.name = 'sable'
     else:
         sol_obj = add_ground(cote, cote, sol)
     fn()
+    degager_chemins()
     if premium:
         for attr in ('use_raytracing', 'use_gtao'):
             try:
                 setattr(sc.eevee, attr, True)
             except AttributeError:
                 pass
-    if sens == 'd':
-        # façade vers la droite : on pivote toute la scène d'un quart de tour (le soleil, lui, ne bouge pas)
-        R = Matrix.Rotation(math.radians(90), 4, 'Z')
-        bpy.context.view_layer.update()
-        for o in list(sc.objects):
-            if o.parent is None and o != sol_obj and o.type not in ('CAMERA', 'LIGHT'):
-                o.matrix_world = R @ o.matrix_world
     if sol == 'herbe' and HERBE_TEXTUREE:
         touffes(cote / 2 - 0.03, int(170 * (cote / 3) ** 2), seed=len(bid))
+    sol_obj['sol_parcelle'] = True
+    bpy.ops.wm.save_as_mainfile(filepath=blend, copy=True, relative_remap=False, compress=False)
+
+
+def rendre(bid, sens, out, blend):
+    fn, n, hmax, premium, sol = CATALOGUE[bid]
+    cote = 3 * n + ROUTE * (n - 1)
+    bpy.ops.wm.open_mainfile(filepath=blend)
+    for cache in (_images, _mats, _lib, _fmesh, _touffe):
+        cache.clear()
+    sc = bpy.context.scene
+    angle = SENS[sens]
+    if angle:
+        # on pivote toute la scène par quarts de tour (le soleil, lui, ne bouge pas)
+        R = Matrix.Rotation(math.radians(angle), 4, 'Z')
+        bpy.context.view_layer.update()
+        for o in list(sc.objects):
+            if o.parent is None and not o.get('sol_parcelle') and o.type not in ('CAMERA', 'LIGHT'):
+                o.matrix_world = R @ o.matrix_world
     lo, hi = Vector((-cote / 2, -cote / 2, -0.15)), Vector((cote / 2, cote / 2, hmax))
     camera_for(sc, lo, hi)
     if NUIT:
@@ -1543,30 +1585,57 @@ def rendre(bid, sens, out):
     from bpy_extras.object_utils import world_to_camera_view
     v = world_to_camera_view(sc, sc.camera, Vector((0, 0, 0)))
     with open(os.path.join(out, f'{nom}.json'), 'w') as f:
-        json.dump({'ox': v.x * sc.render.resolution_x, 'oy': (1 - v.y) * sc.render.resolution_y, 'ppu': PX_PER_UNIT, 'taille': n}, f)
+        json.dump({'ox': v.x * sc.render.resolution_x, 'oy': (1 - v.y) * sc.render.resolution_y, 'ppu': PX_PER_UNIT, 'taille': n, 'sorties': sorties_json(sc, cote, n, angle)}, f)
+    if SORTIES:
+        # même image, chemins prolongés jusqu'au bord : l'appli n'en garde que les morceaux qui changent
+        bouts = [o for o in sc.objects if o.name.startswith(('chemin-raccord', 'chemin-fin'))]
+        for o in bouts:
+            o.hide_render = not o.hide_render
+        # seulement la zone des sorties (le reste de l'image ne sert pas)
+        W, H, u = sc.render.resolution_x, sc.render.resolution_y, 0.6 * cote / (3 * n) * PX_PER_UNIT
+        px = [s_['px'] for s_ in sorties_json(sc, cote, n, angle)]
+        sc.render.use_border, sc.render.use_crop_to_border = True, False
+        sc.render.border_min_x, sc.render.border_max_x = max(0, (min(p[0] for p in px) - u) / W), min(1, (max(p[0] for p in px) + u) / W)
+        sc.render.border_min_y, sc.render.border_max_y = max(0, 1 - (max(p[1] for p in px) + u) / H), min(1, 1 - (min(p[1] for p in px) - u) / H)
+        sc.render.filepath = os.path.join(out, f'{nom}-rac.png')
+        bpy.ops.render.render(write_still=True)
+        sc.render.use_border = False
+        for o in bouts:
+            o.hide_render = not o.hide_render
     if NUIT:
         # silhouette des volumes (masque de la lumière des voisins), même cadrage que le rendu principal
         passe_volumes(sc, os.path.join(out, f'{nom}-vol.png'))
         # couche de lumière (halos qui débordent sur les cases voisines, faisceau du phare)
+        # demi-définition : elle est toute en dégradés (et sa découpe nette vient du masque -vol)
+        sc.render.resolution_percentage = 50
         m = passe_lumiere(sc, os.path.join(out, f'{nom}-lum.png'), lo, hi, sens=sens)
+        m = {k: v / 2 for k, v in m.items()}
         with open(os.path.join(out, f'{nom}-lum.json'), 'w') as f:
-            json.dump({**m, 'ppu': PX_PER_UNIT, 'taille': n}, f)
+            json.dump({**m, 'ppu': PX_PER_UNIT / 2, 'taille': n}, f)
     print(f'[atelier] {nom}')
 
 
+def tout_rendre(ids, sens, out):
+    import tempfile, traceback
+    blend = os.path.join(tempfile.gettempdir(), f'atelier-{os.getpid()}.blend')
+    for bid in ids:
+        try:
+            construire(bid, blend)
+            for s in sens:
+                rendre(bid, s, out, blend)
+        except Exception as e:  # on continue avec les autres éléments
+            traceback.print_exc()
+            print(f'[atelier] ERREUR {bid} : {e}')
+    if os.path.exists(blend):
+        os.remove(blend)
+
+
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
-sens = ['g', 'd']
+sens = list(SENS)
 if '--sens' in argv:
     i = argv.index('--sens')
-    sens = [argv[i + 1]]
+    sens = argv[i + 1].split(',')
     argv = argv[:i] + argv[i + 2:]
 out = os.path.abspath(argv[0] if argv else os.path.join(ICI, 'out', 'batiments'))
 os.makedirs(out, exist_ok=True)
-for bid in (argv[1:] or list(CATALOGUE)):
-    for s in sens:
-        try:
-            rendre(bid, s, out)
-        except Exception as e:  # on continue avec les autres éléments
-            import traceback
-            traceback.print_exc()
-            print(f'[atelier] ERREUR {bid}-{s} : {e}')
+tout_rendre(argv[1:] or list(CATALOGUE), sens, out)

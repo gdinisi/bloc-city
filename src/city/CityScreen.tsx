@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import type { CityState, Pack } from './economy'
+import type { CityState, Pack, Sens } from './economy'
 import {
   canPlace,
   chestPack,
@@ -12,6 +12,7 @@ import {
   place,
   removeCase,
   rotate,
+  sensSuivant,
   salePrice,
   sculpt,
   sellPlaced,
@@ -62,8 +63,8 @@ export function CityScreen({ city, onCity, sessions, weeklyGoal }: Props) {
   const [selected, setSelected] = useState<string | null>(null)
   const [opening, setOpening] = useState<Pack[] | null>(null)
   const [shop, setShop] = useState(false)
-  /** Sens du bâtiment en cours de pose (tourné vers la gauche ou la droite) */
-  const [placeFlip, setPlaceFlip] = useState(false)
+  /** Orientation du bâtiment en cours de pose */
+  const [placeSens, setPlaceSens] = useState<Sens>('d')
   /** Ville en plein écran */
   const [plein, setPlein] = useState(false)
   /** Inventaire ouvert dans la ville en plein écran */
@@ -114,7 +115,7 @@ export function CityScreen({ city, onCity, sessions, weeklyGoal }: Props) {
     }
     if (mode.type === 'place') {
       if (!valid.has(`${x},${y}`)) return
-      onCity((c) => place(c, mode.id, x, y, placeFlip) ?? c)
+      onCity((c) => place(c, mode.id, x, y, placeSens) ?? c)
       setMode({ type: 'idle' })
       return
     }
@@ -230,7 +231,7 @@ export function CityScreen({ city, onCity, sessions, weeklyGoal }: Props) {
                   style={{ borderColor: RARITIES[b.rarity].color }}
                   onClick={() => {
                     setSelected(null)
-                    setPlaceFlip(false)
+                    setPlaceSens('d')
                     setMode(on ? { type: 'idle' } : { type: 'place', id })
                     setInvPlein(false)
                   }}
@@ -336,11 +337,11 @@ export function CityScreen({ city, onCity, sessions, weeklyGoal }: Props) {
               <button
                 type="button"
                 className="place-turn"
-                onClick={() => setPlaceFlip((f) => !f)}
-                aria-label={`Tourner vers la ${placeFlip ? 'droite' : 'gauche'}`}
+                onClick={() => setPlaceSens(sensSuivant)}
+                aria-label="Tourner d'un quart de tour"
                 title="Tourner avant de poser"
               >
-                <BuildingThumb b={buildingById(mode.id)!} size={44} flip={placeFlip} />
+                <BuildingThumb b={buildingById(mode.id)!} size={44} sens={placeSens} />
                 <span>🔄 Tourner</span>
               </button>
             )}

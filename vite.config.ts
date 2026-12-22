@@ -18,7 +18,7 @@ export default defineConfig({
           {
             urlPattern: /\/img\/ville(-nuit)?\//,
             handler: 'CacheFirst',
-            options: { cacheName: 'ville-img', expiration: { maxEntries: 1500 } },
+            options: { cacheName: 'ville-img', expiration: { maxEntries: 3000 } },
           },
         ],
       },

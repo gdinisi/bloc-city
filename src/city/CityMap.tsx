@@ -1,11 +1,11 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import type { CityState } from './economy'
-import { landCandidates, landOf } from './economy'
+import type { CityState, Sens } from './economy'
+import { landCandidates, landOf, sensDe } from './economy'
 import { buildingById, sizeOf } from './buildings'
 import { BuildingSprite, TH, TW, spriteUrl } from './iso'
-import { SOLS, SPRITES } from './sprites'
-import { NUIT_BATS, NUIT_LUM, NUIT_SOLS } from './sprites-nuit'
+import { RACCORDS, SOLS, SPRITES } from './sprites'
+import { NUIT_BATS, NUIT_LUM, NUIT_RACCORDS, NUIT_SOLS } from './sprites-nuit'
 
 /*
  * Carte isométrique de la ville (rendus Blender : sols, falaises, mer, bâtiments).
@@ -14,6 +14,8 @@ import { NUIT_BATS, NUIT_LUM, NUIT_SOLS } from './sprites-nuit'
  *   entre l'île et la mer, en tenant compte des angles et des trous d'une case
  * - en hauteur, des falaises rocheuses jusqu'au niveau de la case voisine (ou du rivage)
  * - la mer est un motif continu (texture périodique) sous toute la carte : visible à tous les zooms
+ * - les chemins des bâtiments sortent au milieu d'un côté de case ; ils ne vont jusqu'au bord que si un chemin
+ *   leur fait face, à la même hauteur (morceau d'image « raccord » posé par-dessus chaque bâtiment)
  * - les images ne captent pas le toucher : chaque case a une zone en losange exacte (pose, terrain, relief)
  * - caméra : glisser pour se déplacer, pincer pour zoomer (×0,5 à ×14, molette sur ordinateur) ;
  *   au départ, elle cadre la partie construite. Seule la partie visible est dessinée.
@@ -196,8 +198,8 @@ export function CityMap({ city, readOnly, onTile, onBuilding, onAddCase, selecte
       ? `${import.meta.env.BASE_URL}img/ville-nuit/sol/${hd ? 'hd/' : ''}${nom}.webp?v=${NUIT_SOLS[nom]}`
       : `${import.meta.env.BASE_URL}img/ville/sol/${hd ? 'hd/' : ''}${nom}.webp?v=${SOLS[nom]?.v ?? ''}`
   /** Image de nuit d'un bâtiment (ou de sa couche de lumière / de sa silhouette), si elle existe */
-  const nuitUrl = (id: string, flip: boolean, suffixe = '') => {
-    const nom = `${id}-${flip ? 'g' : 'd'}`
+  const nuitUrl = (id: string, sens: Sens, suffixe = '') => {
+    const nom = `${id}-${sens}`
     if (!nuit || !NUIT_BATS[nom]) return null
     const v = suffixe === '-lum' ? NUIT_LUM[nom]?.v : NUIT_BATS[nom]
     return `${import.meta.env.BASE_URL}img/ville-nuit/${hd ? 'hd/' : ''}${nom}${suffixe}.webp?v=${v}`
@@ -210,7 +212,7 @@ export function CityMap({ city, readOnly, onTile, onBuilding, onAddCase, selecte
   }
 
   // ---------- sol : mer, cases, falaises ----------
-  type Elt = { k: number; node: ReactNode }
+  type Elt = { k: number; node: ReactNode; c?: string }
   const sol: Elt[] = []
   // rivage : chaque case d'eau voisine de l'île (diagonales comprises) reçoit une plage
   // masque : +x, +y, -x, -y, puis coins (+x+y), (-x+y), (-x-y), (+x-y) — un coin ne compte que si ses deux côtés sont de l'eau
@@ -246,6 +248,7 @@ export function CityMap({ city, readOnly, onTile, onBuilding, onAddCase, selecte
     if (hD > 0) sol.push({ k: x + y + 1.0002, node: <g key={`pd${x},${y}`}>{image('pied-d', cx, cy + hD * STEP)}</g> })
     sol.push({
       k: x + y,
+      c: `${x},${y}`,
       node: (
         <g key={`t${x},${y}`} onClick={tap(onTile ? () => onTile(x, y) : undefined)} style={{ cursor: onTile ? 'pointer' : undefined }}>
           {image(dessus, cx, cy)}
@@ -293,11 +296,31 @@ export function CityMap({ city, readOnly, onTile, onBuilding, onAddCase, selecte
         const s = sizeOf(b)
         let e = 0
         for (let dy = 0; dy < s; dy++) for (let dx = 0; dx < s; dx++) e = Math.max(e, elev(p.x + dx, p.y + dy))
-        return { p, b, s, e, depth: p.x + p.y + 2 * (s - 1) }
+        return { p, b, s, e, sens: sensDe(p), depth: p.x + p.y + s - 1 }
       })
       .filter((v): v is NonNullable<typeof v> => v !== null)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [city.placed, city.elevation, land])
+
+  // sorties de chemin de chaque bâtiment, puis celles qui se font face (à la même hauteur) : elles se rejoignent
+  const raccords = useMemo(() => {
+    const cote = (x: number, y: number, dx: number, dy: number, e: number) => `${x},${y},${dx},${dy},${e}`
+    const sorties = new Set<string>()
+    const chaque = (f: (it: (typeof items)[number], k: number, x: number, y: number, dx: number, dy: number) => void) => {
+      for (const it of items)
+        RACCORDS[`${it.b.id}-${it.sens}`]?.forEach((r, k) => f(it, k, it.p.x + r.c[0], it.p.y + r.c[1], r.d[0], r.d[1]))
+    }
+    chaque((it, _k, x, y, dx, dy) => sorties.add(cote(x, y, dx, dy, it.e)))
+    const relies = new Set<string>()
+    chaque((it, k, x, y, dx, dy) => {
+      if (sorties.has(cote(x + dx, y + dy, -dx, -dy, it.e))) relies.add(`${it.p.uid}:${k}`)
+    })
+    return relies
+  }, [items])
+  const raccordUrl = (nom: string, k: number, v: string) => {
+    const vn = nuit ? NUIT_RACCORDS[`${nom}-${k}`] : undefined
+    return `${import.meta.env.BASE_URL}img/${vn ? 'ville-nuit' : 'ville'}/raccord/${nom}-${k}.webp?v=${vn ?? v}`
+  }
 
   // cadrage : toute l'île (cases réelles, pas le cadre figé du premier affichage), centrée à l'écran
   const cadrer = () => {
@@ -384,7 +407,12 @@ export function CityMap({ city, readOnly, onTile, onBuilding, onAddCase, selecte
         >
           {sp ? (
             <>
-              <image href={nuitUrl(it.b.id, it.p.flip) ?? spriteUrl(it.b.id, it.p.flip, hd ? 'hd' : 'normal')} x={-sp.ox} y={-sp.oy} width={sp.w} height={sp.h} preserveAspectRatio="none" style={{ pointerEvents: 'none' }} />
+              <image href={nuitUrl(it.b.id, it.sens) ?? spriteUrl(it.b.id, it.sens, hd ? 'hd' : 'normal')} x={-sp.ox} y={-sp.oy} width={sp.w} height={sp.h} preserveAspectRatio="none" style={{ pointerEvents: 'none' }} />
+              {RACCORDS[`${it.b.id}-${it.sens}`]?.map((r, k) =>
+                r.v && !moving && raccords.has(`${it.p.uid}:${k}`) ? (
+                  <image key={k} href={raccordUrl(`${it.b.id}-${it.sens}`, k, r.v)} x={r.x} y={r.y} width={r.w} height={r.h} preserveAspectRatio="none" style={{ pointerEvents: 'none' }} />
+                ) : null,
+              )}
               {/* zone de toucher : l'emprise au sol prolongée vers le haut (pas le rectangle transparent de l'image) */}
               <polygon points={`${-TW * h},0 0,${TH * h} ${TW * h},0 ${TW * h},${-(sp.oy - TH * h) * 0.85} 0,${-(sp.oy - TH * h) * 0.85 - TH * h} ${-TW * h},${-(sp.oy - TH * h) * 0.85}`} fill="transparent" />
               {isSel && <polygon points={contour} fill="#ffe066" fillOpacity={0.28} stroke="#f2994a" strokeWidth={2 / Math.sqrt(cam.s)} style={{ pointerEvents: 'none' }} />}
@@ -403,6 +431,15 @@ export function CityMap({ city, readOnly, onTile, onBuilding, onAddCase, selecte
   })
 
   // ordre d'affichage : du fond vers l'avant (sol d'abord à profondeur égale)
+  // Un grand bâtiment se range à la profondeur de son centre : ce qui est posé devant lui, même sur le côté, passe
+  // devant ; les cases qu'il recouvre sont donc avancées juste avant lui.
+  const couvertes = new Map<string, number>()
+  for (const it of items)
+    if (it.s > 1) for (let dy = 0; dy < it.s; dy++) for (let dx = 0; dx < it.s; dx++) couvertes.set(`${it.p.x + dx},${it.p.y + dy}`, it.depth)
+  for (const t of sol) {
+    const d = t.c ? couvertes.get(t.c) : undefined
+    if (d !== undefined && t.k > d) t.k = d + (t.k - d) * 0.0001
+  }
   const tout = [...sol, ...bats].sort((a, b) => a.k - b.k)
 
   // ---------- nuit : couche de lumière ----------
@@ -412,7 +449,7 @@ export function CityMap({ city, readOnly, onTile, onBuilding, onAddCase, selecte
   const idMasque = `${idMer}-masque`
   const lumieres = nuit
     ? items.flatMap((it) => {
-        const nom = `${it.b.id}-${it.p.flip ? 'g' : 'd'}`
+        const nom = `${it.b.id}-${it.sens}`
         const lu = NUIT_LUM[nom]
         const sp = SPRITES[it.b.id]
         if (!lu || !sp || !NUIT_BATS[nom]) return []
@@ -422,8 +459,8 @@ export function CityMap({ city, readOnly, onTile, onBuilding, onAddCase, selecte
         if (cx - lu.ox > vue.b || cx - lu.ox + lu.w < vue.a || y - lu.oy > vue.d || y - lu.oy + lu.h < vue.c - 4 * TW) return []
         return [
           {
-            lum: <image key={`l${it.p.uid}`} href={nuitUrl(it.b.id, it.p.flip, '-lum')!} x={cx - lu.ox} y={y - lu.oy} width={lu.w} height={lu.h} preserveAspectRatio="none" style={{ mixBlendMode: 'screen' }} />,
-            vol: <image key={`v${it.p.uid}`} href={nuitUrl(it.b.id, it.p.flip, '-vol')!} x={cx - sp.ox} y={y - sp.oy} width={sp.w} height={sp.h} preserveAspectRatio="none" />,
+            lum: <image key={`l${it.p.uid}`} href={nuitUrl(it.b.id, it.sens, '-lum')!} x={cx - lu.ox} y={y - lu.oy} width={lu.w} height={lu.h} preserveAspectRatio="none" style={{ mixBlendMode: 'screen' }} />,
+            vol: <image key={`v${it.p.uid}`} href={nuitUrl(it.b.id, it.sens, '-vol')!} x={cx - sp.ox} y={y - sp.oy} width={sp.w} height={sp.h} preserveAspectRatio="none" />,
           },
         ]
       })

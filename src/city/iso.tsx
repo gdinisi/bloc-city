@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { Building } from './buildings'
 import { SPRITES } from './sprites'
+import type { Sens } from './economy'
 
 /*
  * Rendu isométrique (losanges 2:1). Chaque bâtiment est dessiné autour de son
@@ -541,18 +542,17 @@ export function GroundTile({ id, cx, cy, alt }: { id: string; cx: number; cy: nu
 }
 
 /**
- * Rendu Blender d'un bâtiment (public/img/ville) : « d » = façade à droite (sens par défaut),
- * « g » = tourné. `hd` : image haute définition (carte zoomée de près), `mini` : vignette rognée.
+ * Rendu Blender d'un bâtiment (public/img/ville) dans l'une des quatre orientations (voir `Sens`). `hd` : image haute définition (carte zoomée de près), `mini` : vignette rognée.
  */
-export const spriteUrl = (id: string, flip: boolean, taille: 'normal' | 'hd' | 'mini' = 'normal') =>
-  `${import.meta.env.BASE_URL}img/ville/${taille === 'normal' ? '' : taille + '/'}${id}-${flip ? 'g' : 'd'}.webp?v=${SPRITES[id]?.v ?? ''}`
+export const spriteUrl = (id: string, sens: Sens, taille: 'normal' | 'hd' | 'mini' = 'normal') =>
+  `${import.meta.env.BASE_URL}img/ville/${taille === 'normal' ? '' : taille + '/'}${id}-${sens}.webp?v=${SPRITES[id]?.v ?? ''}`
 
 /** Petite vignette autonome d'un bâtiment (cartes, inventaire, boutique) */
-export function BuildingThumb({ b, size = 64, dim = false, flip = false }: { b: Building; size?: number; dim?: boolean; flip?: boolean }) {
+export function BuildingThumb({ b, size = 64, dim = false, sens = 'd' }: { b: Building; size?: number; dim?: boolean; sens?: Sens }) {
   if (SPRITES[b.id]) {
     return (
       <img
-        src={spriteUrl(b.id, flip, 'mini')}
+        src={spriteUrl(b.id, sens, 'mini')}
         width={size}
         height={size}
         alt=""
@@ -574,7 +574,7 @@ export function BuildingThumb({ b, size = 64, dim = false, flip = false }: { b: 
       style={{ opacity: dim ? 0.35 : 1, filter: dim ? 'grayscale(1)' : undefined }}
       aria-hidden="true"
     >
-      <BuildingSprite b={b} flip={flip} />
+      <BuildingSprite b={b} flip={sens[0] === 'g'} />
     </svg>
   )
 }

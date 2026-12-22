@@ -18,8 +18,20 @@ export interface Placed {
   /** Case du coin arrière (la plus en haut) de l'emprise */
   x: number
   y: number
+  /** Quart de tour : façade vers la gauche (vrai) ou la droite (faux) */
   flip: boolean
+  /** Demi-tour en plus : le bâtiment est vu de dos */
+  dos?: boolean
 }
+
+/** Orientation d'un bâtiment, côté de l'écran où regarde sa façade :
+ * d = bas droite (par défaut), g2 = haut droite, d2 = haut gauche, g = bas gauche */
+export type Sens = 'd' | 'g2' | 'd2' | 'g'
+const TOUR: Sens[] = ['d', 'g2', 'd2', 'g']
+/** Orientation suivante, un quart de tour plus loin */
+export const sensSuivant = (s: Sens): Sens => TOUR[(TOUR.indexOf(s) + 1) % 4]
+export const sensDe = (p: Pick<Placed, 'flip' | 'dos'>): Sens => `${p.flip ? 'g' : 'd'}${p.dos ? '2' : ''}` as Sens
+const versSens = (s: Sens) => ({ flip: s[0] === 'g', dos: s.length === 2 })
 
 export interface CityState {
   placed: Placed[]
@@ -425,13 +437,13 @@ export function sculpt(city: CityState, x: number, y: number, delta: 1 | -1): Ci
   return { ...city, elevation: next }
 }
 
-/** Pose un bâtiment ; `flip` = tourné vers l'autre côté (choisi avant de poser) */
-export function place(city: CityState, id: string, x: number, y: number, flip = false): CityState | null {
+/** Pose un bâtiment, dans l'orientation choisie avant de poser */
+export function place(city: CityState, id: string, x: number, y: number, sens: Sens = 'd'): CityState | null {
   if ((city.inventory[id] ?? 0) <= 0 || !canPlace(city, id, x, y)) return null
   return {
     ...city,
     inventory: { ...city.inventory, [id]: city.inventory[id] - 1 },
-    placed: [...city.placed, { uid: uid(), id, x, y, flip }],
+    placed: [...city.placed, { uid: uid(), id, x, y, ...versSens(sens) }],
   }
 }
 
@@ -441,9 +453,10 @@ export function move(city: CityState, puid: string, x: number, y: number): CityS
   return { ...city, placed: city.placed.map((q) => (q.uid === puid ? { ...q, x, y } : q)) }
 }
 
+/** Tourne un bâtiment posé d'un quart de tour (quatre orientations) */
 export const rotate = (city: CityState, puid: string): CityState => ({
   ...city,
-  placed: city.placed.map((p) => (p.uid === puid ? { ...p, flip: !p.flip } : p)),
+  placed: city.placed.map((p) => (p.uid === puid ? { ...p, ...versSens(sensSuivant(sensDe(p))) } : p)),
 })
 
 export function store(city: CityState, puid: string): CityState {

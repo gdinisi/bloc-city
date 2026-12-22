@@ -27,6 +27,11 @@ export default function CityDemo() {
       { uid: 'd12', id: 'lavande', x: 4, y: 6, flip: false },
       { uid: 'd13', id: 'roseraie', x: 5, y: 6, flip: true },
       { uid: 'd14', id: 'erable', x: 7, y: 4, flip: true },
+      { uid: 'd16', id: 'maison-bleue', x: 1, y: 7, flip: false },
+      { uid: 'd17', id: 'chalet', x: 2, y: 7, flip: false, dos: true },
+      { uid: 'd18', id: 'villa', x: 3, y: 7, flip: true },
+      { uid: 'd19', id: 'fontaine', x: 3, y: 8, flip: false },
+      { uid: 'd20', id: 'boulangerie', x: 4, y: 8, flip: false, dos: true },
       { uid: 'd15', id: 'cytise', x: 7, y: 5, flip: false },
     ],
   }))

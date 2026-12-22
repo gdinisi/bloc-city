@@ -350,7 +350,7 @@ def passe_lumiere(sc, chemin_png, lo, hi, marge=4.5, sens='d'):
     if feu:
         p = feu.matrix_world.translation + Vector((0, 0, 0.16))
         # vers la droite de l'écran (côté façade) ; bâtiment tourné : vers la gauche
-        d = (Vector((0.72, 0.62, -0.17)) if sens == 'd' else Vector((-0.62, -0.72, -0.17))).normalized()
+        d = (Vector((0.72, 0.62, -0.17)) if sens in ('d', 'g2') else Vector((-0.62, -0.72, -0.17))).normalized()
         long = 10.5
         faisceau(sc, p, d, long)
         bout = p + d * long
@@ -646,12 +646,13 @@ def maillage_touffe(nom, couleur):
 def touffes(demi, n, seed=1):
     """Sème des touffes d'herbe uniquement sur le sol herbeux (rayon vertical : pas sur les chemins ni le décor)."""
     rnd = random.Random(seed)
-    objs = []
-    for _ in range(n):
+    objs, places = [], []
+    for i in range(n):  # d'abord tous les rayons, puis les touffes : la scène n'est calculée qu'une fois
         x, y = rnd.uniform(-demi, demi), rnd.uniform(-demi, demi)
-        ok, loc, _, _, obj, _ = _rayon(Vector((x, y, 6)), Vector((0, 0, -1)))
-        if not ok or not obj.name.startswith('herbe'):
-            continue
+        ok, loc, _, _, obj, _ = _rayon(Vector((x, y, 12)), Vector((0, 0, -1)), maj=i == 0)
+        if ok and obj.name.startswith('herbe'):
+            places.append(loc.copy())
+    for loc in places:
         me = maillage_touffe(*rnd.choice([('t1', '#3d8a2e'), ('t2', '#5aa83a'), ('t3', '#2f7426')]))
         o = bpy.data.objects.new('touffe', me)
         o.location = loc
@@ -778,38 +779,195 @@ def courbe(points, pas=0.04):
     return out
 
 
-def chemin(points, larg=0.26, seed=1):
-    """Chemin pavé organique : ruban courbe de largeur irrégulière, mêmes pavés que les routes.
-    Le dernier point doit être sur un bord de la parcelle (±1.5) pour rejoindre la route."""
-    rnd = random.Random(seed)
-    pts = courbe(points)
-    ph = [rnd.uniform(0, 6.28) for _ in range(4)]
+# ---------- Chemins : règle de raccord entre cases ----------
+# Un chemin quitte toujours la parcelle AU MILIEU d'un côté de case, bien droit et à la même largeur : deux
+# bâtiments voisins dont les chemins se font face se rejoignent exactement. Par défaut le chemin se termine avant
+# le bord (quelques pierres) ; le rendu « raccord » le prolonge jusqu'au bord. L'appli montre l'un ou l'autre.
+PARCELLE = {'cote': 3.0, 'n': 1}
+SORTIES = []  # (x, y) des sorties de la parcelle, avant rotation
+TRACES = []   # (points de la ligne médiane, largeur) de chaque chemin
+LARG_SORTIE = 0.3
+FIN = 0.36    # longueur du raccord, depuis le bord
+
+
+def _sortie(p):
+    """Si le point est sur le bord de la parcelle : (axe normal, signe, milieu du côté de case le plus proche)."""
+    demi, n = PARCELLE['cote'] / 2, PARCELLE['n']
+    for axe in (0, 1):
+        if abs(abs(p[axe]) - demi) < 0.08:
+            pas = 2 * demi / n
+            i = max(0, min(n - 1, int((p[1 - axe] + demi) // pas)))
+            return axe, (1 if p[axe] > 0 else -1), -demi + (i + 0.5) * pas
+    return None
+
+
+def _point_sortie(s, dist):
+    axe, sg, milieu = s
+    v = [0.0, 0.0]
+    v[axe] = sg * (PARCELLE['cote'] / 2 - dist)
+    v[1 - axe] = milieu
+    return Vector(v)
+
+
+def trace(points):
+    """Ligne médiane d'un chemin, ses extrémités de bord ramenées au milieu du côté de case."""
+    e = PARCELLE['cote'] / (3 * PARCELLE['n'])
+    P = [Vector((x, y)) for x, y in points]
+    s0, s1 = _sortie(P[0]), _sortie(P[-1])
+    if s0 or s1:
+        cumul = [0.0]
+        for a, b in zip(P, P[1:]):
+            cumul.append(cumul[-1] + (b - a).length)
+        d0 = _point_sortie(s0, 0) - P[0] if s0 else Vector((0, 0))
+        d1 = _point_sortie(s1, 0) - P[-1] if s1 else Vector((0, 0))
+        Q = []
+        for p, c in zip(P, cumul):
+            t = c / cumul[-1]
+            w = t * t * (3 - 2 * t)
+            Q.append(p + d0 * (1 - w) + d1 * w)
+        demi = PARCELLE['cote'] / 2
+        def loin(p, s):
+            return s is None or demi - abs(p[s[0]]) > 0.8 * e or p[s[0]] * s[1] < 0
+        milieu = [q for k, q in enumerate(Q) if (k > 0 or not s0) and (k < len(Q) - 1 or not s1)
+                  and ((loin(q, s0) and loin(q, s1)) or (k == 0 or k == len(Q) - 1))]
+        P = ([_point_sortie(s0, 0), _point_sortie(s0, 0.5 * e)] if s0 else []) + milieu + ([_point_sortie(s1, 0.5 * e), _point_sortie(s1, 0)] if s1 else [])
+        # une porte déjà tout près du bord : le point de passage droit suffit
+    return courbe([tuple(p) for p in P]), s0, s1
+
+
+def _ruban(pts, larges, nom, z=0.014):
     verts, faces = [], []
-    for i, p in enumerate(pts):
+    for i, (p, (g, d)) in enumerate(zip(pts, larges)):
         a = pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]
         a.normalize()
         nrm = Vector((-a.y, a.x))
-        t = i * 0.35
-        # bords gauche / droit qui ondulent indépendamment
-        g = larg / 2 * (1 + 0.18 * math.sin(t + ph[0]) + 0.08 * math.sin(2.7 * t + ph[1]))
-        d = larg / 2 * (1 + 0.18 * math.sin(1.3 * t + ph[2]) + 0.08 * math.sin(3.1 * t + ph[3]))
-        if i == len(pts) - 1 or i == 0:
-            g = d = larg / 2
         l, r = p + nrm * g, p - nrm * d
-        verts += [(l.x, l.y, 0.014), (r.x, r.y, 0.014)]
+        verts += [(l.x, l.y, z), (r.x, r.y, z)]
         if i:
             k = 2 * i
             faces.append((k - 2, k - 1, k + 1, k))
-    me = bpy.data.meshes.new('chemin')
+    me = bpy.data.meshes.new(nom)
     me.from_pydata(verts, [], faces)
     me.materials.append(mat_paves())
-    o = bpy.data.objects.new('chemin', me)
+    o = bpy.data.objects.new(nom, me)
     bpy.context.scene.collection.objects.link(o)
-    return [o], [(p.x, p.y) for p in pts]
+    return o
 
 
-def _rayon(origine, direction):
+def _pierres_fin(s, larg, rnd):
+    """Fin du chemin quand rien ne lui fait face : quelques pierres posées dans l'herbe, avant le bord."""
+    e = PARCELLE['cote'] / (3 * PARCELLE['n'])
+    axe, sg, _ = s
+    objs = []
+    for dist, lat, r in ((0.285, -0.075, 0.062), (0.27, 0.07, 0.07), (0.17, -0.02, 0.06), (0.105, 0.075, 0.038)):
+        c = _point_sortie(s, dist * e)
+        c[1 - axe] += (lat + rnd.uniform(-0.012, 0.012)) * e
+        ph = rnd.uniform(0, math.tau)
+        bord = [(c.x + math.cos(ph + k / 7 * math.tau) * r * e * rnd.uniform(0.85, 1.12),
+                 c.y + math.sin(ph + k / 7 * math.tau) * r * e * rnd.uniform(0.8, 1.05)) for k in range(7)]
+        me = bpy.data.meshes.new('chemin-fin')
+        me.from_pydata([(x, y, 0) for x, y in bord] + [(x, y, 0.02) for x, y in bord], [],
+                       [tuple(range(7, 14))] + [(k, (k + 1) % 7, 7 + (k + 1) % 7, 7 + k) for k in range(7)])
+        me.materials.append(_mat('pierre-fin', rnd.choice(['#cbc3b6', '#bdb4a6', '#c4bbab']), 0.95))
+        o = bpy.data.objects.new('chemin-fin', me)
+        bpy.context.scene.collection.objects.link(o)
+        objs.append(o)
+    return objs
+
+
+def chemin(points, larg=0.26, seed=1, discret=False):
+    """Chemin pavé organique : ruban courbe de largeur irrégulière, mêmes pavés que les routes.
+    Une extrémité posée sur le bord de la parcelle devient une sortie (voir la règle de raccord).
+    `discret` : rien ne se voit tant qu'aucun chemin voisin ne lui fait face (places, jardins)."""
+    rnd = random.Random(seed)
+    pts, s0, s1 = trace(points)
+    e = PARCELLE['cote'] / (3 * PARCELLE['n'])
+    demi = PARCELLE['cote'] / 2
+    ph = [rnd.uniform(0, 6.28) for _ in range(4)]
+    larges, dist = [], []
+    for i, p in enumerate(pts):
+        t = i * 0.35
+        # bords gauche / droit qui ondulent indépendamment, sauf près d'une sortie
+        d = min([demi - abs(p[s[0]]) for s in (s0, s1) if s and p[s[0]] * s[1] > 0] or [9.0])
+        k = max(0.0, min(1.0, (d / e - FIN) / 0.6))
+        L = LARG_SORTIE * e * (1 - k) + larg * k
+        g = L / 2 * (1 + k * (0.18 * math.sin(t + ph[0]) + 0.08 * math.sin(2.7 * t + ph[1])))
+        r = L / 2 * (1 + k * (0.18 * math.sin(1.3 * t + ph[2]) + 0.08 * math.sin(3.1 * t + ph[3])))
+        if (i == len(pts) - 1 and not s1) or (i == 0 and not s0):
+            g = r = larg / 2
+        larges.append((g, r))
+        dist.append(d / e)
+    objs = []
+    dedans = [i for i, d in enumerate(dist) if d >= FIN - 0.02]
+    if len(dedans) > 1:
+        objs.append(_ruban([pts[i] for i in dedans], [larges[i] for i in dedans], 'chemin'))
+    for s, bout in ((s0, 0), (s1, len(pts) - 1)):
+        if not s:
+            continue
+        SORTIES.append(tuple(_point_sortie(s, 0)))
+        L = LARG_SORTIE * e / 2
+        q = [_point_sortie(s, (FIN + 0.02) * e * (1 - k / 8)) for k in range(9)]
+        r = _ruban(q, [(L, L)] * 9, 'chemin-raccord', 0.0142)
+        r.hide_render = True
+        objs.append(r)
+        if not discret:
+            objs += _pierres_fin(s, larg, rnd)
+    TRACES.append((pts, larg))
+    return objs, [(p.x, p.y) for p in pts]
+
+
+# petit mobilier que l'on peut écarter d'un chemin, avec son demi-encombrement au sol
+_MOBILES = {'tree': 0.1, 'lantern': 0.09, 'stall-bench': 0.2, 'stall-stool': 0.1, 'planter': 0.12, 'rock': 0.12, 'cart': 0.24}
+
+
+def degager_chemins():
+    """Rien ne doit gêner un chemin : fleurs et haies retirées sur son passage, petit mobilier écarté."""
     bpy.context.view_layer.update()
+    lignes = [(p, l / 2) for pts, l in TRACES for p in pts]
+    if not lignes:
+        return
+    def proche(x, y):
+        return min((((p.x - x) ** 2 + (p.y - y) ** 2) ** 0.5 - l, p) for p, l in lignes)[0]
+    demi = PARCELLE['cote'] / 2
+    deplaces = {}
+    for o in list(bpy.context.scene.objects):
+        if o.parent or o.type not in ('MESH', 'EMPTY'):
+            continue
+        x, y, z = o.matrix_world.translation
+        if o.name.startswith(('feuilles', 'fleur')):
+            if z < 0.2 and proche(x, y) < 0.05:
+                bpy.data.objects.remove(o)
+        elif o.name.startswith(('hedge', 'fence')):
+            if proche(x, y) < 0.2:
+                for c in list(o.children_recursive) + [o]:
+                    bpy.data.objects.remove(c)
+        elif z < 0.05:
+            r = next((r for n, r in _MOBILES.items() if o.name.startswith(n)), None)
+            if r is None:
+                continue
+            r *= max(0.6, o.matrix_world.to_scale().x / K)
+            cle = (round(x, 2), round(y, 2))
+            if cle not in deplaces:
+                nx, ny = x, y
+                if proche(x, y) < r:
+                    # la place libre la plus proche
+                    essais = [(d, x + math.cos(a * 0.3927) * d, y + math.sin(a * 0.3927) * d) for d in [k * 0.05 for k in range(1, 20)] for a in range(16)]
+                    bon = [(d, u, v) for d, u, v in essais if max(abs(u), abs(v)) < demi - r * 0.8 and proche(u, v) >= r + 0.02
+                           and abs(v - y) <= abs(u - x) + 0.3]
+                    if bon:
+                        _, nx, ny = min(bon)
+                        print(f'[chemin] {o.name} écarté de {cle} à ({nx:.2f}, {ny:.2f})')
+                    else:
+                        print(f'[chemin] {o.name} gêne en {cle}')
+                deplaces[cle] = (nx - x, ny - y)
+            dx, dy = deplaces[cle]
+            if dx or dy:
+                o.matrix_world = Matrix.Translation((dx, dy, 0)) @ o.matrix_world
+
+
+def _rayon(origine, direction, maj=True):
+    if maj:  # inutile (et très lent) si la scène n'a pas changé depuis le rayon précédent
+        bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get()
     return bpy.context.scene.ray_cast(dg, origine, direction)
 
@@ -881,9 +1039,8 @@ def p_maison_creme():
 
 def p_maison_jaune():
     o = maison(0.25, 0.4, 2, 2, 2, 'jaune', seed=7)
-    # sortie sur le côté droit, par la barrière ouverte
-    o += chemin([porte(0.25, 0.4, 2, 2), (0.1, -0.5), (0.55, -0.85), (1.05, -1.15), (1.5, -1.25)], seed=2)[0]
-    o += bordure('fence', '-y') + bordure('fence', '+x', sauf=(0,))
+    o += chemin([porte(0.25, 0.4, 2, 2), (0.05, -0.5), (0.1, -0.9), (0.0, -1.5)], seed=2)[0]
+    o += bordure('fence', '-y') + bordure('fence', '+x')
     o += bordure('hedge', '-x')
     o += deco('tree', -1.0, 1.05, s=0.85)
     o += deco('tree-high', -0.55, 1.15, s=0.7)
@@ -900,9 +1057,8 @@ def p_maison_jaune():
 
 def p_maison_rose():
     o = maison(-0.1, 0.55, 2, 1, 2, 'rose', seed=5)
-    # sortie par le côté gauche (trouée dans la haie)
-    o += chemin([porte(-0.1, 0.55, 2, 1), (-0.45, -0.05), (-0.85, -0.25), (-1.2, -0.5), (-1.5, -0.5)], seed=3)[0]
-    o += bordure('hedge', '+y') + bordure('hedge', '-x', sauf=(1, 2))
+    o += chemin([porte(-0.1, 0.55, 2, 1), (-0.35, -0.2), (-0.15, -0.75), (0.0, -1.5)], seed=3)[0]
+    o += bordure('hedge', '+y') + bordure('hedge', '-x')
     o += deco('fountain-round', 0.7, -0.55, s=0.55)  # bassin du jardin
     o += deco('tree-crooked', -1.05, -1.05, s=0.8)
     o += deco('tree-high-round', 1.1, 0.9, s=0.8)
@@ -1075,7 +1231,7 @@ def boite(nom, taille, pos, hexa, parent=None, rough=0.85):
     return o
 
 
-def mur_escalade(cx, cy, larg, haut, incl, couleur, seed=1, n=34):
+def mur_escalade(cx, cy, larg, haut, incl, couleur, seed=1, n=34, etais=True):
     """Pan d'escalade face à -y, incliné en dévers de `incl` degrés, couvert de prises colorées."""
     rnd = random.Random(seed)
     pivot = bpy.data.objects.new('pivot', None)
@@ -1095,8 +1251,19 @@ def mur_escalade(cx, cy, larg, haut, incl, couleur, seed=1, n=34):
         h.parent = pivot
         bpy.context.scene.collection.objects.link(h)
         objs.append(h)
-    # contrefort à l'arrière (le dévers ne tient pas tout seul)
-    objs.append(boite('jambe', (larg * 0.8, 0.06, 0.06), (cx, cy + 0.3, haut * 0.55), '#7a4a30'))
+    # étais à l'arrière, du haut du pan jusqu'au sol (le dévers ne tient pas tout seul)
+    if etais:
+        a, h = math.radians(incl), haut * 0.72
+        yh, zh = cy - math.sin(a) * h + 0.09 * math.cos(a), 0.06 + math.cos(a) * h
+        yb = cy + 0.3 * haut
+        ch = Charpente()
+        for sx in (-1, 1):
+            x = cx + sx * larg * 0.36
+            ch.poutre(Vector((x, yh, zh)), Vector((x, yb, 0.0)), 0.05)
+            ch.poutre(Vector((x, cy + 0.08, 0.03)), Vector((x, yb, 0.03)), 0.04)
+        ch.poutre(Vector((cx - larg * 0.45, yh, zh)), Vector((cx + larg * 0.45, yh, zh)), 0.05)
+        ch.poutre(Vector((cx - larg * 0.36, (yh + yb) / 2, zh / 2)), Vector((cx + larg * 0.36, (yh + yb) / 2, zh / 2)), 0.035)
+        objs.append(ch.objet('etais', _mat('bois-etais', '#7a4a30')))
     bpy.context.view_layer.update()
     return objs
 
@@ -1111,7 +1278,7 @@ def p_salle():
     o += maison(-2.05, 0.95, 1, 1, 4, 'blanc', seed=72, kz=0.6, cheminee=False,
                 rdc=['wall-window-stone'], etage=['wall-detail-cross', 'wall-window-round'],
                 porte_piece='wall-doorway-round', toit_z=1.6)
-    o += mur_escalade(-2.05, 0.67, 0.42, 2.2, 0, '#f0782d', seed=5, n=26)
+    o += mur_escalade(-2.05, 0.67, 0.42, 2.2, 0, '#f0782d', seed=5, n=26, etais=False)
     o += deco('banner-green', 0.1 - 0.25, 0.39, z=0.75, rot=270, s=1.0)
     o += deco('banner-red', -0.9, 0.39, z=0.75, rot=270, s=1.0) + deco('banner-red', 1.1, 0.39, z=0.75, rot=270, s=1.0)
     # Buvette et terrasse sur le parvis
@@ -1473,11 +1640,11 @@ def p_tour_eiffel():
     # esplanade sous la tour
     o.append(dalle(3.8, 3.8, mat_paves(), 0.012, 0.03))
     # grande pelouse vers l'avant, encadrée de deux allées qui ondulent légèrement
-    o += chemin([(-1.4, -1.9), (-1.55, -3.0), (-1.4, -4.2), (-1.45, -D)], larg=0.5, seed=301)[0]
-    o += chemin([(1.4, -1.9), (1.5, -3.0), (1.4, -4.2), (1.45, -D)], larg=0.5, seed=302)[0]
+    o += chemin([(-1.4, -1.85), (-1.75, -2.7), (-2.75, -3.5), (-3.4, -D)], larg=0.5, seed=301)[0]
+    o += chemin([(1.4, -1.85), (1.75, -2.7), (2.75, -3.5), (3.4, -D)], larg=0.5, seed=302)[0]
     # allées latérales vers la droite et la gauche
-    o += chemin([(1.9, 0.6), (3.0, 0.9), (4.2, 0.6), (D, 0.7)], larg=0.4, seed=303)[0]
-    o += chemin([(-1.9, -0.6), (-3.0, -0.9), (-4.1, -0.5), (-D, -0.6)], larg=0.4, seed=304)[0]
+    o += chemin([(1.9, 0.6), (3.0, 0.6), (4.0, 0.15), (D, 0.0)], larg=0.4, seed=303)[0]
+    o += chemin([(-1.9, -0.6), (-3.0, -0.6), (-4.0, -0.15), (-D, 0.0)], larg=0.4, seed=304)[0]
     # bassins sur la pelouse
     o += deco('fountain-round', 0, -3.0, s=1.6) + deco('fountain-round', 0, -4.4, s=1.0)
     o += fleurs(0, -2.2, 1.6, 0.25, 18, 311) + fleurs(-0.7, -3.7, 0.4, 0.5, 8, 312) + fleurs(0.7, -3.7, 0.4, 0.5, 8, 313)
