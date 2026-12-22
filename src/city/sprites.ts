@@ -19,6 +19,13 @@ export const SPRITES: Record<string, Sprite> = {
     "oy": 32.66,
     "v": "b99e7e27"
   },
+  "arbre-cabane": {
+    "w": 82.58,
+    "h": 76.32,
+    "ox": 41.29,
+    "oy": 53.94,
+    "v": "905f8d36"
+  },
   "arche": {
     "w": 82.58,
     "h": 68.91,
@@ -47,6 +54,13 @@ export const SPRITES: Record<string, Sprite> = {
     "oy": 31.01,
     "v": "c8c14526"
   },
+  "cerisier": {
+    "w": 42.85,
+    "h": 45.3,
+    "ox": 21.43,
+    "oy": 32.66,
+    "v": "60d79c04"
+  },
   "chalet": {
     "w": 42.85,
     "h": 43.65,
@@ -68,6 +82,27 @@ export const SPRITES: Record<string, Sprite> = {
     "oy": 68.21,
     "v": "21d883d6"
   },
+  "coquelicots": {
+    "w": 42.85,
+    "h": 45.3,
+    "ox": 21.43,
+    "oy": 32.66,
+    "v": "078e99da"
+  },
+  "cytise": {
+    "w": 42.85,
+    "h": 45.3,
+    "ox": 21.43,
+    "oy": 32.66,
+    "v": "3302b85e"
+  },
+  "erable": {
+    "w": 42.85,
+    "h": 45.3,
+    "ox": 21.43,
+    "oy": 32.66,
+    "v": "d64b9f7a"
+  },
   "falaise": {
     "w": 82.58,
     "h": 71.91,
@@ -88,6 +123,13 @@ export const SPRITES: Record<string, Sprite> = {
     "ox": 41.29,
     "oy": 62.84,
     "v": "26a979e6"
+  },
+  "glycine": {
+    "w": 42.85,
+    "h": 45.3,
+    "ox": 21.43,
+    "oy": 32.66,
+    "v": "449fc692"
   },
   "grande-paroi": {
     "w": 122.5,
@@ -117,6 +159,13 @@ export const SPRITES: Record<string, Sprite> = {
     "oy": 31.01,
     "v": "cc721d19"
   },
+  "jardin-japonais": {
+    "w": 82.58,
+    "h": 76.32,
+    "ox": 41.29,
+    "oy": 53.94,
+    "v": "b1d0e809"
+  },
   "kiosque": {
     "w": 42.85,
     "h": 43.65,
@@ -131,12 +180,26 @@ export const SPRITES: Record<string, Sprite> = {
     "oy": 39.1,
     "v": "d2e1063d"
   },
+  "lavande": {
+    "w": 42.85,
+    "h": 45.3,
+    "ox": 21.43,
+    "oy": 32.66,
+    "v": "21121f69"
+  },
   "magasin-sport": {
     "w": 82.58,
     "h": 65.95,
     "ox": 41.29,
     "oy": 43.56,
     "v": "f4588183"
+  },
+  "magnolia": {
+    "w": 42.85,
+    "h": 45.3,
+    "ox": 21.43,
+    "oy": 32.66,
+    "v": "57fcff83"
   },
   "maison-bleue": {
     "w": 42.85,
@@ -173,6 +236,13 @@ export const SPRITES: Record<string, Sprite> = {
     "oy": 32.66,
     "v": "ae161832"
   },
+  "moulin": {
+    "w": 82.58,
+    "h": 76.32,
+    "ox": 41.29,
+    "oy": 53.94,
+    "v": "6be97678"
+  },
   "mur": {
     "w": 42.85,
     "h": 46.9,
@@ -208,6 +278,13 @@ export const SPRITES: Record<string, Sprite> = {
     "oy": 31.01,
     "v": "a759f4ed"
   },
+  "roseraie": {
+    "w": 42.85,
+    "h": 45.3,
+    "ox": 21.43,
+    "oy": 32.66,
+    "v": "79898b96"
+  },
   "salle-bloc": {
     "w": 82.58,
     "h": 70.41,
@@ -221,6 +298,13 @@ export const SPRITES: Record<string, Sprite> = {
     "ox": 21.43,
     "oy": 32.66,
     "v": "0efaf0f5"
+  },
+  "saule": {
+    "w": 42.85,
+    "h": 45.3,
+    "ox": 21.43,
+    "oy": 32.66,
+    "v": "463dc39a"
   },
   "statue": {
     "w": 42.85,

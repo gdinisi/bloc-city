@@ -20,6 +20,9 @@ const empreinte = (...fichiers) => {
   return h.digest('hex').slice(0, 8)
 }
 
+// image déjà exportée depuis ce rendu : on ne la réencode pas
+const aJour = (source, sortie) => fs.existsSync(sortie) && fs.statSync(sortie).mtimeMs >= fs.statSync(source).mtimeMs
+
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const SRC = path.join(HERE, 'out', 'batiments')
 const SRC_SOLS = path.join(HERE, 'out', 'sols')
@@ -47,9 +50,11 @@ for (const id of ids) {
     if (sens === 'd') table[id] = { w: +(width * k).toFixed(2), h: +(height * k).toFixed(2), ox: +(meta.ox * k).toFixed(2), oy: +(meta.oy * k).toFixed(2), v: empreinte(path.join(SRC, `${id}-g.png`), path.join(SRC, `${id}-d.png`)) }
     for (const [dir, px] of [['', PX_CASE], ['hd', PX_CASE_HD]]) {
       const r = Math.min(1, (px * n) / losange)
-      const info = await sharp(fichier).resize(Math.round(width * r)).webp({ quality: 80, alphaQuality: 90, effort: 5 }).toFile(path.join(PUB, dir, `${id}-${sens}.webp`))
-      poids += dir === '' ? info.size : 0
+      const sortie = path.join(PUB, dir, `${id}-${sens}.webp`)
+      if (!aJour(fichier, sortie)) await sharp(fichier).resize(Math.round(width * r)).webp({ quality: 80, alphaQuality: 90, effort: 5 }).toFile(sortie)
+      poids += dir === '' ? fs.statSync(sortie).size : 0
     }
+    if (aJour(fichier, path.join(PUB, 'mini', `${id}-${sens}.webp`))) continue
     await sharp(await sharp(fichier).trim({ threshold: 1 }).png().toBuffer())
       .resize(MINI, MINI, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
       .webp({ quality: 82, alphaQuality: 90 })
@@ -75,6 +80,7 @@ for (const f of fs.readdirSync(SRC_SOLS).filter((f) => f.endsWith('.png'))) {
   const k = TW / (3 * Math.SQRT2 * meta.ppu)
   sols[nom] = { w: +(width * k).toFixed(2), h: +(height * k).toFixed(2), ox: +(meta.ox * k).toFixed(2), oy: +(meta.oy * k).toFixed(2), v: empreinte(path.join(SRC_SOLS, f)) }
   for (const [dir, px] of [['sol', PX_CASE], ['sol/hd', PX_CASE_HD]]) {
+    if (aJour(path.join(SRC_SOLS, f), path.join(PUB, dir, `${nom}.webp`))) continue
     const r = Math.min(1, px / (3 * Math.SQRT2 * meta.ppu))
     await sharp(path.join(SRC_SOLS, f)).resize(Math.round(width * r)).webp({ quality: 82, alphaQuality: 90, effort: 5 }).toFile(path.join(PUB, dir, `${nom}.webp`))
   }

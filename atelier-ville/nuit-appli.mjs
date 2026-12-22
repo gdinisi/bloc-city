@@ -17,6 +17,9 @@ const empreinte = (...fichiers) => {
   return h.digest('hex').slice(0, 8)
 }
 
+// image déjà exportée depuis ce rendu : on ne la réencode pas
+const aJour = (source, sortie) => fs.existsSync(sortie) && fs.statSync(sortie).mtimeMs >= fs.statSync(source).mtimeMs
+
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const SRC = path.join(HERE, 'out-nuit', 'batiments')
 const SRC_SOLS = path.join(HERE, 'out-nuit', 'sols')
@@ -37,6 +40,7 @@ for (const f of fs.readdirSync(SRC).filter((f) => /-[gd]\.png$/.test(f))) {
     if (!fs.existsSync(src)) continue
     const { width, height } = await sharp(src).metadata()
     for (const [dir, px] of [['', PX_CASE], ['hd', PX_CASE_HD]]) {
+      if (aJour(src, path.join(PUB, dir, `${nom}${suffixe}.webp`))) continue
       const r = Math.min(1, (px * n) / losange)
       await sharp(src).resize(Math.round(width * r)).webp({ quality: 82, alphaQuality: 90 }).toFile(path.join(PUB, dir, `${nom}${suffixe}.webp`))
     }
@@ -59,6 +63,7 @@ for (const f of fs.readdirSync(SRC_SOLS).filter((f) => f.endsWith('.png'))) {
       await sharp(buf).resize(Math.round(Math.min(L, px)), Math.round(Math.min(L, px) / 2)).webp({ quality: 85 }).toFile(path.join(PUB, dir, 'mer-motif.webp'))
   } else {
     for (const [dir, px] of [['sol', PX_CASE], ['sol/hd', PX_CASE_HD]]) {
+      if (aJour(path.join(SRC_SOLS, f), path.join(PUB, dir, `${nom}.webp`))) continue
       const r = Math.min(1, px / L)
       await sharp(path.join(SRC_SOLS, f)).resize(Math.round(width * r)).webp({ quality: 82, alphaQuality: 90 }).toFile(path.join(PUB, dir, `${nom}.webp`))
     }

@@ -1,7 +1,8 @@
 """
-Atelier ville — PROPOSITIONS de végétation (arbres en fleurs, champs, jardins). Hors appli tant que non validé.
+Atelier ville — végétation de l'appli : arbres en fleurs, champs, jardins (catégorie « parcs »).
 
-  blender -b -P atelier-ville/vegetation.py -- <dossier_sortie> [id ...] [--sens g|d]
+  blender -b -P atelier-ville/vegetation.py -- atelier-ville/out/batiments [id ...] [--sens g|d]
+  (nuit : ATELIER_NUIT=1 et atelier-ville/out-nuit/batiments)
 
 Même caméra, même soleil et mêmes sols que batiments.py. Le feuillage n'est plus une forme lisse :
 chaque houppier est fait de milliers de petites feuilles / pétales (un seul maillage, couleur par sommet)
@@ -21,18 +22,22 @@ def add_ground(w, d, sol='herbe'):
     """Sol dont les ombres s'estompent avant le bord de la case : sinon l'ombre d'un grand arbre s'arrête
     net à la limite avec la case voisine. Le sol est plat : sa couleur en plein soleil est une constante × l'herbe."""
     g = _add_ground(w, d, sol)
-    if NUIT:
-        return g
     m = g.data.materials[0]
     N, L = m.node_tree.nodes, m.node_tree.links
     b = N.get('Principled BSDF')
     b.inputs['Specular IOR Level'].default_value = 0.0
     sortie = next(n for n in N if n.type == 'OUTPUT_MATERIAL')
-    c = math.cos(math.radians(52)) * 3.4 / math.pi
+    # éclairement d'un sol plat en plein soleil (ou sous la lune) : mêmes valeurs que reset()
+    if NUIT:
+        c = math.cos(math.radians(48)) * 0.55 / math.pi
+        plein_soleil = (c * 0.62 + 0.08, c * 0.74 + 0.12, c + 0.25, 1)
+    else:
+        c = math.cos(math.radians(52)) * 3.4 / math.pi
+        plein_soleil = (c + 0.6, c * 0.86 + 0.528, c * 0.68 + 0.468, 1)
     plein = N.new('ShaderNodeMix'); plein.data_type = 'RGBA'; plein.blend_type = 'MULTIPLY'
     plein.inputs['Factor'].default_value = 1
     L.new(b.inputs['Base Color'].links[0].from_socket, plein.inputs[6])
-    plein.inputs[7].default_value = (c * 1.0 + 0.6, c * 0.86 + 0.528, c * 0.68 + 0.468, 1)
+    plein.inputs[7].default_value = plein_soleil
     em = N.new('ShaderNodeEmission'); L.new(plein.outputs[2], em.inputs['Color'])
     # distance au bord de la case : 1 au bord → 0 à 0,75 unité
     geo = N.new('ShaderNodeNewGeometry'); sep = N.new('ShaderNodeSeparateXYZ'); L.new(geo.outputs['Position'], sep.inputs[0])
@@ -377,11 +382,28 @@ def banc(x, y, rz=0):
     return o
 
 
+def nomme(o, nom):
+    """« lantern… » : devient une source de lumière la nuit ; « vitre… » : fenêtre allumée."""
+    o.name = nom
+    if NUIT and nom.startswith('vitre'):
+        o.data.materials.clear()
+        o.data.materials.append(_mat_lumiere('Fenetre', 5.0))
+    return o
+
+
+def suspension(x, y, z):
+    """Petite lanterne suspendue (chapeau et cage en métal)."""
+    fer = mat('#3a3f45', 0.5, 0.4)
+    nomme(cyl(0.04, 0.1, (x, y, z), mat('#ffdf9a', 0.6, 0, 1.2), n=8, lisse=False), 'lantern-suspendue')
+    cyl(0.058, 0.045, (x, y, z + 0.1), fer, n=8, r2=0.012, lisse=False)
+    cyl(0.048, 0.014, (x, y, z - 0.012), fer, n=8, lisse=False)
+
+
 def lanterne_pierre(x, y, s=1.0):
     """Lanterne de jardin japonais."""
     p, l = mat('#a9a69c', 0.95), mat('#ffdf9a', 0.6, 0, 1.5)
     return [cyl(0.09 * s, 0.05 * s, (x, y, 0), p, n=6, lisse=False), cyl(0.04 * s, 0.2 * s, (x, y, 0.05 * s), p, n=8),
-            cyl(0.09 * s, 0.035 * s, (x, y, 0.25 * s), p, n=6, lisse=False), cyl(0.05 * s, 0.09 * s, (x, y, 0.285 * s), l, n=6, lisse=False),
+            cyl(0.09 * s, 0.035 * s, (x, y, 0.25 * s), p, n=6, lisse=False), nomme(cyl(0.05 * s, 0.09 * s, (x, y, 0.285 * s), l, n=6, lisse=False), 'lantern-pierre'),
             cyl(0.14 * s, 0.075 * s, (x, y, 0.375 * s), p, n=6, r2=0.03 * s, lisse=False), sphere(0.025 * s, (x, y, 0.465 * s), p, n=8)]
 
 
@@ -396,6 +418,7 @@ def v_cerisier():
     petales(0.0, 0.05, 1.45, 1.35, 900, ROSE, 4)
     chemin([(0.45, -0.72), (0.1, -0.95), (0.05, -1.25), (0.15, -1.5)], larg=0.28, seed=5)
     banc(0.62, -0.5, 12)
+    deco('lantern', 1.12, -0.42, s=0.9)
     buisson(-1.05, 0.95, 0.24, VERT, 6, ROSE, 0.3)
     buisson(1.1, 0.9, 0.2, VERT, 7, ['#e8e0e0', '#ffffff'], 0.3)
     rocaille([(-1.0, -0.75, 0.15), (-0.82, -0.9, 0.09)], 3)
@@ -507,6 +530,8 @@ def v_glycine():
         m.grappe(Vector((x, y, 1.33)), m.rnd.uniform(0.25, 0.45), 0.06, MAUVE, 36, 0.024)
     m.objet('glycine')
     banc(0.0, 0.5, 0)
+    suspension(-0.42, -0.36, 0.74)
+    cyl(0.005, 0.34, (-0.42, -0.36, 0.88), mat('#3a3f45', 0.5, 0.4), n=5)
     petales(0, 0.1, 1.3, 1.0, 420, MAUVE, 52, 0.016, 0.022)
     chemin([(0.0, -0.36), (-0.15, -0.8), (0.05, -1.15), (0.0, -1.5)], larg=0.34, seed=53)
     for i, (x, y) in enumerate(((-1.1, -0.95), (1.1, -0.95))):
@@ -626,6 +651,8 @@ def v_roseraie():
                 t = k / n
                 m.boule((cx + a[0] + (b[0] - a[0]) * t, cy + a[1] + (b[1] - a[1]) * t, 0.05), (0.052, 0.052, 0.065), VERT_FONCE, 26, 0.02, (cx, cy, 0), etire=1.2)
     m.objet('roseraie')
+    deco('lantern', 0.45, 0.15, s=0.9)
+    deco('lantern', -0.45, 0.15, s=0.9)
     petales(0, 0.1, 0.5, 1.4, 160, ROSE, 82, 0.014, 0.02)
 
 
@@ -661,8 +688,10 @@ def v_moulin():
     for z, s in ((0.95, 0.95), (1.5, 0.75)):  # fenêtres
         ry = 0.68 - (z - 0.45) / 1.55 * 0.24
         pave((0.24 * s, 0.05, 0.3 * s), (mx - 0.28, my - ry * 0.9, z), mat('#6b4029'), -20)
-        pave((0.17 * s, 0.06, 0.23 * s), (mx - 0.283, my - ry * 0.905, z), mat('#8fc7dd', 0.2), -20)
+        nomme(pave((0.17 * s, 0.06, 0.23 * s), (mx - 0.283, my - ry * 0.905, z), mat('#8fc7dd', 0.2), -20), 'vitre-moulin')
     pave((0.34, 0.08, 0.5), (mx, my - 0.77, 0.25), mat('#6b4029', 0.85))
+    suspension(mx + 0.32, my - 0.95, 0.62)  # au bout d'une potence, près de la porte
+    pave((0.02, 0.3, 0.02), (mx + 0.32, my - 0.83, 0.78), mat('#3a3f45', 0.5, 0.4))
     my2 = my - 0.78
     cyl(0.055, 0.5, (mx, my - 0.6, 1.95), mat('#5a3a2a'), n=10, rot=(math.radians(90), 0, 0))
     sphere(0.085, (mx, my2 - 0.06, 1.95), mat('#c8553d'))
@@ -837,7 +866,7 @@ def v_arbre_cabane():
     sphere(0.017, (x - 0.05, fy - 0.035, zc + 0.23), mat('#e9c46a', 0.4, 0.6), n=8)
     for (wx, wy, rz) in ((x + 0.38, fy, 0), (x + 0.1 - W / 2, cy + 0.12, 90)):
         pave((0.25, 0.03, 0.25), (wx, wy, zc + 0.36), mat('#f7eedd'), rz)
-        pave((0.19, 0.04, 0.19), (wx, wy, zc + 0.36), mat('#ffd98a', 0.4, 0, 0.7), rz)
+        nomme(pave((0.19, 0.04, 0.19), (wx, wy, zc + 0.36), mat('#ffd98a', 0.4, 0, 0.7), rz), 'vitre-cabane')
         pave((0.02, 0.045, 0.2), (wx, wy, zc + 0.36), mat('#f7eedd'), rz)
     t = Masse(132)  # toit à deux pans + pignons
     zt, e = zc + H + 0.07, 0.14
@@ -884,6 +913,7 @@ def v_arbre_cabane():
     for px in (xa, xb):
         cyl(0.018, 0.36, (px, ya, zc + 0.28), bois2, n=6)
     guirlande(lamp, 16)
+    suspension(xb, ya, zc + 0.66)
     # au sol : souches, champignons, fougères, fleurs
     LIMITE = 3.27
     pre(-3.1, -3.1, 3.1, 3.1, 420, [('marguerite', ['#ffffff'], 3), ('epi', ['#8b6fd6', '#6d7fe0'], 2), ('coquelicot', ['#f0a52c'], 1)], 133, (0.09, 0.17), lambda u, v: math.hypot(u - x, v - y) < 1.5 or abs(u + 0.45) < 0.4 and v < 0, herbe=True)

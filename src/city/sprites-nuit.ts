@@ -4,6 +4,8 @@ import type { Sprite } from './sprites'
 /** Bâtiments (id-sens) et sols disponibles de nuit, avec la version de leur image ;
  * les autres gardent leur image de jour */
 export const NUIT_BATS: Record<string, string> = {
+  "arbre-cabane-d": "db173046",
+  "arbre-cabane-g": "08c8fd2b",
   "arbre-d": "f7c52a60",
   "arbre-g": "7ed83aa1",
   "arche-d": "0f2a6999",
@@ -14,18 +16,28 @@ export const NUIT_BATS: Record<string, string> = {
   "boulangerie-g": "464e76e6",
   "cafe-d": "b5071374",
   "cafe-g": "b8f4a25b",
+  "cerisier-d": "1877db23",
+  "cerisier-g": "53a8855d",
   "chalet-d": "4d3ccd56",
   "chalet-g": "151d3f07",
   "chateau-d": "2ce386b7",
   "chateau-g": "cbc36174",
   "colisee-d": "58278886",
   "colisee-g": "7eeba71a",
+  "coquelicots-d": "2ef546e3",
+  "coquelicots-g": "9fbeb4b4",
+  "cytise-d": "cc3435f6",
+  "cytise-g": "2c5b854b",
+  "erable-d": "716c9b1a",
+  "erable-g": "6262555c",
   "falaise-d": "e1451448",
   "falaise-g": "1ee7d2c4",
   "fontaine-d": "09df4596",
   "fontaine-g": "da613070",
   "fusee-d": "807b1d42",
   "fusee-g": "65ed61a6",
+  "glycine-d": "c3a2aa8e",
+  "glycine-g": "a9e8150f",
   "grande-paroi-d": "d3c35189",
   "grande-paroi-g": "dcc75cb9",
   "gratte-ciel-d": "679f5c06",
@@ -34,12 +46,18 @@ export const NUIT_BATS: Record<string, string> = {
   "immeuble-g": "aa584541",
   "jardin-d": "c48c5a8d",
   "jardin-g": "92cbd6bb",
+  "jardin-japonais-d": "6ef72ca7",
+  "jardin-japonais-g": "8f1355ea",
   "kiosque-d": "b89dd20e",
   "kiosque-g": "b4016e11",
   "lac-d": "f0e73b76",
   "lac-g": "1f3d9ed5",
+  "lavande-d": "ce9e8da8",
+  "lavande-g": "e3f735cf",
   "magasin-sport-d": "c1283f00",
   "magasin-sport-g": "557ac32c",
+  "magnolia-d": "8c3c55ab",
+  "magnolia-g": "0398d0f9",
   "maison-bleue-d": "f8a4eeb9",
   "maison-bleue-g": "d5b57672",
   "maison-jaune-d": "9eb6ab24",
@@ -50,6 +68,8 @@ export const NUIT_BATS: Record<string, string> = {
   "marche-g": "870f08c9",
   "moai-d": "32254477",
   "moai-g": "3b1251a5",
+  "moulin-d": "61ed307c",
+  "moulin-g": "ff43a23c",
   "mur-d": "f4e20ff0",
   "mur-g": "42d80701",
   "observatoire-d": "ca1e758c",
@@ -60,10 +80,14 @@ export const NUIT_BATS: Record<string, string> = {
   "pyramide-g": "d2b35075",
   "refuge-d": "9998920c",
   "refuge-g": "2680fd77",
+  "roseraie-d": "63042c30",
+  "roseraie-g": "d6e07d2b",
   "salle-bloc-d": "b2160ed3",
   "salle-bloc-g": "a0f8fb39",
   "sapin-d": "e1aeed39",
   "sapin-g": "bea9bb75",
+  "saule-d": "e6e99a77",
+  "saule-g": "dde86d6b",
   "statue-d": "992e1fff",
   "statue-g": "3ac0c428",
   "temple-d": "f5bec80a",
@@ -164,6 +188,20 @@ export const NUIT_SOLS: Record<string, string> = {
 }
 /** Cadrage des couches de lumière (unités de la carte SVG, origine = centre de l'emprise) */
 export const NUIT_LUM: Record<string, Sprite> = {
+  "arbre-cabane-d": {
+    "w": 191.65,
+    "h": 130.88,
+    "ox": 95.82,
+    "oy": 81.21,
+    "v": "ca16784a"
+  },
+  "arbre-cabane-g": {
+    "w": 191.65,
+    "h": 130.88,
+    "ox": 95.82,
+    "oy": 81.21,
+    "v": "04fba0b0"
+  },
   "arbre-d": {
     "w": 162.82,
     "h": 105.26,
@@ -234,6 +272,20 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "oy": 61.02,
     "v": "a0d61940"
   },
+  "cerisier-d": {
+    "w": 162.82,
+    "h": 105.26,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "4090395d"
+  },
+  "cerisier-g": {
+    "w": 162.82,
+    "h": 105.26,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "5fb7bfed"
+  },
   "chalet-d": {
     "w": 162.82,
     "h": 103.66,
@@ -276,6 +328,48 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "oy": 94.31,
     "v": "24fddad5"
   },
+  "coquelicots-d": {
+    "w": 162.82,
+    "h": 105.26,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "3f7ddba9"
+  },
+  "coquelicots-g": {
+    "w": 162.82,
+    "h": 105.26,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "96f4cd32"
+  },
+  "cytise-d": {
+    "w": 162.82,
+    "h": 105.26,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "b0b87d69"
+  },
+  "cytise-g": {
+    "w": 162.82,
+    "h": 105.26,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "713c169b"
+  },
+  "erable-d": {
+    "w": 162.82,
+    "h": 105.26,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "dc701e9c"
+  },
+  "erable-g": {
+    "w": 162.82,
+    "h": 105.26,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "2bf2414c"
+  },
   "falaise-d": {
     "w": 191.65,
     "h": 126.42,
@@ -317,6 +411,20 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "ox": 95.82,
     "oy": 90.12,
     "v": "d7d8d70e"
+  },
+  "glycine-d": {
+    "w": 162.82,
+    "h": 105.26,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "46e8d6f7"
+  },
+  "glycine-g": {
+    "w": 162.82,
+    "h": 105.26,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "c49008be"
   },
   "grande-paroi-d": {
     "w": 228.4,
@@ -374,6 +482,20 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "oy": 61.02,
     "v": "21c2729e"
   },
+  "jardin-japonais-d": {
+    "w": 191.65,
+    "h": 130.88,
+    "ox": 95.82,
+    "oy": 81.21,
+    "v": "99267129"
+  },
+  "jardin-japonais-g": {
+    "w": 191.65,
+    "h": 130.88,
+    "ox": 95.82,
+    "oy": 81.21,
+    "v": "2b346a2c"
+  },
   "kiosque-d": {
     "w": 162.82,
     "h": 103.66,
@@ -402,6 +524,20 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "oy": 66.38,
     "v": "b49ea4da"
   },
+  "lavande-d": {
+    "w": 162.82,
+    "h": 105.26,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "02f7d63a"
+  },
+  "lavande-g": {
+    "w": 162.82,
+    "h": 105.26,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "e4bee57a"
+  },
   "magasin-sport-d": {
     "w": 191.65,
     "h": 120.51,
@@ -415,6 +551,20 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "ox": 95.82,
     "oy": 70.83,
     "v": "3ad25ca0"
+  },
+  "magnolia-d": {
+    "w": 162.82,
+    "h": 105.26,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "e0ff9a0b"
+  },
+  "magnolia-g": {
+    "w": 162.82,
+    "h": 105.26,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "d4d073cc"
   },
   "maison-bleue-d": {
     "w": 162.82,
@@ -486,6 +636,20 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "oy": 62.63,
     "v": "4c855f39"
   },
+  "moulin-d": {
+    "w": 191.65,
+    "h": 130.88,
+    "ox": 95.82,
+    "oy": 81.21,
+    "v": "c9e8b709"
+  },
+  "moulin-g": {
+    "w": 191.65,
+    "h": 130.88,
+    "ox": 95.82,
+    "oy": 81.21,
+    "v": "91262ac3"
+  },
   "mur-d": {
     "w": 162.82,
     "h": 106.91,
@@ -556,6 +720,20 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "oy": 61.02,
     "v": "9489814f"
   },
+  "roseraie-d": {
+    "w": 162.82,
+    "h": 105.26,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "9038f787"
+  },
+  "roseraie-g": {
+    "w": 162.82,
+    "h": 105.26,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "d1c07301"
+  },
   "salle-bloc-d": {
     "w": 191.65,
     "h": 124.97,
@@ -583,6 +761,20 @@ export const NUIT_LUM: Record<string, Sprite> = {
     "ox": 81.41,
     "oy": 62.63,
     "v": "6eb53ed8"
+  },
+  "saule-d": {
+    "w": 162.82,
+    "h": 105.26,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "efc450b7"
+  },
+  "saule-g": {
+    "w": 162.82,
+    "h": 105.26,
+    "ox": 81.41,
+    "oy": 62.63,
+    "v": "4193d179"
   },
   "statue-d": {
     "w": 162.82,

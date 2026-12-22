@@ -96,6 +96,18 @@ export const BUILDINGS: Building[] = [
   { id: 'lac', name: 'Petit lac', rarity: 'rare', cat: 'parcs', kind: 'water', color: '#4cc9f0', accent: '#caf0f8', h: 0, size: 2 },
   { id: 'fontaine', name: 'Fontaine', rarity: 'rare', cat: 'parcs', kind: 'fountain', color: '#cfd8dc', accent: '#4cc9f0', h: 8 },
   { id: 'kiosque', name: 'Kiosque', rarity: 'rare', cat: 'parcs', kind: 'kiosk', color: '#ffffff', accent: '#2a9d8f', h: 16 },
+  { id: 'cytise', name: "Pluie d'or", rarity: 'commun', cat: 'parcs', kind: 'tree', color: '#f0bd2c', accent: '#8d5524', h: 22 },
+  { id: 'erable', name: 'Érable rouge', rarity: 'commun', cat: 'parcs', kind: 'tree', color: '#d65228', accent: '#8d5524', h: 22 },
+  { id: 'lavande', name: 'Champ de lavande', rarity: 'commun', cat: 'parcs', kind: 'garden', color: '#9a7cd8', accent: '#6a4bb0', h: 2 },
+  { id: 'coquelicots', name: 'Prairie de coquelicots', rarity: 'commun', cat: 'parcs', kind: 'garden', color: '#95d5b2', accent: '#dc2f22', h: 2 },
+  { id: 'cerisier', name: 'Cerisier en fleurs', rarity: 'rare', cat: 'parcs', kind: 'tree', color: '#f5b3cb', accent: '#8d5524', h: 22 },
+  { id: 'magnolia', name: 'Magnolia', rarity: 'rare', cat: 'parcs', kind: 'tree', color: '#efcfd9', accent: '#8d5524', h: 22 },
+  { id: 'saule', name: 'Saule pleureur', rarity: 'rare', cat: 'parcs', kind: 'tree', color: '#a3c561', accent: '#8d5524', h: 22 },
+  { id: 'glycine', name: 'Pergola de glycine', rarity: 'rare', cat: 'parcs', kind: 'kiosk', color: '#b39ae6', accent: '#6a4bb0', h: 16 },
+  { id: 'roseraie', name: 'Roseraie', rarity: 'rare', cat: 'parcs', kind: 'garden', color: '#95d5b2', accent: '#d8405a', h: 2 },
+  { id: 'moulin', name: 'Moulin aux tulipes', rarity: 'epique', cat: 'parcs', kind: 'tower', color: '#efe6d6', accent: '#a5482f', h: 46, floors: 2, size: 2 },
+  { id: 'arbre-cabane', name: "Cabane dans l'arbre", rarity: 'epique', cat: 'parcs', kind: 'tree', color: '#66ab46', accent: '#8d5524', h: 22, size: 2 },
+  { id: 'jardin-japonais', name: 'Jardin japonais', rarity: 'legendaire', cat: 'parcs', kind: 'garden', color: '#95d5b2', accent: '#c8372d', h: 2, size: 2 },
 
   // ---------- Escalade ----------
   { id: 'bloc', name: 'Bloc de pierre', rarity: 'commun', cat: 'escalade', kind: 'boulder', color: '#9aa5b1', accent: '#ff595e', h: 14 },
